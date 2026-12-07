@@ -472,7 +472,7 @@ details.help{background:var(--p2);border-radius:12px;padding:10px 14px}details.h
     </div>
     <div class="sp"></div>
     <div class="row">
-      <span class="lab" style="margin:0">טמפו</span><input type="range" id="arpBpm" min="40" max="160" value="70" style="width:200px"><b id="arpBpmV" style="min-width:64px">70 BPM</b>
+      <span class="lab" style="margin:0">טמפו</span><input type="range" id="arpBpm" min="20" max="160" value="70" style="width:200px"><b id="arpBpmV" style="min-width:64px">70 BPM</b>
       <label class="chk"><input type="checkbox" id="arpGtr" checked> צליל גיטרה מנחה</label>
       <label class="chk"><input type="checkbox" id="arpMet" checked> מטרונום</label>
       <label class="chk"><input type="checkbox" id="arpMic"> בדיקת קצב במיקרופון</label>
@@ -743,6 +743,8 @@ textarea.mono{font-family:"Courier New",monospace;width:100%;white-space:pre;ove
   <div class="clgrid" id="clGrid"></div>
 </section>
 </main>
+<button id="fab" type="button" aria-label="הפעל" hidden><svg viewBox="0 0 24 24" width="28" height="28"><path id="fabIc" d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+<style>#fab{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:40;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:#1c1210;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;display:grid;place-items:center}#fab:hover{filter:brightness(1.08)}#fab.on{background:var(--gold)}#fab[hidden]{display:none}</style>
 <div id="toast" role="status"></div>
 
 <script>
@@ -1557,6 +1559,13 @@ $('#bkpPasteBtn').onclick=()=>{const t=$('#bkpText');if(t.style.display==='none'
 if(IS_APP)$('#bkpSave').textContent='העתק גיבוי';
 if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)$('#capBox').innerHTML='<p class="small mute" style="margin:0">פענוח חי וסריקה מלאה של שיר מיוטיוב זמינים רק במחשב, ב-Chrome. כאן אפשר לנגן את הסרטון, להוסיף אקורדים ידנית ולהשתמש באקורדים שנסרקו במחשב (אחרי גיבוי ושחזור). בקובץ שמע הניתוח המלא עובד גם כאן.</p>';
 $('#sndTest').onclick=()=>{ac();const t=AC.currentTime+.08,t0=AC.currentTime;[60,62,64,65,67,69,71,72].forEach((m,i)=>playNote(m,t+i*.25,.5));const info=()=>$('#sndInfo').textContent=`מצב: ${AC.state} · שעון: ${(AC.currentTime-t0).toFixed(2)} ש׳ · דגימה: ${AC.sampleRate} · השהיה: ${Math.round((AC.baseLatency||0)*1000)}ms · שגיאות: ${AERR.length?AERR.join(' | '):'אין'}`;info();setTimeout(info,1200);setTimeout(info,2600)};
+/* ===================== FLOATING PLAY BUTTON ===================== */
+function fabTarget(){const v=VIEW;if(v==='song')return{on:Song.playing(),go:()=>Song.toggle()};if(v==='book')return BK.cur&&!$('#bkView').hidden?{on:BP.on,go:()=>bpStart()}:null;
+ if(v==='strum'){if(STSUB==='play')return{on:ST.on,go:()=>$('#stGo').click()};if(STSUB==='ear')return{on:false,go:()=>$('#seRep').click()};if(STSUB==='edit')return{on:false,go:()=>$('#edPlay').click()};if(STSUB==='chg')return{on:!!CHG.on,go:()=>$('#cgGo').click()}}
+ if(v==='arp')return{on:Arp.on,go:()=>$('#arpGo').click()};if(v==='scales')return{on:Sc.playing,go:()=>$('#scPlay').click()};if(v==='chords')return{on:false,go:()=>$('#clStrum')&&$('#clStrum').click()};
+ if(v==='ear'){const m={echo:'#ecRep',deg:'#dgRep',iv:'#ivRep',cq:'#cqRep',prog:'#pgRep'}[EAR];return m?{on:false,go:()=>$(m).click()}:null}return null}
+let fabOn=null;function fabTick(){const f=fabTarget(),b=$('#fab');b.hidden=!f;if(f&&f.on!==fabOn){fabOn=f.on;b.classList.toggle('on',f.on);$('#fabIc').setAttribute('d',f.on?'M7 6h4v12H7zM13 6h4v12h-4z':'M8 5v14l11-7z');b.setAttribute('aria-label',f.on?'עצור':'הפעל');b.title=f.on?'עצור':'הפעל'}}
+$('#fab').onclick=()=>{const f=fabTarget();if(f){ac();f.go();setTimeout(fabTick,60)}};setInterval(fabTick,250);
 /* ===================== START ===================== */
 renderChords();renderAB();scaleRender();setMode('yt');
 show(location.hash.slice(1)||'today');
