@@ -1,0 +1,49 @@
+name: Build Android APK
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'assets/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Create Capacitor project
+        run: |
+          mkdir -p app/www
+          cp index.html app/www/index.html
+          cp -r assets app/assets
+          cd app
+          npm init -y > /dev/null
+          npm i @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
+          cat > capacitor.config.json <<'EOF'
+          {"appId":"com.aizikatz.aizichord","appName":"אייזיקורד","webDir":"www","server":{"androidScheme":"https"},"android":{"allowMixedContent":false}}
+          EOF
+          npx cap add android
+          npx --yes @capacitor/assets@3 generate --android --iconBackgroundColor '#1c1210' --iconBackgroundColorDark '#1c1210' --splashBackgroundColor '#1c1210' --splashBackgroundColorDark '#1c1210' || echo "icon generation skipped"
+          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+      - name: Build APK
+        run: |
+          mkdir -p ~/.android
+          cp .github/keystore/aizichord.keystore ~/.android/debug.keystore
+          cd app/android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/android/app/build/outputs/apk/debug/app-debug.apk AiziChord.apk
+          gh release create "v1.${{ github.run_number }}" AiziChord.apk --title "אייזיקורד 1.${{ github.run_number }}" --notes "קובץ התקנה לאנדרואיד (APK)." --latest

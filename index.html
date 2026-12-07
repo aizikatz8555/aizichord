@@ -2,8 +2,9 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>אייזיקורד · AiziChord</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1c1210">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -19,6 +20,7 @@ body{margin:0;background:radial-gradient(1100px 520px at 90% -10%,#3b1f16 0,tran
 h1,h2,h3{font-family:Rubik,Heebo,sans-serif;margin:0 0 .35em;line-height:1.1;font-weight:800}
 h1{font-size:clamp(28px,3.4vw,42px)}h2{font-size:23px}h3{font-size:17px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
 </style>
 </head>
 <body>
@@ -70,6 +72,18 @@ input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px;min-height:0
 .tip:hover,.tip.on{background:var(--gold);color:#1c1210}
 #tipBox{position:fixed;z-index:200;width:max-content;max-width:min(320px,90vw);background:#f4e8d6;color:#1c1210;border-radius:12px;padding:12px 14px;font:14.5px/1.55 Heebo,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);display:none;text-align:right}
 #tipBox b{display:block;margin-bottom:4px;font-size:15.5px}
+@media(max-width:700px){
+ .top{gap:6px;padding:8px 10px}.brand{font-size:18px}
+ nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}
+ nav button{flex:none;padding:8px 11px}
+ main{padding:14px 10px 60px}.card{padding:14px}h1{font-size:26px}h2{font-size:20px}
+ .bar{grid-template-columns:minmax(0,1fr)}.tab{grid-template-columns:20px repeat(var(--n),minmax(15px,1fr))}
+ .sgrid{gap:2px}.scell{padding:6px 0 4px}.scell svg{height:40px}.scell .cnt{font-size:12px}
+ .cdbox.big .cd{width:110px;height:134px}#lvNow{font-size:52px}
+ .mstat{gap:14px}.mstat b{font-size:24px}.cgN{font-size:72px}
+ .sheet{padding:12px;max-height:65vh}.tbox{margin-inline-start:0}.fb svg{min-width:680px}
+ .stats b{font-size:30px}
+}
 details.help{background:var(--p2);border-radius:12px;padding:10px 14px}details.help summary{cursor:pointer;font-weight:600}
 </style>
 
@@ -132,6 +146,11 @@ details.help{background:var(--p2);border-radius:12px;padding:10px 14px}details.h
     <div class="sp"></div>
     <div id="tdList"></div>
   </div>
+  <div class="sp"></div>
+  <div class="card"><h3>גיבוי והעברה בין מכשירים <button type="button" class="tip" data-tip="backup" aria-label="הסבר">?</button></h3>
+   <div class="row"><button class="btn pri" id="bkpSave">שמור קובץ גיבוי</button><button class="btn" id="bkpCopy">העתק גיבוי כטקסט</button><label class="btn" for="bkpFile" style="display:inline-flex;align-items:center">שחזר מקובץ</label><input type="file" id="bkpFile" accept=".json,application/json,text/plain" hidden><button class="btn" id="bkpPasteBtn">שחזר מטקסט</button></div>
+   <textarea id="bkpText" rows="4" style="width:100%;margin-top:10px;display:none" dir="ltr" placeholder="הדבק כאן את טקסט הגיבוי ולחץ שוב על שחזר מטקסט"></textarea>
+   <p class="small mute" style="margin:8px 0 0">הגיבוי כולל את השירים והאקורדים שזוהו, ספר השירים, התבניות שלך, התוצאות ויומן האימונים. קובצי שמע לא נכללים בו.</p></div>
   <div class="sp"></div>
   <details class="help"><summary>מילון מושגים (כל ההסברים במקום אחד)</summary><div id="glossList" style="margin-top:6px"></div></details>
 </section>
@@ -712,6 +731,7 @@ textarea.mono{font-family:"Courier New",monospace;width:100%;white-space:pre;ove
 
 <script>
 {
+const IS_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 /* ===================== UTIL ===================== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
@@ -805,7 +825,7 @@ function makeSeg(onNote){let cand=null,cnt=0,lastReg=null,fresh=false;Mic.onset.
 
 /* ===================== NAV ===================== */
 let VIEW='today',EAR='echo';
-function show(v){if(!$('#v-'+v))v='today';VIEW=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}if(v==='today')renderToday();if(v==='song')requestAnimationFrame(drawWave);if(v==='scales')scaleRender();if(v==='book')bkRenderList();if(v==='chords')clRender();if(v==='strum')stPreview();if(v!=='strum'&&ST.on)stStop();window.scrollTo(0,0)}
+function show(v){if(!$('#v-'+v))v='today';VIEW=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));{const nb=$('#nav button.on');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest',inline:'nearest'})}if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}if(v==='today')renderToday();if(v==='song')requestAnimationFrame(drawWave);if(v==='scales')scaleRender();if(v==='book')bkRenderList();if(v==='chords')clRender();if(v==='strum')stPreview();if(v!=='strum'&&ST.on)stStop();window.scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function earTab(s){EAR=s;$$('#earTabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('.ear').forEach(x=>x.hidden=x.dataset.s!==s)}
@@ -1121,7 +1141,7 @@ async function recStart(len){if(Rec.mr)return;if(!await Mic.start())return;if(!w
  mr.onstop=()=>{const type=mr.mimeType||'audio/webm',b=new Blob(ch,{type});Rec.list.unshift({url:URL.createObjectURL(b),t0:Rec.t0,at:new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),dur:(performance.now()-Rec.st)/1000,ext:type.includes('ogg')?'ogg':type.includes('mp4')?'m4a':'webm'});if(Rec.list.length>12)Rec.list.pop();Rec.mr=null;renderRec()};
  Rec.t0=Song.time();Rec.st=performance.now();mr.start();Rec.mr=mr;clearTimeout(Rec.tm);if(len)Rec.tm=setTimeout(recStop,len*1000+150);renderRec()}
 function recStop(){clearTimeout(Rec.tm);if(Rec.mr&&Rec.mr.state!=='inactive')Rec.mr.stop()}
-function renderRec(){$('#recBtn').textContent=Rec.mr?'■ עצור הקלטה':'● הקלט';$('#recList').innerHTML=Rec.list.length?Rec.list.map((r,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><b>הקלטה ${Rec.list.length-i}</b><span class="small mute">${r.at} · ${Math.round(r.dur)} שנ׳ · מנקודה ${fmt(r.t0)}</span><button class="btn sm" data-rp="${i}">השמע</button><button class="btn sm" data-rw="${i}">השמע יחד עם השיר</button><a class="btn sm" href="${r.url}" download="recording-${Rec.list.length-i}.${r.ext}">הורד</a></div>`).join(''):'<p class="small mute" style="margin:0">הקלט את עצמך מנגן מעל השיר ושמע מיד איך זה נשמע. ההקלטות נשמרות עד שסוגרים את הדף, ואפשר להוריד אותן.</p>'}
+function renderRec(){$('#recBtn').textContent=Rec.mr?'■ עצור הקלטה':'● הקלט';$('#recList').innerHTML=Rec.list.length?Rec.list.map((r,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><b>הקלטה ${Rec.list.length-i}</b><span class="small mute">${r.at} · ${Math.round(r.dur)} שנ׳ · מנקודה ${fmt(r.t0)}</span><button class="btn sm" data-rp="${i}">השמע</button><button class="btn sm" data-rw="${i}">השמע יחד עם השיר</button>${IS_APP?'':`<a class="btn sm" href="${r.url}" download="recording-${Rec.list.length-i}.${r.ext}">הורד</a>`}</div>`).join(''):'<p class="small mute" style="margin:0">הקלט את עצמך מנגן מעל השיר ושמע מיד איך זה נשמע. ההקלטות נשמרות עד שסוגרים את הדף, ואפשר להוריד אותן.</p>'}
 $('#recBtn').onclick=()=>Rec.mr?recStop():recStart(0);
 let recAudio=null;
 $('#recList').addEventListener('click',e=>{const p=e.target.closest('[data-rp]'),w=e.target.closest('[data-rw]');if(!p&&!w)return;const r=Rec.list[+(p?p.dataset.rp:w.dataset.rw)];if(recAudio)recAudio.pause();recAudio=new Audio(r.url);if(w){Song.seek(r.t0);Song.play()}recAudio.play()});
@@ -1466,6 +1486,7 @@ const TIP={
  box:['תיבה בסולם','קטע של 4 או 5 שריגים שבו אפשר לנגן את כל הסולם בלי להזיז את היד. לומדים תיבה אחת, ואחר כך לומדים לעבור בין תיבות.'],
  degrees:['דרגות על הצוואר','במקום שמות הצלילים מוצג התפקיד של כל צליל בסולם: 1 הוא הטוניקה, b3 הוא הטרצה הקטנה (המינורית) וכן הלאה. זה עוזר להבין למה צליל נשמע "נכון".'],
  scan:['סריקה מלאה','האתר מנגן את הסרטון מההתחלה עד הסוף ומקליט את הצליל דרך שיתוף הכרטיסייה. אחר כך הוא מנתח את כל השיר ומשבץ את האקורדים בציר הזמן, ובזמן הנגינה מוצג תמיד גם האקורד הבא. הסריקה נשמרת לשיר, כך שאין צורך לסרוק אותו שוב.'],
+ backup:['גיבוי והעברה','כל מה ששמרת נשמר רק בדפדפן או באפליקציה שבהם עבדת. כדי להעביר את הנתונים מהמחשב לטלפון: במחשב לוחצים "העתק גיבוי כטקסט" ושולחים את הטקסט לעצמך, למשל במייל. בטלפון לוחצים "שחזר מטקסט", מדביקים ומאשרים.'],
  chordlib:['ספריית אקורדים','כאן רואים כל אקורד: איך מנגנים אותו, מאילו צלילים הוא בנוי ואיך הוא נשמע. בוחרים צליל בסיס (למשל A) ואז סוג אקורד (מינור, 7 וכן הלאה). אקורד מספר שירים אפשר לפתוח כאן בלחיצה כפולה עליו.'],
  diagram:['איך קוראים אצבוע','6 הקווים העומדים הם המיתרים: משמאל E העבה ומימין e הדק. הקווים השוכבים הם השריגים, והקו העבה למעלה הוא ראש הצוואר. נקודה כתומה: ללחוץ שם. עיגול ריק למעלה: לנגן את המיתר פתוח. איקס: לא לנגן את המיתר. מספר בצד: מאיזה שריג האצבוע מתחיל.'],
  barre:['ברה','פס כתום לרוחב האצבוע פירושו ברה: האצבע המורה שוכבת ולוחצת על כמה מיתרים יחד באותו שריג. זה קשה בהתחלה, ונהיה קל עם תרגול. בזכות הברה אפשר לנגן כל אקורד בכל מקום על הצוואר, בלי ללמוד צורה חדשה.'],
@@ -1494,6 +1515,15 @@ window.addEventListener('scroll',()=>{if(tipOpen&&performance.now()-tipAt>600)cl
 function micLoop(){if(Mic.on&&(VIEW==='tune'||(VIEW==='ear'&&(EAR==='echo'||EAR==='find'||EAR==='deg')))){const p=Mic.pitch();if(VIEW==='tune')tnFeed(p);else if(EAR==='echo')ecSeg.feed(p);else if(EAR==='deg')dgSeg.feed(p);else fdFeed(p)}requestAnimationFrame(micLoop)}
 requestAnimationFrame(micLoop);
 
+/* ===================== BACKUP + DEVICE ===================== */
+function bkpData(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('gb_'))d[k]=localStorage.getItem(k)}return JSON.stringify({app:'aizichord',v:1,at:new Date().toISOString(),data:d})}
+function bkpRestore(txt){let o;try{o=JSON.parse(txt)}catch(e){return toast('הטקסט לא נראה כמו גיבוי של אייזיקורד')}if(!o||o.app!=='aizichord'||!o.data)return toast('זה לא גיבוי של אייזיקורד');if(!window.confirm('השחזור יחליף את הנתונים שבמכשיר הזה. להמשיך?'))return;Object.entries(o.data).forEach(([k,v])=>{try{localStorage.setItem(k,v)}catch(e){}});toast('שוחזר! טוען מחדש…');setTimeout(()=>location.reload(),900)}
+$('#bkpSave').onclick=()=>{if(IS_APP)return copyText(bkpData());const b=new Blob([bkpData()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='aizichord-backup-'+todayKey()+'.json';document.body.appendChild(a);a.click();a.remove()};
+$('#bkpCopy').onclick=()=>copyText(bkpData());
+$('#bkpFile').onchange=async e=>{const f=e.target.files[0];if(f)bkpRestore(await f.text());e.target.value=''};
+$('#bkpPasteBtn').onclick=()=>{const t=$('#bkpText');if(t.style.display==='none'){t.style.display='block';t.focus();return}if(t.value.trim())bkpRestore(t.value.trim());else toast('הדבק קודם את טקסט הגיבוי')};
+if(IS_APP)$('#bkpSave').textContent='העתק גיבוי';
+if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)$('#capBox').innerHTML='<p class="small mute" style="margin:0">פענוח חי וסריקה מלאה של שיר מיוטיוב זמינים רק במחשב, ב-Chrome. כאן אפשר לנגן את הסרטון, להוסיף אקורדים ידנית ולהשתמש באקורדים שנסרקו במחשב (אחרי גיבוי ושחזור). בקובץ שמע הניתוח המלא עובד גם כאן.</p>';
 /* ===================== START ===================== */
 renderChords();renderAB();scaleRender();setMode('yt');
 show(location.hash.slice(1)||'today');
