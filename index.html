@@ -152,6 +152,8 @@ details.help{background:var(--p2);border-radius:12px;padding:10px 14px}details.h
    <textarea id="bkpText" rows="4" style="width:100%;margin-top:10px;display:none" dir="ltr" placeholder="הדבק כאן את טקסט הגיבוי ולחץ שוב על שחזר מטקסט"></textarea>
    <p class="small mute" style="margin:8px 0 0">הגיבוי כולל את השירים והאקורדים שזוהו, ספר השירים, התבניות שלך, התוצאות ויומן האימונים. קובצי שמע לא נכללים בו.</p></div>
   <div class="sp"></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">בדיקת צליל</h3><button class="btn" id="sndTest">השמע 8 צלילים לבדיקה</button></div><p class="small mute" id="sndInfo" style="margin:8px 0 0">אם ההשמעות נעצרות, לחץ כאן ושלח לי צילום של השורה הזו.</p></div>
+  <div class="sp"></div>
   <details class="help"><summary>מילון מושגים (כל ההסברים במקום אחד)</summary><div id="glossList" style="margin-top:6px"></div></details>
 </section>
 
@@ -767,13 +769,18 @@ const keyOpts=(sel)=>NN.map((n,i)=>`<option value="${i}"${i===sel?' selected':''
 
 /* ===================== AUDIO ENGINE ===================== */
 let AC=null,master=null;
-function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.85;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});master=AC.createGain();master.gain.value=.7;const lim=AC.createWaveShaper(),n=1024,cv=new Float32Array(n);for(let i=0;i<n;i++){const x=i/(n-1)*2-1;cv[i]=Math.tanh(1.4*x)/Math.tanh(1.4)}lim.curve=cv;master.connect(lim);lim.connect(AC.destination)}if(AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{});return AC}
+['pointerdown','keydown','touchend'].forEach(ev=>document.addEventListener(ev,()=>{if(AC&&AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{})},true));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AC&&AC.state!=='running')AC.resume().catch(()=>{})});
 document.addEventListener('pointerdown',()=>ac(),{once:true});
 const pcache={};
-function pluckBuf(m){if(pcache[m])return pcache[m];const sr=AC.sampleRate,f=mf(m),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.4);const b=AC.createBuffer(1,len,sr),y=b.getChannelData(0);let l=0;for(let i=0;i<N;i++){l=l*.5+(Math.random()*2-1)*.5;y[i]=l}const d=.9962+.0034*(1-Math.min(1,f/900));for(let i=N+1;i<len;i++)y[i]=d*.5*(y[i-N]+y[i-N-1]);y[N]=y[N]||0;const fo=Math.floor(sr*.25);for(let i=0;i<fo;i++)y[len-1-i]*=i/fo;let mx=0;for(let i=0;i<N*4&&i<len;i++)mx=Math.max(mx,Math.abs(y[i]));const g=.6/(mx||1);for(let i=0;i<len;i++)y[i]*=g;return pcache[m]=b}
-function playNote(m,t,v=.5,damp){ac();const s=AC.createBufferSource();s.buffer=pluckBuf(m);const g=AC.createGain();g.gain.value=v;s.connect(g);g.connect(master);const w=t||AC.currentTime;s.start(w);if(damp){g.gain.setValueAtTime(v,w+damp);g.gain.setTargetAtTime(0,w+damp,.02);s.stop(w+damp+.3)}return s}
+function pluckBuf(m){m=Math.round(m);if(!isFinite(m)||m<20||m>110)return null;if(pcache[m])return pcache[m];const sr=AC.sampleRate,f=mf(m),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.4);const b=AC.createBuffer(1,len,sr),y=b.getChannelData(0);let l=0;for(let i=0;i<N;i++){l=l*.5+(Math.random()*2-1)*.5;y[i]=l}const d=.9962+.0034*(1-Math.min(1,f/900));for(let i=N+1;i<len;i++)y[i]=d*.5*(y[i-N]+y[i-N-1]);y[N]=y[N]||0;const fo=Math.floor(sr*.25);for(let i=0;i<fo;i++)y[len-1-i]*=i/fo;let mx=0;for(let i=0;i<N*4&&i<len;i++)mx=Math.max(mx,Math.abs(y[i]));const g=.6/(mx||1);for(let i=0;i<len;i++){const v=y[i]*g;y[i]=isFinite(v)?v:0}return pcache[m]=b}
+const AERR=[];function aerr(e){const m=(e&&(e.message||e))+'';if(!AERR.includes(m)){AERR.push(m);console.error('audio',e);toast('שגיאת שמע: '+m)}}
+function playNote(m,t,v,damp){try{return playNote0(m,t,v,damp)}catch(e){aerr(e);return null}}
+function playNote0(m,t,v=.5,damp){ac();const pb=pluckBuf(m);if(!pb)return null;if(!isFinite(v))v=.5;if(t!==undefined&&!isFinite(t))t=0;const s=AC.createBufferSource();s.buffer=pb;const g=AC.createGain();g.gain.value=v;s.connect(g);g.connect(master);const w=t||AC.currentTime;s.start(w);if(damp){g.gain.setValueAtTime(v,w+damp);g.gain.setTargetAtTime(0,w+damp,.02);s.stop(w+damp+.3)}return s}
 function strum(ms,t,v=.38,up){const a=up?[...ms].reverse():ms;a.forEach((m,i)=>playNote(m,t+i*.017,v))}
-function click(t,acc){ac();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1700:1050;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.55:.32,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
+function click(t,acc){try{click0(t,acc)}catch(e){aerr(e)}}
+function click0(t,acc){ac();if(!isFinite(t))t=AC.currentTime;const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1700:1050;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.55:.32,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
 
 /* ===================== CHORDS ===================== */
 const OPEN={C:[-1,3,2,0,1,0],D:[-1,-1,0,2,3,2],G:[3,2,0,0,0,3],Dm:[-1,-1,0,2,3,1],D7:[-1,-1,0,2,1,2],C7:[-1,3,2,3,1,0],G7:[3,2,0,0,0,1],B7:[-1,2,1,2,0,2],Dm7:[-1,-1,0,2,1,1],Cmaj7:[-1,3,2,0,0,0],Fmaj7:[-1,-1,3,2,1,0],Amaj7:[-1,0,2,1,2,0],Dmaj7:[-1,-1,0,2,2,2],Gmaj7:[3,2,0,0,0,2],Asus2:[-1,0,2,2,0,0],Asus4:[-1,0,2,2,3,0],Dsus2:[-1,-1,0,2,3,0],Dsus4:[-1,-1,0,2,3,3],Esus4:[0,2,2,2,0,0],Cadd9:[-1,3,2,0,3,0]};
@@ -841,6 +848,7 @@ function makeSeg(onNote){let cand=null,cnt=0,lastReg=null,fresh=false;Mic.onset.
 let VIEW='today',EAR='echo';
 function show(v){if(!$('#v-'+v))v='today';VIEW=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));{const nb=$('#nav button.on');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:'nearest',inline:'nearest'})}if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}if(v==='today')renderToday();if(v==='song')requestAnimationFrame(drawWave);if(v==='scales')scaleRender();if(v==='book')bkRenderList();if(v==='chords')clRender();if(v==='strum')stPreview();if(v!=='strum'&&ST.on)stStop();window.scrollTo(0,0)}
 $$('#nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+window.addEventListener('error',e=>{if(/Audio|audio|buffer|gain|start|stop/.test(e.message||''))aerr(e.message)});
 window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
 function earTab(s){EAR=s;$$('#earTabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('.ear').forEach(x=>x.hidden=x.dataset.s!==s)}
 $$('#earTabs .btn').forEach(b=>b.addEventListener('click',()=>earTab(b.dataset.s)));
@@ -1548,6 +1556,7 @@ $('#bkpFile').onchange=async e=>{const f=e.target.files[0];if(f)bkpRestore(await
 $('#bkpPasteBtn').onclick=()=>{const t=$('#bkpText');if(t.style.display==='none'){t.style.display='block';t.focus();return}if(t.value.trim())bkpRestore(t.value.trim());else toast('הדבק קודם את טקסט הגיבוי')};
 if(IS_APP)$('#bkpSave').textContent='העתק גיבוי';
 if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)$('#capBox').innerHTML='<p class="small mute" style="margin:0">פענוח חי וסריקה מלאה של שיר מיוטיוב זמינים רק במחשב, ב-Chrome. כאן אפשר לנגן את הסרטון, להוסיף אקורדים ידנית ולהשתמש באקורדים שנסרקו במחשב (אחרי גיבוי ושחזור). בקובץ שמע הניתוח המלא עובד גם כאן.</p>';
+$('#sndTest').onclick=()=>{ac();const t=AC.currentTime+.08,t0=AC.currentTime;[60,62,64,65,67,69,71,72].forEach((m,i)=>playNote(m,t+i*.25,.5));const info=()=>$('#sndInfo').textContent=`מצב: ${AC.state} · שעון: ${(AC.currentTime-t0).toFixed(2)} ש׳ · דגימה: ${AC.sampleRate} · השהיה: ${Math.round((AC.baseLatency||0)*1000)}ms · שגיאות: ${AERR.length?AERR.join(' | '):'אין'}`;info();setTimeout(info,1200);setTimeout(info,2600)};
 /* ===================== START ===================== */
 renderChords();renderAB();scaleRender();setMode('yt');
 show(location.hash.slice(1)||'today');
