@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>גיטרה באוזן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: סטודיו אימון אישי – ענייני, חם, מוזיקלי
+   IDEA: צוואר גיטרה מעץ רוזווד עם מיתרים ושריגים
+   PICTURE: הצוואר עצמו, הטאבים וציר האקורדים הם התמונה
+   COLOUR/TYPE: רוזווד כהה, שנהב, כתום-מפרט חד; Rubik לכותרות, Heebo לטקסט
+   LAYOUT: לשוניות עליונות, אזור עבודה רחב, כרטיסים */
+:root{--bg:#1c1210;--p1:#271814;--p2:#33211b;--line:#4b3128;--ink:#f4e8d6;--mute:#c3a990;--acc:#ff6b3d;--acc2:#ffb347;--gold:#e8c88e;--ok:#6fd59a;--bad:#ff6b6b;--warn:#ffd166;--r:14px;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:radial-gradient(1100px 520px at 90% -10%,#3b1f16 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;min-height:100vh;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,sans-serif;margin:0 0 .35em;line-height:1.1;font-weight:800}
+h1{font-size:clamp(28px,3.4vw,42px)}h2{font-size:23px}h3{font-size:17px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:16px;padding:10px max(3vw,14px);background:rgba(28,18,16,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:800 21px Rubik,sans-serif;color:var(--gold);white-space:nowrap}
+nav{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--mute);font:500 15px Heebo,sans-serif;padding:9px 13px;border-radius:10px;cursor:pointer;min-height:40px}
+nav button:hover{color:var(--ink)}
+nav button.on{background:var(--p2);color:var(--ink);box-shadow:inset 0 -3px 0 var(--acc)}
+.tbox{margin-inline-start:auto;display:none;align-items:center;gap:10px;background:var(--acc);color:#1c1210;font-weight:700;padding:5px 6px 5px 14px;border-radius:999px}
+.tbox.on{display:flex}.tbox button{background:#1c1210;color:var(--ink);border:0;border-radius:999px;padding:4px 10px;cursor:pointer;font:500 13px Heebo}
+main{max-width:1280px;margin:0 auto;padding:22px max(3vw,14px) 70px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--p1);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:920px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{height:14px}
+.btn{background:var(--p2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:500 15px Heebo,sans-serif;cursor:pointer;min-height:40px;white-space:nowrap}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1c1210;font-weight:700}
+.btn.on{background:var(--gold);color:#1c1210;border-color:var(--gold)}
+.btn.sm{padding:4px 10px;min-height:32px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:default}
+.micbtn.on{background:#1f3b2b;border-color:var(--ok);color:var(--ok)}
+input,select,textarea{background:#140c0a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:16px Heebo,sans-serif;min-height:40px}
+input[type=range]{padding:0;accent-color:var(--acc);min-height:0}
+input[type=checkbox]{accent-color:var(--acc);width:18px;height:18px;min-height:0}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+.lab{font-size:13.5px;color:var(--mute);display:block;margin-bottom:4px}
+.fld{display:flex;flex-direction:column}
+.chk{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer}
+.fb{direction:ltr;overflow-x:auto;border-radius:10px}.fb svg{display:block;min-width:760px;width:100%;height:auto}
+.fbs{fill:#c3a990;font:600 13px Heebo;text-anchor:middle}.fbn{fill:#8d7563;font:12px Heebo;text-anchor:middle}
+.nt{pointer-events:none}.nt circle{fill:#f4e8d6;stroke:#1c1210;stroke-width:1.5}.nt text{fill:#1c1210;font:700 11.5px Heebo;text-anchor:middle}
+.nt.root circle{fill:var(--acc)}.nt.dim circle{fill:#5d4538;stroke:none}.nt.dim text{fill:#c9b29b}
+.nt.now circle{fill:var(--acc2);stroke:#fff;stroke-width:2.5}.nt.hl circle{fill:#7cc4ff}.nt.ok circle{fill:var(--ok)}.nt.bad circle{fill:var(--bad)}
+.hit{fill:transparent;cursor:pointer}.hit:hover{fill:rgba(255,179,71,.18)}
+.cd{width:86px;height:104px}.cd line{stroke:#c9b79c;stroke-width:1.2}.cdn{fill:var(--ink);font:700 13px Heebo}.cdf{fill:var(--mute);font:11px Heebo}.cdx{fill:var(--mute);font:11px Heebo}.cdo{fill:none;stroke:var(--ink);stroke-width:1.3}.cdd{fill:var(--acc)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);background:#f4e8d6;color:#1c1210;padding:12px 18px;border-radius:12px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:99;max-width:min(560px,92vw);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--p2);border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-size:14px}
+.tabs2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tip{display:inline-grid;place-items:center;width:22px;height:22px;min-height:0;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font:700 12.5px/1 Heebo,sans-serif;cursor:pointer;margin-inline:6px;vertical-align:middle;padding:0;flex:none}
+.tip:hover,.tip.on{background:var(--gold);color:#1c1210}
+#tipBox{position:fixed;z-index:200;width:max-content;max-width:min(320px,90vw);background:#f4e8d6;color:#1c1210;border-radius:12px;padding:12px 14px;font:14.5px/1.55 Heebo,sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.5);display:none;text-align:right}
+#tipBox b{display:block;margin-bottom:4px;font-size:15.5px}
+details.help{background:var(--p2);border-radius:12px;padding:10px 14px}details.help summary{cursor:pointer;font-weight:600}
+</style>
+
+<header class="top">
+  <div class="brand"><svg width="26" height="30" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1C5 1 1 5 1 10c0 8 8 17 12 19 4-2 12-11 12-19 0-5-4-9-12-9z" fill="#ff6b3d"/><path d="M7 9h12M7 13h12M8 17h10" stroke="#1c1210" stroke-width="1.6" opacity=".55"/></svg>גיטרה באוזן</div>
+  <nav id="nav">
+    <button data-v="today">אימון יומי</button>
+    <button data-v="song">פענוח שיר</button>
+    <button data-v="book">ספר שירים</button>
+    <button data-v="chords">ספריית אקורדים</button>
+    <button data-v="strum">פריטה במפרט</button>
+    <button data-v="arp">ארפג׳יו באצבעות</button>
+    <button data-v="ear">אימון שמיעה</button>
+    <button data-v="scales">סולמות וסולו</button>
+    <button data-v="tune">כוונון</button>
+  </nav>
+  <div class="tbox" id="tbox"><span id="tLabel"></span><b id="tTime">0:00</b><button id="tStop">עצור</button></div>
+</header>
+
+<main>
+<!-- ================= TODAY ================= -->
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 4px}.stat b{display:block;font:800 38px Rubik;color:var(--gold);line-height:1}.stat span{color:var(--mute);font-size:14px}
+.days{display:flex;align-items:flex-end;gap:6px;height:120px;padding-top:8px}
+.day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.day i{display:block;width:100%;max-width:26px;background:var(--acc);border-radius:5px 5px 2px 2px;min-height:3px}
+.day.z i{background:var(--line)}.day span{font-size:11.5px;color:var(--mute)}
+.rt{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.rt:first-child{border-top:0}
+.rt .ck{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);background:none;color:transparent;font-size:20px;cursor:pointer}
+.rt.done .ck{background:var(--ok);border-color:var(--ok);color:#1c1210}
+.rt.done b{text-decoration:line-through;opacity:.7}
+.rt span.d{display:block;color:var(--mute);font-size:14px}
+.rt .mins{color:var(--gold);font-weight:700;white-space:nowrap}
+@media(max-width:560px){.rt{grid-template-columns:40px minmax(0,1fr) auto}.rt .mins{display:none}}
+</style>
+<section class="view" id="v-today">
+  <div class="hero">
+    <div class="card">
+      <h1>האימון של היום</h1>
+      <div class="mute" id="tdDate"></div>
+      <div class="stats">
+        <div class="stat"><b id="tdMin">0</b><span>דקות היום</span></div>
+        <div class="stat"><b id="tdStreak">0</b><span>ימים ברצף</span></div>
+        <div class="stat"><b id="tdTotal">0</b><span>שעות סה״כ</span></div>
+      </div>
+      <div class="days" id="tdDays"></div>
+    </div>
+    <div class="card">
+      <h3>הערות לעצמי</h3>
+      <p class="small mute" style="margin:0 0 8px">מה עבד, מה קשה, על מה לחזור מחר. נשמר אוטומטית.</p>
+      <textarea id="tdNote" rows="6" style="width:100%;resize:vertical" placeholder="למשל: טראוויס על Am-F נקי ב-80, ב-95 מתפרק"></textarea>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0">תוכנית מוצעת (כ-40 דקות)</h2><span class="small mute">הכול פתוח תמיד. אפשר לדלג, לשנות סדר או לעבוד חופשי.</span></div>
+    <div class="sp"></div>
+    <div id="tdList"></div>
+  </div>
+  <div class="sp"></div>
+  <details class="help"><summary>מילון מושגים (כל ההסברים במקום אחד)</summary><div id="glossList" style="margin-top:6px"></div></details>
+</section>
+
+<!-- ================= SONG ================= -->
+<style>
+.vid{position:relative;aspect-ratio:16/9;background:#0e0807;border-radius:12px;overflow:hidden;display:grid;place-items:center}
+.vid iframe,#ytBox{position:absolute;inset:0;width:100%;height:100%;border:0}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--mute);cursor:pointer}
+.drop.over{border-color:var(--acc);color:var(--ink)}
+.wavewrap{position:relative;height:150px;margin-top:10px;background:#140c0a;border-radius:10px;cursor:crosshair;touch-action:none}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.tr{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tr .tm{font:600 15px Heebo;font-variant-numeric:tabular-nums;min-width:96px;text-align:center;direction:ltr}
+#lvNow{font:800 clamp(54px,7vw,84px)/1 Rubik;color:var(--gold);text-align:center;margin:6px 0 2px;direction:ltr}
+.nxt{text-align:center;color:var(--mute);font-size:15px;min-height:22px}
+.chroma{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;height:90px;align-items:end;direction:ltr;margin-top:10px}
+.chroma div{background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;transition:height .1s}
+.chroma.lbl{height:auto;align-items:start}.chroma.lbl span{font-size:10.5px;color:var(--mute);text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;max-height:260px;overflow:auto;padding:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--p2);border:1px solid var(--line);border-radius:9px;padding:4px 4px 4px 9px;cursor:pointer;font-size:14px}
+.chip small{color:var(--mute);font-variant-numeric:tabular-nums}
+.chip b{font:700 15px Heebo;color:var(--ink)}
+.chip.man{border-color:var(--gold)}.chip.cur{background:var(--acc);border-color:var(--acc)}.chip.cur b,.chip.cur small{color:#1c1210}
+.chip .x{background:none;border:0;color:var(--mute);cursor:pointer;font-size:15px;padding:0 5px}
+.guess .chip.auto b,.guess #lvNow{filter:blur(9px)}
+.diag{display:flex;flex-wrap:wrap;gap:6px;direction:ltr}
+.ubar{display:grid;grid-template-columns:54px minmax(0,1fr) 40px;gap:8px;align-items:center;direction:ltr;font-size:14px;margin:3px 0}
+.ubar i{display:block;height:10px;background:var(--gold);border-radius:5px}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:8px;display:none}.prog i{display:block;height:100%;background:var(--acc);width:0}
+.keybig{font:800 30px Rubik;color:var(--ink)}
+</style>
+<section class="view" id="v-song">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px">
+    <h1 style="margin:0">פענוח שיר לפי שמיעה</h1>
+    <div class="tabs2" style="margin:0"><button class="btn on" id="mYt">יוטיוב</button><button class="btn" id="mFile">קובץ שמע</button></div>
+  </div>
+  <div class="grid g2" id="songPanel">
+    <div class="card">
+      <div id="srcYt">
+        <div class="row"><input id="ytUrl" style="flex:1" placeholder="הדבק קישור יוטיוב (youtube.com/watch?v=… או youtu.be/…)" dir="ltr"><button class="btn pri" id="ytGo">טען</button></div>
+        <div class="sp"></div>
+        <div class="vid"><div id="ytBox"></div><span class="mute small" id="ytHint">כאן יופיע הסרטון</span></div>
+      </div>
+      <div id="srcFile" hidden>
+        <label class="drop" id="drop"><input type="file" id="fileIn" accept="audio/*,video/mp4" hidden><b>גרור לכאן קובץ שיר</b> או לחץ לבחירה<br><span class="small">MP3, WAV, M4A, MP4 · הקובץ נשאר במחשב שלך ולא עולה לשום מקום</span></label>
+        <div class="prog" id="anProg"><i></i></div>
+        <div class="small mute" id="fileName" style="margin-top:6px"></div>
+      </div>
+      <div class="wavewrap" id="waveWrap"><canvas id="wave"></canvas></div>
+      <div class="small mute" style="margin-top:4px">לחיצה על הציר קופצת לנקודה. גרירה מסמנת קטע לחזרה בלולאה.</div>
+      <div class="tr">
+        <button class="btn pri" id="tPlay" style="min-width:60px">▶</button>
+        <button class="btn" id="tBack" title="5 שניות אחורה">−5ש׳</button>
+        <button class="btn" id="tFwd" title="5 שניות קדימה">+5ש׳</button>
+        <span class="tm" id="tTimeLbl">0:00 / 0:00</span>
+        <span class="mute small">מהירות:</span>
+        <span class="row" id="speeds" style="gap:4px"></span>
+      </div>
+      <div class="tr">
+        <button class="btn sm" id="setA">סמן A</button><button class="btn sm" id="setB">סמן B</button>
+        <button class="btn sm" id="loopBtn">לולאה A–B</button><button class="btn sm" id="clrAB">נקה</button>
+        <span class="small mute" id="abLbl"></span>
+      </div>
+      <p class="small mute" style="margin:8px 0 0">קיצורי מקלדת: רווח לניגון ועצירה, חצים ל-5 שניות, ‎[‎ ו-‎]‎ לסימון A ו-B, ‏L ללולאה</p>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">מה מתנגן עכשיו</h3><label class="chk small"><input type="checkbox" id="guessT"> מצב ניחוש (מסתיר תשובות)</label></div>
+      <div class="now" id="lvNow">–</div>
+      <div class="nxt" id="lvNext"></div>
+      <div class="nxt" id="lvNote"></div>
+      <div class="chroma" id="chroma"></div>
+      <div class="chroma lbl" id="chromaL"></div>
+      <button class="btn" id="frzBtn" style="width:100%;margin-top:10px">מה מתנגן כאן? עצור והצג את הצלילים</button>
+      <div class="sp"></div>
+      <div id="capBox">
+        <button class="btn pri" id="capBtn" style="width:100%">פענוח חי מיוטיוב</button>
+        <p class="small mute" style="margin:8px 0 0">ב-Chrome ייפתח חלון שיתוף. בחר <b>"הכרטיסייה הזו"</b>, סמן <b>"שתף גם את האודיו של הכרטיסייה"</b> ולחץ שיתוף. מעכשיו כל מה שמתנגן מזוהה ונרשם לציר.</p>
+      </div>
+      <p class="small mute" id="fileLiveNote" hidden style="margin:0">בקובץ שמע, הניתוח המלא מתבצע מיד בטעינה. כאן מוצג האקורד בנקודה הנוכחית בשיר.</p>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <h3 style="margin:0">ציר האקורדים</h3>
+      <div class="row">
+        <input id="manCh" placeholder="אקורד, למשל Am" dir="ltr" style="width:130px">
+        <button class="btn sm" id="manAdd">הוסף בנקודה הנוכחית</button>
+        <button class="btn sm" id="copyCh">העתק כטקסט</button>
+        <button class="btn sm" id="clrCh">נקה אוטומטיים</button>
+      </div>
+    </div>
+    <p class="small mute" style="margin:6px 0 10px">לחיצה על אקורד קופצת אליו. אקורדים שהוספת בעצמך מסומנים במסגרת זהב, ואם מוסיפים אקורד ידני באותה נקודה הוא מחליף את הזיהוי האוטומטי. הכול נשמר לשיר הזה בדפדפן.</p>
+    <div class="chips" id="chips"><span class="mute small">עדיין אין אקורדים. טען שיר והפעל פענוח.</span></div>
+  </div>
+  <div class="sp"></div>
+  <div class="card" id="frzCard" hidden>
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0" id="frzTitle">צלילים ברגע הזה</h3><div class="row"><button class="btn sm" id="frzPlay">השמע את הצלילים</button><button class="btn sm" id="frzClose">סגור</button></div></div>
+    <div class="hist" id="frzNotes" style="margin:10px 0"></div>
+    <div class="fb" id="frzFb"></div>
+    <p class="small mute" style="margin:6px 0 0">זה ניתוח ספקטרום משוער. הצליל החזק ביותר מסומן בכתום והשאר בכחול. מתאים במיוחד לסולו ולמלודיה, ועובד טוב יותר עם המסנן "בלי בס".</p>
+  </div>
+  <div class="sp"></div>
+  <div class="grid g3">
+    <div class="card"><h3>חלקי השיר</h3><div class="row" id="secBtns" style="gap:4px"></div><div class="row" style="margin-top:8px"><input id="secName" placeholder="שם אחר" style="width:130px"><button class="btn sm" id="secAdd">הוסף</button></div><div class="chips" id="secs" style="margin-top:10px"></div><p class="small mute" style="margin-bottom:0">החלק נוסף בנקודה הנוכחית בשיר. הסימן ⟲ מפעיל לולאה על החלק.</p></div>
+    <div class="card"><h3>תרגול בלולאה</h3>
+      <label class="chk"><input type="checkbox" id="ramp"> האצה הדרגתית</label>
+      <div class="row small" style="margin-top:4px">מתחיל ב-<select id="rampStart"><option value=".5">50%</option><option value=".6" selected>60%</option><option value=".7">70%</option><option value=".8">80%</option></select> ועולה ב-5% בכל סבב, עד 100%</div>
+      <div class="sp"></div>
+      <label class="chk"><input type="checkbox" id="callResp"> שאלה ותשובה: אחרי כל סבב יש שקט, ובו אתה מנגן בחזרה</label>
+      <div class="row small" style="margin-top:4px">אורך השקט: <select id="crMul"><option value="1">כמו הקטע</option><option value="1.5">פי 1.5</option><option value="2">כפול</option></select></div>
+      <p class="small" id="lpStat" style="color:var(--gold);margin-bottom:0"></p>
+    </div>
+    <div class="card"><h3>טון ומסננים <span class="small mute">(בקובץ שמע)</span></h3>
+      <div class="row"><span class="small mute">שינוי טון</span><button class="btn sm" id="semiDn">−</button><select id="semiSel"></select><button class="btn sm" id="semiUp">+</button></div>
+      <div class="sp"></div>
+      <div class="fld"><span class="lab">מסנן האזנה</span><select id="fltSel"><option value="n">רגיל</option><option value="bass">רק בס (כדי למצוא את שורש האקורד)</option><option value="mid">אמצע (גיטרה ושירה)</option><option value="nobass">בלי בס (מלודיה וסולו)</option><option value="side">הנמכת שירה (מרכז הסטריאו)</option></select></div>
+      <p class="small mute" style="margin-bottom:0">שינוי הטון מעדכן גם את שמות האקורדים בציר.</p>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">הקלט את עצמך</h3><div class="row"><button class="btn pri" id="recBtn">● הקלט</button><label class="chk small"><input type="checkbox" id="recLoop"> הקלט אוטומטית בזמן ה"תשובה" שלך בלולאה</label></div></div><div id="recList" style="margin-top:10px"></div></div>
+
+  <div class="sp"></div>
+  <div class="grid g3">
+    <div class="card">
+      <h3>סולם ומקצב</h3>
+      <div class="keybig" id="smKey">–</div>
+      <div class="mute small" id="smKey2"></div>
+      <div class="sp"></div>
+      <div id="smUse"></div>
+    </div>
+    <div class="card">
+      <h3>קאפו וצורות אקורד</h3>
+      <div class="row"><span class="small mute">קאפו בשריג</span><select id="capoSel"></select><span class="small" id="capoTip"></span></div>
+      <div class="sp"></div>
+      <div class="diag" id="smDiag"></div>
+    </div>
+    <div class="card">
+      <h3>המהלך העיקרי</h3>
+      <div class="keybig" id="smProg" dir="ltr" style="text-align:right">–</div>
+      <p class="small mute">הרצף שחוזר הכי הרבה פעמים בשיר (בצורות שתנגן עם הקאפו שבחרת)</p>
+      <div class="row"><button class="btn sm" id="toArp">תרגל אותו בפריטה</button><button class="btn sm" id="toScale">פתח את סולם הסולו</button></div>
+    </div>
+  </div>
+  <div class="sp"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h3 style="margin:0">איפה לאלתר סולו בשיר הזה</h3><span class="small mute" id="smSolo"></span></div>
+    <div class="sp"></div>
+    <div class="fb" id="smFb"></div>
+  </div>
+  <div class="sp"></div>
+  <details class="help"><summary>שיטת עבודה מומלצת ללימוד שיר לפי שמיעה</summary>
+    <ol class="small" style="margin:8px 0 0;line-height:1.8">
+      <li>הפעל <b>מצב ניחוש</b> כדי שהתשובות יוסתרו.</li>
+      <li>בחר קטע קצר (בית או פזמון), סמן A ו-B והפעל לולאה ב-75% מהירות.</li>
+      <li>מצא קודם את <b>תו הבס</b> על המיתרים הנמוכים, כי הוא כמעט תמיד שורש האקורד.</li>
+      <li>החלט אם האקורד <b>מז׳ור או מינור</b> (שמח או עצוב), והוסף אותו ידנית לציר.</li>
+      <li>רק אז בטל את מצב הניחוש והשווה לזיהוי האוטומטי. הזיהוי הוא הערכה, והאוזן שלך היא השופטת.</li>
+      <li>למלודיה ולסולו: עבור ל<b>אימון שמיעה ← איפה הצליל</b>, זמזם את המנגינה ותראה איפה היא נמצאת על הצוואר.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ================= EAR ================= -->
+<style>
+.slots{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;margin:12px 0}
+.slot{width:54px;height:54px;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;font:700 16px Heebo}
+.slot.ok{background:var(--ok);border:0;color:#1c1210}.slot.bad{background:var(--bad);border:0;color:#1c1210}.slot.cur{border-color:var(--acc2);border-style:solid}
+.ans{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ans .btn{white-space:normal}
+.ans .btn.ok{background:var(--ok);color:#1c1210;border-color:var(--ok)}.ans .btn.bad{background:var(--bad);color:#1c1210;border-color:var(--bad)}
+.score{font:700 15px Heebo;color:var(--gold)}
+.big{font:800 72px/1 Rubik;color:var(--gold);direction:ltr}
+.prow{display:grid;grid-template-columns:70px repeat(6,minmax(0,1fr));gap:6px;align-items:center;margin:6px 0;direction:ltr}
+.hist{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;min-height:36px}
+</style>
+<section class="view" id="v-ear">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><h1 style="margin:0">אימון שמיעה</h1><button class="btn micbtn">הפעל מיקרופון</button></div>
+  <div class="tabs2" id="earTabs">
+    <button class="btn" data-s="deg">דרגות בסולם</button>
+    <button class="btn on" data-s="echo">משחק הד</button>
+    <button class="btn" data-s="find">איפה הצליל?</button>
+    <button class="btn" data-s="iv">מרווחים</button>
+    <button class="btn" data-s="cq">סוגי אקורדים</button>
+    <button class="btn" data-s="prog">מהלכים</button>
+  </div>
+
+  <div class="ear" data-s="deg" hidden>
+    <div class="card">
+      <h2>דרגות בסולם (אימון פונקציונלי)</h2>
+      <p class="mute" style="margin-top:0">קודם מושמע מהלך שקובע את הסולם, ואחריו צליל אחד, ואתה מזהה את הדרגה שלו. אחרי כל תשובה הצליל "נפתר" צעד אחר צעד אל הטוניקה, וכך האוזן לומדת את התחושה של כל דרגה. זו הדרך היעילה ביותר ללמוד לנגן לפי שמיעה. מומלץ להישאר באותה טוניקה כמה ימים לפני שעוברים לאקראית.</p>
+      <div class="row">
+        <div class="fld"><span class="lab">טוניקה</span><select id="dgKey"></select></div>
+        <div class="fld"><span class="lab">סולם</span><select id="dgMode"><option value="maj">מז׳ור</option><option value="min">מינור</option></select></div>
+        <div class="fld"><span class="lab">רמה</span><select id="dgLvl"><option value="135">1 · 3 · 5</option><option value="15">1 עד 5</option><option value="all" selected>כל 7 הדרגות</option><option value="chr">כולל כרומטיים</option></select></div>
+        <label class="chk"><input type="checkbox" id="dgAuto" checked> המשך אוטומטי</label>
+        <label class="chk"><input type="checkbox" id="dgGtr"> ענה בנגינה על הגיטרה</label>
+      </div>
+      <div class="sp"></div>
+      <div class="row"><button class="btn pri" id="dgNew">שאלה חדשה</button><button class="btn" id="dgCad">השמע את המהלך</button><button class="btn" id="dgRep">השמע את הצליל</button><span class="score" id="dgScore"></span></div>
+      <div class="sp"></div>
+      <div class="ans" id="dgAns"></div>
+      <p id="dgMsg" class="mute"></p>
+      <div id="dgStat" class="small mute"></div>
+    </div>
+  </div>
+
+  <div class="ear" data-s="echo">
+    <div class="card">
+      <h2>משחק הד</h2>
+      <p class="mute" style="margin-top:0">שומעים משפט קצר ומנגנים אותו בחזרה על הגיטרה, והמיקרופון בודק. אפשר גם לענות בלחיצה על הצוואר.</p>
+      <div class="row">
+        <div class="fld"><span class="lab">טוניקה</span><select id="ecKey"></select></div>
+        <div class="fld"><span class="lab">סולם</span><select id="ecScale"></select></div>
+        <div class="fld"><span class="lab">אורך</span><select id="ecLen"><option>3</option><option selected>4</option><option>5</option><option>6</option><option>8</option></select></div>
+        <div class="fld"><span class="lab">קצב השמעה</span><select id="ecGap"><option value="0.6">איטי</option><option value="0.42" selected>בינוני</option><option value="0.3">מהיר</option></select></div>
+        <div class="fld"><span class="lab">בדיקה</span><select id="ecMode"><option value="pc">שם הצליל (כל אוקטבה)</option><option value="ex">צליל מדויק</option></select></div>
+        <label class="chk"><input type="checkbox" id="ecCad" checked> אקורד טוניקה לפני</label>
+        <label class="chk"><input type="checkbox" id="ecTon" checked> להתחיל מהטוניקה</label>
+      </div>
+      <div class="sp"></div>
+      <div class="row"><button class="btn pri" id="ecNew">משפט חדש</button><button class="btn" id="ecRep">השמע שוב</button><button class="btn" id="ecShow">הצג תשובה</button><button class="btn" id="ecClr">נסה שוב</button><span class="score" id="ecScore"></span></div>
+      <div class="slots" id="ecSlots"></div>
+      <div class="small mute" id="ecMsg">לחץ "משפט חדש". אם המיקרופון פעיל, נגן אחרי שההשמעה מסתיימת. מומלץ לתרגל עם אוזניות.</div>
+      <div class="sp"></div>
+      <div class="fb" id="ecFb"></div>
+    </div>
+  </div>
+
+  <div class="ear" data-s="find" hidden>
+    <div class="grid g2">
+      <div class="card">
+        <h2>איפה הצליל?</h2>
+        <p class="mute" style="margin-top:0">נגן, שיר או זמזם צליל, ותראה את כל המקומות שלו על הצוואר. זמזם מנגינה משיר וקבל את התווים שלה ברצף.</p>
+        <div class="fb" id="fdFb"></div>
+      </div>
+      <div class="card" style="text-align:center">
+        <div class="big" id="fdNote">–</div>
+        <div class="mute" id="fdHz"></div>
+        <div class="sp"></div>
+        <h3 style="text-align:right">רצף שנקלט</h3>
+        <div class="hist" id="fdHist"></div>
+        <div class="sp"></div>
+        <div class="row"><button class="btn sm" id="fdPlay">השמע רצף</button><button class="btn sm" id="fdClr">נקה</button><button class="btn sm" id="fdCopy">העתק</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ear" data-s="iv" hidden>
+    <div class="card">
+      <h2>זיהוי מרווחים</h2>
+      <div class="row"><select id="ivMode"><option value="up">מלודי עולה</option><option value="down">מלודי יורד</option><option value="h">הרמוני (יחד)</option></select><button class="btn pri" id="ivNew">שאלה חדשה</button><button class="btn" id="ivRep">השמע שוב</button><span class="score" id="ivScore"></span></div>
+      <div class="sp"></div>
+      <div class="ans" id="ivAns"></div>
+      <p class="small mute" id="ivMsg"></p>
+    </div>
+  </div>
+
+  <div class="ear" data-s="cq" hidden>
+    <div class="card">
+      <h2>סוג האקורד</h2>
+      <div class="row"><button class="btn pri" id="cqNew">שאלה חדשה</button><button class="btn" id="cqRep">השמע שוב</button><button class="btn" id="cqArp">השמע כארפג׳יו</button><span class="score" id="cqScore"></span></div>
+      <div class="sp"></div>
+      <div class="ans" id="cqAns"></div>
+      <p class="small mute" id="cqMsg"></p>
+    </div>
+  </div>
+
+  <div class="ear" data-s="prog" hidden>
+    <div class="card">
+      <h2>זיהוי מהלכים</h2>
+      <p class="mute" style="margin-top:0">האקורד הראשון הוא תמיד I (הטוניקה). זהה את שלושת הבאים לפי הדרגה שלהם בסולם.</p>
+      <div class="row"><button class="btn pri" id="pgNew">מהלך חדש</button><button class="btn" id="pgRep">השמע שוב</button><button class="btn" id="pgChk">בדוק</button><span class="score" id="pgScore"></span></div>
+      <div class="sp"></div>
+      <div id="pgRows"></div>
+      <p id="pgMsg" class="mute"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ARP ================= -->
+<style>
+.bars{display:flex;flex-direction:column;gap:14px}
+.bar{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:center;direction:ltr;background:#160d0b;border-radius:12px;padding:10px}
+.barh{text-align:center}
+.tab{display:grid;grid-template-columns:22px repeat(var(--n),minmax(14px,1fr));row-gap:0;overflow-x:auto}
+.tab .sl{font:600 12px Heebo;color:var(--mute);display:grid;place-items:center;height:22px}
+.tab .c{height:22px;display:grid;place-items:center;font:700 13px Heebo;background:linear-gradient(transparent 10.5px,#7a6250 10.5px,#7a6250 11.5px,transparent 11.5px)}
+.tab .c:not(:empty){color:var(--ink)}
+.tab .c:not(:empty)::before{content:"";position:absolute}
+.tab .c.beat{box-shadow:inset 1px 0 0 #3c2a22}
+.tab .c.now{background-color:rgba(255,107,61,.35)}
+.tab .c.res{height:16px;background:none;font-size:10px;color:#1c1210;border-radius:3px;margin:3px 1px 0}
+.res.ok{background:var(--ok)!important}.res.early{background:var(--warn)!important}.res.late{background:#ff9f5a!important}.res.miss{background:var(--bad)!important}
+.mstat{display:flex;gap:22px;flex-wrap:wrap}.mstat b{display:block;font:800 30px Rubik;color:var(--gold);line-height:1.1;direction:ltr;text-align:right}.mstat span{font-size:13.5px;color:var(--mute)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--mute)}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+</style>
+<section class="view" id="v-arp">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><h1 style="margin:0">ארפג׳יו ופריטה באצבעות</h1><button class="btn micbtn">הפעל מיקרופון</button></div>
+  <div class="card">
+    <div class="row" style="align-items:flex-end">
+      <div class="fld" style="flex:2 1 220px"><span class="lab">אקורדים (רווח בין אקורד לאקורד)</span><input id="arpProg" value="Am F C G" dir="ltr"></div>
+      <div class="fld"><span class="lab">מהלכים מוכנים</span><select id="arpPre"></select></div>
+      <div class="fld" style="flex:1 1 220px"><span class="lab">תבנית פריטה</span><select id="arpPat"></select></div>
+      <div class="fld"><span class="lab">תיבות לאקורד</span><select id="arpBars"><option>1</option><option>2</option></select></div>
+    </div>
+    <div class="sp"></div>
+    <div class="row">
+      <span class="lab" style="margin:0">טמפו</span><input type="range" id="arpBpm" min="40" max="160" value="70" style="width:200px"><b id="arpBpmV" style="min-width:64px">70 BPM</b>
+      <label class="chk"><input type="checkbox" id="arpGtr" checked> צליל גיטרה מנחה</label>
+      <label class="chk"><input type="checkbox" id="arpMet" checked> מטרונום</label>
+      <label class="chk"><input type="checkbox" id="arpMic"> בדיקת קצב במיקרופון</label>
+      <label class="chk"><input type="checkbox" id="arpUp"> העלה טמפו ב-5 אחרי כל סבב נקי</label>
+    </div>
+    <div class="sp"></div>
+    <div class="row"><button class="btn pri" id="arpGo" style="min-width:110px">התחל</button><button class="btn" id="arpCal">כיול השהיית מיקרופון</button><span class="small mute" id="latV"></span></div>
+    <p class="small mute" style="margin:8px 0 0">בבדיקת קצב עדיף לכבות את "צליל גיטרה מנחה" או להשתמש באוזניות, כדי שהמיקרופון לא ישמע את המחשב. כדאי לכייל פעם אחת לפני הבדיקה הראשונה.</p>
+  </div>
+  <div class="sp"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between">
+      <div class="mstat"><div><b id="msHit">–</b><span>פגיעות בזמן</span></div><div><b id="msAvg">–</b><span>סטייה ממוצעת</span></div><div><b id="msStd">–</b><span>יציבות (פיזור)</span></div><div><b id="msLoop">0</b><span>סבבים</span></div></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>בזמן (±35ms)</span><span><i style="background:var(--warn)"></i>מוקדם</span><span><i style="background:#ff9f5a"></i>מאוחר</span><span><i style="background:var(--bad)"></i>הוחמץ</span></div>
+    </div>
+    <p class="small" id="msTip" style="color:var(--gold);margin:8px 0 0"></p>
+    <div class="sp"></div>
+    <div class="bars" id="arpTab"></div>
+  </div>
+</section>
+
+<!-- ================= SCALES ================= -->
+<section class="view" id="v-scales">
+  <h1>סולמות, ארפג׳יו וסולו</h1>
+  <div class="card">
+    <div class="row" style="align-items:flex-end">
+      <div class="fld"><span class="lab">טוניקה</span><select id="scKey"></select></div>
+      <div class="fld"><span class="lab">סולם / ארפג׳יו</span><select id="scType"></select></div>
+      <div class="fld"><span class="lab">תיבה משריג</span><select id="scFrom"></select></div>
+      <div class="fld"><span class="lab">רוחב</span><select id="scW"><option value="4">4 שריגים</option><option value="5">5 שריגים</option><option value="0">כל הצוואר</option></select></div>
+      <div class="fld"><span class="lab">תוויות</span><select id="scLab"><option value="n">שמות צלילים</option><option value="d">דרגות</option></select></div>
+      <div class="fld"><span class="lab">טמפו</span><select id="scBpm"><option>60</option><option selected>80</option><option>100</option><option>120</option></select></div>
+      <button class="btn pri" id="scPlay">נגן עולה-יורד</button>
+      <label class="chk"><input type="checkbox" id="scLoop"> בלולאה</label>
+    </div>
+    <div class="sp"></div>
+    <div class="fb" id="scFb"></div>
+    <p class="small mute" id="scInfo" style="margin:8px 0 0"></p>
+  </div>
+</section>
+
+<!-- ================= TUNER ================= -->
+<style>
+.tun{display:grid;place-items:center;text-align:center;gap:6px}
+.gauge{width:min(520px,92vw)}
+.strs{display:flex;gap:8px;direction:ltr;justify-content:center}
+.strs span{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--p2);border:1px solid var(--line);font:700 16px Heebo}
+.strs span.on{background:var(--acc);color:#1c1210}.strs span.ok{background:var(--ok);color:#1c1210}
+</style>
+<section class="view" id="v-tune">
+  <div class="card tun">
+    <h1>כוונון</h1>
+    <button class="btn micbtn">הפעל מיקרופון</button>
+    <svg class="gauge" viewBox="0 0 400 220" aria-label="מחוון כוונון">
+      <path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="#4b3128" stroke-width="14" stroke-linecap="round"/>
+      <path d="M186 42 A160 160 0 0 1 214 42" fill="none" stroke="#6fd59a" stroke-width="14"/>
+      <g id="needle" style="transform-origin:200px 200px;transition:transform .12s"><line x1="200" y1="200" x2="200" y2="52" stroke="#ff6b3d" stroke-width="4" stroke-linecap="round"/><circle cx="200" cy="200" r="9" fill="#ff6b3d"/></g>
+      <text x="40" y="218" fill="#c3a990" font-size="13" text-anchor="middle">-50</text><text x="360" y="218" fill="#c3a990" font-size="13" text-anchor="middle">+50</text>
+    </svg>
+    <div class="big" id="tnNote">–</div>
+    <div class="mute" id="tnInfo">נגן מיתר אחד פתוח</div>
+    <div class="strs" id="tnStr"></div>
+  </div>
+</section>
+
+<!-- ================= STRUM ================= -->
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;direction:ltr}
+.scell{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 1px 6px;border-radius:10px;background:#160d0b;border:0;color:inherit;font:inherit}
+button.scell{cursor:pointer}button.scell:hover{background:#2a1915}
+.scell svg{width:100%;max-width:44px;height:52px}
+.scell .cnt{font:700 15px Heebo;color:var(--mute)}.scell.beat .cnt{color:var(--ink)}
+.scell.now{background:rgba(255,107,61,.34)}
+.rs{display:block;height:7px;width:70%;border-radius:4px}
+.rs.ok{background:var(--ok)}.rs.early{background:var(--warn)}.rs.late{background:#ff9f5a}.rs.miss{background:var(--bad)}.rs.extra{background:#b98cff}
+.stage{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;gap:16px;align-items:center}
+@media(max-width:820px){.stage{grid-template-columns:minmax(0,1fr)}}
+.cdbox{text-align:center}.cdbox.big .cd{width:140px;height:170px}.cdbox .cd{width:96px;height:116px}
+.turn{font:800 26px Rubik;text-align:center;min-height:32px;color:var(--gold)}
+.strip{display:flex;gap:6px;flex-wrap:wrap;direction:ltr;justify-content:center;margin-top:12px}.strip .pill.on{background:var(--acc);color:#1c1210;border-color:var(--acc)}
+.mini{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:2px;direction:ltr;width:100%}.mini svg{width:100%;height:30px}
+#seOpts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.seo{display:flex!important;flex-direction:column;gap:6px;padding:12px!important;white-space:normal!important;min-height:80px}.seo .nm{display:none}#seOpts.rev .nm{display:block}
+.seo.ok{background:#1f3b2b!important;border-color:var(--ok)!important}.seo.bad{background:#3b1f1f!important;border-color:var(--bad)!important}
+.cgN{font:800 96px/1 Rubik;color:var(--gold);text-align:center;direction:ltr;margin-top:10px}
+.cgTap{width:100%;min-height:90px;font-size:22px!important}
+table th,table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);align-items:center}.lgd span{display:inline-flex;align-items:center;gap:4px}.lgd svg{width:18px;height:22px}
+</style>
+<section class="view" id="v-strum">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px"><h1 style="margin:0">פריטה במפרט</h1><button class="btn micbtn">הפעל מיקרופון</button></div>
+  <div class="tabs2" id="stTabs">
+    <button class="btn on" data-s="play">תרגול תבניות</button>
+    <button class="btn" data-s="ear">איזו תבנית שמעת?</button>
+    <button class="btn" data-s="edit">בונה תבניות</button>
+    <button class="btn" data-s="chg">החלפות אקורדים בדקה</button>
+  </div>
+  <div class="sts" data-s="play">
+    <div class="card">
+      <div class="row" style="align-items:flex-end">
+        <div class="fld" style="flex:1 1 240px"><span class="lab">תבנית</span><select id="stPat"></select></div>
+        <div class="fld" style="flex:2 1 200px"><span class="lab">אקורדים</span><input id="stProg" value="G Em C D" dir="ltr"></div>
+        <div class="fld"><span class="lab">מהלכים מוכנים</span><select id="stPre"></select></div>
+        <div class="fld"><span class="lab">תיבות לאקורד</span><select id="stBars"><option>1</option><option selected>2</option><option>4</option></select></div>
+      </div>
+      <div class="sp"></div>
+      <div class="row">
+        <span class="lab" style="margin:0">טמפו</span><input type="range" id="stBpm" min="40" max="180" value="70" style="width:190px"><b id="stBpmV" style="min-width:70px">70 BPM</b>
+        <select id="stMode"><option value="together">מנגנים יחד עם ההדגמה</option><option value="call">הדגמה ואז אתה (תיבה-תיבה)</option><option value="metro">רק מטרונום</option></select>
+        <label class="chk"><input type="checkbox" id="stMet" checked> מטרונום</label>
+        <label class="chk"><input type="checkbox" id="stMic"> בדיקה במיקרופון</label>
+        <label class="chk"><input type="checkbox" id="stUp"> ‎+5 BPM אחרי 2 תיבות נקיות</label>
+      </div>
+      <div class="sp"></div>
+      <div class="row"><span class="lab" style="margin:0">שלב לימוד:</span><span class="row" id="stStages" style="gap:4px"></span></div>
+      <div class="sp"></div>
+      <div class="row"><button class="btn pri" id="stGo" style="min-width:110px">התחל</button><button class="btn" id="stHear">השמע תיבה אחת</button><span class="small mute">את כיול השהיית המיקרופון עושים בלשונית ארפג׳יו, והוא משמש גם כאן.</span></div>
+    </div>
+    <div class="sp"></div>
+    <div class="card">
+      <div class="turn" id="stTurn"></div>
+      <div class="stage">
+        <div class="cdbox big" id="stCur"></div>
+        <div><div class="sgrid" id="stGrid"></div></div>
+        <div class="cdbox"><div class="small mute">הבא</div><div id="stNext"></div></div>
+      </div>
+      <div class="strip" id="stStrip"></div>
+      <div class="sp"></div>
+      <div class="lgd" id="stLgd"></div>
+      <p id="stTip" style="margin:10px 0 0"></p>
+    </div>
+    <div class="sp"></div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div class="mstat"><div><b id="ssHit">–</b><span>פגיעות בזמן</span></div><div><b id="ssAvg">–</b><span>סטייה ממוצעת</span></div><div><b id="ssStd">–</b><span>יציבות</span></div><div><b id="ssEx">0</b><span>פריטות מיותרות</span></div><div><b id="ssBars">0</b><span>תיבות</span></div></div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>בזמן</span><span><i style="background:var(--warn)"></i>מוקדם</span><span><i style="background:#ff9f5a"></i>מאוחר</span><span><i style="background:var(--bad)"></i>הוחמץ</span><span><i style="background:#b98cff"></i>מיותר</span></div>
+      </div>
+      <p class="small" id="ssTip" style="color:var(--gold);margin:8px 0 0">הפעל "בדיקה במיקרופון" כדי לקבל משוב על כל פריטה. המיקרופון בודק תזמון בלבד, ולא מבחין בין פריטה למטה לפריטה למעלה.</p>
+    </div>
+  </div>
+  <div class="sts" data-s="ear" hidden>
+    <div class="card"><h2>איזו תבנית שמעת?</h2><p class="mute" style="margin-top:0">התבנית מושמעת פעמיים עם מטרונום, ואתה בוחר את התבנית הנכונה. זה מאמן את האוזן לזהות פריטה בשירים אמיתיים.</p>
+      <div class="row"><button class="btn pri" id="seNew">תבנית חדשה</button><button class="btn" id="seRep">השמע שוב</button><button class="btn" id="seSlow">השמע לאט</button><label class="chk"><input type="checkbox" id="seAdv"> כולל תבניות מתקדמות</label><span class="score" id="seScore"></span></div>
+      <div class="sp"></div><div id="seOpts"></div><p id="seMsg" class="mute"></p></div>
+  </div>
+  <div class="sts" data-s="edit" hidden>
+    <div class="card"><h2>בונה תבניות</h2><p class="mute" style="margin-top:0">לחץ על משבצת כדי להחליף את סוג הפריטה בה. כך אפשר לבנות תבנית ששמעת בשיר ולתרגל אותה.</p>
+      <div class="row" style="align-items:flex-end"><div class="fld"><span class="lab">פעמות בתיבה</span><select id="edBeats"><option>2</option><option>3</option><option selected>4</option></select></div><div class="fld"><span class="lab">חלוקה</span><select id="edSub"><option value="2" selected>שמיניות</option><option value="3">משולשים</option><option value="4">שש-עשריות</option></select></div><div class="fld" style="flex:1 1 200px"><span class="lab">שם התבנית</span><input id="edName" placeholder="למשל: הפזמון של השיר"></div><button class="btn" id="edPlay">השמע</button><button class="btn pri" id="edSave">שמור ותרגל</button><button class="btn" id="edClr">נקה</button></div>
+      <div class="sp"></div><div class="sgrid" id="edGrid"></div><div class="sp"></div><div class="lgd" id="edLgd"></div><div class="sp"></div><h3>התבניות שלי</h3><div id="edList"></div></div>
+  </div>
+  <div class="sts" data-s="chg" hidden>
+    <div class="grid g2">
+      <div class="card"><h2>החלפות אקורדים בדקה</h2><p class="mute" style="margin-top:0">פורטים פעם אחת על כל אקורד ומחליפים לשני, הלוך ושוב, כמה שיותר פעמים בדקה. המטרה: 60 החלפות לכל זוג.</p>
+        <div class="row" style="align-items:flex-end"><div class="fld"><span class="lab">אקורד 1</span><select id="cgA"></select></div><div class="fld"><span class="lab">אקורד 2</span><select id="cgB"></select></div><button class="btn" id="cgWeak">בחר לי זוג חלש</button><label class="chk"><input type="checkbox" id="cgMic"> ספירה אוטומטית במיקרופון</label></div>
+        <div class="sp"></div><div class="diag" id="cgDiag" style="justify-content:center"></div>
+        <div class="cgN" id="cgN">0</div><div class="turn" id="cgT">60 שניות</div>
+        <div class="row"><button class="btn pri" id="cgGo" style="flex:1">התחל דקה</button></div><div class="sp"></div>
+        <button class="btn cgTap" id="cgTap">‎+1 החלפה (או מקש רווח)</button>
+      </div>
+      <div class="card"><h3>התקדמות בזוג הזה</h3><div class="days" id="cgSpark"></div><div class="sp"></div><h3>כל הזוגות (החלש ביותר למעלה)</h3><div id="cgTbl"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOK ================= -->
+<style>
+.bk{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:920px){.bk{grid-template-columns:minmax(0,1fr)}}
+.bkli{display:block;width:100%;text-align:right;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);padding:10px 6px;cursor:pointer;font:15px Heebo,sans-serif;border-radius:8px}
+.bkli span{display:block;font-size:13px;color:var(--mute)}.bkli.on{background:var(--p2)}
+.sheet{font-family:"Courier New",Courier,monospace;background:#160d0b;padding:18px;border-radius:12px;max-height:72vh;overflow:auto;line-height:1.45}
+.ln{white-space:pre;min-height:1.2em}
+.ln.cl{color:var(--acc2);font-weight:700}
+.ln.sec{font-family:Heebo,sans-serif;color:var(--gold);font-weight:700;margin-top:.6em}
+.ch{cursor:pointer;border-radius:4px;unicode-bidi:isolate;padding:0 1px}.ch:hover{background:rgba(255,179,71,.22)}.ch.now{background:var(--acc);color:#1c1210}
+.bktools{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:12px}
+.bkd{cursor:pointer;display:inline-block}
+#bkPop{position:fixed;z-index:50;background:var(--p2);border:1px solid var(--line);border-radius:12px;padding:6px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#bpNow{display:flex;align-items:center;gap:10px;justify-content:center;direction:ltr}
+textarea.mono{font-family:"Courier New",monospace;width:100%;white-space:pre;overflow:auto}
+</style>
+<section class="view" id="v-book">
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="margin:0">ספר שירים</h1><div class="row"><button class="btn pri" id="bkNew">שיר חדש</button><label class="btn" for="bkFile" style="display:inline-flex;align-items:center">העלה קובץ אקורדים</label><input type="file" id="bkFile" accept=".txt,.pro,.cho,.chopro,.crd,.docx,.pdf,text/plain,application/pdf" hidden></div></div>
+ <div class="bk">
+  <div class="card"><input id="bkSearch" placeholder="חיפוש שיר" style="width:100%;margin-bottom:8px"><div id="bkList"></div></div>
+  <div>
+   <div class="card" id="bkEmpty"><h2>איך מוסיפים שיר</h2><ol style="line-height:1.9;margin:0">
+     <li><b>מעלים קובץ:</b> טקסט (txt), Word ‏(docx), ‏PDF או ChordPro.</li>
+     <li>או לוחצים <b>שיר חדש</b> ומדביקים אקורדים ומילים שהעתקת מאתר אקורדים.</li>
+     <li>האתר מזהה לבד את שורות האקורדים. אפשר לשנות טון, להוסיף קאפו, לפשט אקורדים, לגלול אוטומטית, ולתרגל אקורד אחרי אקורד עם מטרונום ותבנית פריטה.</li></ol></div>
+   <div class="card" id="bkEdit" hidden>
+     <div class="row"><div class="fld" style="flex:2 1 200px"><span class="lab">שם השיר</span><input id="beT"></div><div class="fld" style="flex:1 1 150px"><span class="lab">מבצע</span><input id="beA"></div><div class="fld" style="flex:2 1 220px"><span class="lab">קישור יוטיוב (לא חובה)</span><input id="beY" dir="ltr"></div></div>
+     <div class="sp"></div>
+     <span class="lab">אקורדים ומילים: שורת אקורדים מעל כל שורת מילים, או בפורמט ChordPro (‎[Am]מילים‎)</span>
+     <textarea id="beX" class="mono" rows="20" dir="auto" placeholder="Am        F&#10;שורה ראשונה של השיר&#10;C              G&#10;שורה שנייה של השיר"></textarea>
+     <div class="sp"></div>
+     <div class="row"><button class="btn pri" id="beSave">שמור</button><button class="btn" id="beCancel">ביטול</button><button class="btn" id="beDel" style="margin-inline-start:auto">מחק שיר</button></div>
+   </div>
+   <div id="bkView" hidden>
+    <div class="card">
+     <div class="row" style="justify-content:space-between"><div><h2 style="margin:0" id="bkT"></h2><span class="mute" id="bkA"></span></div><div class="row"><button class="btn sm" id="bkYt">פתח ביוטיוב לפענוח</button><button class="btn sm" id="bkEditB">ערוך</button></div></div>
+     <div class="sp"></div>
+     <div class="bktools">
+       <span class="row" style="gap:4px"><span class="small mute">טון</span><button class="btn sm" id="bkDn">−</button><b id="bkSemiL" style="min-width:30px;text-align:center" dir="ltr">0</b><button class="btn sm" id="bkUp">+</button></span>
+       <span class="row" style="gap:4px"><span class="small mute">קאפו</span><select id="bkCapo"></select><span class="small" id="bkCapoTip"></span></span>
+       <label class="chk small"><input type="checkbox" id="bkSimp"> פשט אקורדים</label>
+       <span class="row" style="gap:4px"><span class="small mute">שורות אקורדים</span><select id="bkDir"><option value="auto">כיוון אוטומטי</option><option value="rtl">מימין לשמאל</option><option value="ltr">משמאל לימין</option></select></span>
+       <span class="row" style="gap:4px"><span class="small mute">גודל</span><button class="btn sm" id="bkFm">א−</button><button class="btn sm" id="bkFp">א+</button></span>
+       <span class="row" style="gap:4px"><button class="btn sm" id="bkScroll">גלילה אוטומטית</button><input type="range" id="bkSp" min="4" max="80" value="20" style="width:110px" aria-label="מהירות גלילה"></span>
+     </div>
+     <div class="bktools" style="background:var(--p2);padding:10px;border-radius:12px">
+       <b>תרגול אקורד אחרי אקורד:</b>
+       <span class="row" style="gap:4px"><input type="number" id="bpBpm" value="80" min="40" max="200" style="width:80px"><span class="small mute">BPM</span></span>
+       <span class="row" style="gap:4px"><span class="small mute">פעמות לאקורד</span><select id="bpBeats"><option>2</option><option selected>4</option><option>8</option></select></span>
+       <select id="bpSnd"><option value="click">קליק בלבד</option><option value="chord" selected>אקורד בפעמה 1</option><option value="pat">תבנית הפריטה שנבחרה</option></select>
+       <label class="chk small"><input type="checkbox" id="bpLoop"> חזרה מההתחלה</label>
+       <button class="btn pri sm" id="bpGo">התחל תרגול</button>
+     </div>
+     <div id="bpNow"></div>
+     <div class="grid g2" style="margin-top:10px">
+      <div class="sheet" id="bkSheet"></div>
+      <div>
+        <h3>אקורדים בשיר</h3><div class="diag" id="bkChords"></div>
+        <div class="sp"></div><h3>המהלך העיקרי</h3><div class="keybig" id="bkProg" dir="ltr" style="text-align:right;font-size:22px">–</div>
+        <div class="sp"></div><div class="row"><button class="btn sm" id="bkToSt">תרגל פריטה במפרט</button><button class="btn sm" id="bkToArp">תרגל בארפג׳יו</button></div>
+        <div class="sp"></div><h3>המעבר הכי מאתגר</h3><div class="keybig" id="bkPair" dir="ltr" style="text-align:right;font-size:22px">–</div><button class="btn sm" id="bkToChg" style="margin-top:6px">תרגל החלפות בדקה</button>
+        <p class="small mute">לחיצה על אקורד בשיר מציגה את האצבוע שלו ומשמיעה אותו. בזמן תרגול היא קופצת לאקורד הזה.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div id="bkPop"></div>
+</section>
+
+<!-- ================= CHORD LIBRARY ================= -->
+<style>
+.clgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.clc{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:10px 6px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit}
+.clc:hover{border-color:var(--mute)}.clc.on{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}.clc span{font-size:13px;color:var(--mute)}
+.clv{display:flex;flex-wrap:wrap;gap:16px;direction:ltr}.clv>div{text-align:center;cursor:pointer;background:#160d0b;border-radius:12px;padding:8px}.clv>div:hover{background:#2a1915}
+.clv .cd{width:126px;height:152px}.clv small{display:block;color:var(--mute);font-size:12.5px;max-width:150px;margin:0 auto}
+.clr span{color:var(--mute)}.clr.on span{color:#1c1210}
+</style>
+<section class="view" id="v-chords">
+  <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="margin:0">ספריית אקורדים</h1><div class="row"><input id="clSearch" placeholder="חפש אקורד, למשל F#m7" dir="ltr" style="width:240px"><button class="btn pri" id="clGo">הצג</button></div></div>
+  <div class="card"><span class="lab">בחר צליל בסיס (שורש)</span><div class="row" id="clRoots" style="gap:4px"></div><div class="sp"></div><span class="lab">סוגי אקורדים</span><div class="row" id="clGroups" style="gap:4px"></div></div>
+  <div class="sp"></div>
+  <div class="card" id="clDetail"></div>
+  <div class="sp"></div>
+  <h3>כל סוגי האקורדים על השורש שבחרת <span class="small mute">(לחיצה פותחת את האקורד ומשמיעה אותו)</span></h3>
+  <div class="clgrid" id="clGrid"></div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+
+<script>
+{
+/* ===================== UTIL ===================== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const NN=['C','C#','D','Eb','E','F','F#','G','G#','A','Bb','B'];
+const ALIAS={'Db':1,'D#':3,'Gb':6,'Ab':8,'A#':10,'Cb':11,'Fb':4,'E#':5,'B#':0};
+const pcn=p=>NN[((p%12)+12)%12];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const fm=f=>69+12*Math.log2(f/440);
+const nName=m=>pcn(m)+(Math.floor(m/12)-1);
+const TUN=[40,45,50,55,59,64],SN=['E','A','D','G','B','e'];
+const DEG=['1','b2','2','b3','3','4','b5','5','b6','6','b7','7'];
+const fmt=t=>{t=Math.max(0,t||0);const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const store={get(k,d){try{const v=localStorage.getItem('gb_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('gb_'+k,JSON.stringify(v))}catch(e){}}};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast('הועתק')}catch(e){toast('לא הצלחתי להעתיק')}}
+const SCALES={'פנטטוני מינורי':[0,3,5,7,10],'פנטטוני מז׳ורי':[0,2,4,7,9],'בלוז':[0,3,5,6,7,10],'מז׳ור':[0,2,4,5,7,9,11],'מינור טבעי':[0,2,3,5,7,8,10],'דורי':[0,2,3,5,7,9,10],'מיקסולידי':[0,2,4,5,7,9,10],'מינור הרמוני':[0,2,3,5,7,8,11],'ארפג׳יו מז׳ור':[0,4,7],'ארפג׳יו מינור':[0,3,7],'ארפג׳יו 7':[0,4,7,10],'ארפג׳יו m7':[0,3,7,10],'ארפג׳יו maj7':[0,4,7,11]};
+const keyOpts=(sel)=>NN.map((n,i)=>`<option value="${i}"${i===sel?' selected':''}>${n}</option>`).join('');
+
+/* ===================== AUDIO ENGINE ===================== */
+let AC=null,master=null;
+function ac(){if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.85;const c=AC.createDynamicsCompressor();master.connect(c);c.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+document.addEventListener('pointerdown',()=>ac(),{once:true});
+const pcache={};
+function pluckBuf(m){if(pcache[m])return pcache[m];const sr=AC.sampleRate,f=mf(m),N=Math.max(2,Math.round(sr/f)),len=Math.floor(sr*2.4);const b=AC.createBuffer(1,len,sr),y=b.getChannelData(0);let l=0;for(let i=0;i<N;i++){l=l*.5+(Math.random()*2-1)*.5;y[i]=l}const d=.9962+.0034*(1-Math.min(1,f/900));for(let i=N+1;i<len;i++)y[i]=d*.5*(y[i-N]+y[i-N-1]);y[N]=y[N]||0;const fo=Math.floor(sr*.25);for(let i=0;i<fo;i++)y[len-1-i]*=i/fo;let mx=0;for(let i=0;i<N*4&&i<len;i++)mx=Math.max(mx,Math.abs(y[i]));const g=.6/(mx||1);for(let i=0;i<len;i++)y[i]*=g;return pcache[m]=b}
+function playNote(m,t,v=.5,damp){ac();const s=AC.createBufferSource();s.buffer=pluckBuf(m);const g=AC.createGain();g.gain.value=v;s.connect(g);g.connect(master);const w=t||AC.currentTime;s.start(w);if(damp){g.gain.setValueAtTime(v,w+damp);g.gain.setTargetAtTime(0,w+damp,.02);s.stop(w+damp+.3)}return s}
+function strum(ms,t,v=.38,up){const a=up?[...ms].reverse():ms;a.forEach((m,i)=>playNote(m,t+i*.017,v))}
+function click(t,acc){ac();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=acc?1700:1050;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(acc?.55:.32,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+.06)}
+
+/* ===================== CHORDS ===================== */
+const OPEN={C:[-1,3,2,0,1,0],D:[-1,-1,0,2,3,2],G:[3,2,0,0,0,3],Dm:[-1,-1,0,2,3,1],D7:[-1,-1,0,2,1,2],C7:[-1,3,2,3,1,0],G7:[3,2,0,0,0,1],B7:[-1,2,1,2,0,2],Dm7:[-1,-1,0,2,1,1],Cmaj7:[-1,3,2,0,0,0],Fmaj7:[-1,-1,3,2,1,0],Amaj7:[-1,0,2,1,2,0],Dmaj7:[-1,-1,0,2,2,2],Gmaj7:[3,2,0,0,0,2],Asus2:[-1,0,2,2,0,0],Asus4:[-1,0,2,2,3,0],Dsus2:[-1,-1,0,2,3,0],Dsus4:[-1,-1,0,2,3,3],Esus4:[0,2,2,2,0,0],Cadd9:[-1,3,2,0,3,0]};
+const ESH={'':[0,2,2,1,0,0],m:[0,2,2,0,0,0],'7':[0,2,0,1,0,0],m7:[0,2,0,0,0,0],maj7:[0,-1,1,1,0,-1]};
+const ASH={'':[-1,0,2,2,2,0],m:[-1,0,2,2,1,0],'7':[-1,0,2,0,2,0],m7:[-1,0,2,0,1,0],maj7:[-1,0,2,1,2,0]};
+const CLIB={
+ '':{n:'מז׳ור',iv:[0,4,7],f:'1 3 5',g:1,d:'האקורד הבסיסי: שמח ויציב. הכי נפוץ בשירים.',E:[0,2,2,1,0,0],A:[-1,0,2,2,2,0]},
+ 'm':{n:'מינור',iv:[0,3,7],f:'1 b3 5',g:1,d:'נשמע עצוב או רציני. ההבדל ממז׳ור: הטרצה נמוכה בחצי טון.',E:[0,2,2,0,0,0],A:[-1,0,2,2,1,0]},
+ '7':{n:'שביעית (דומיננט)',iv:[0,4,7,10],f:'1 3 5 b7',g:1,d:'מז׳ור עם מתח, ש"רוצה" לעבור לאקורד הבא. נפוץ בבלוז, ולפני חזרה לטוניקה.',E:[0,2,0,1,0,0],A:[-1,0,2,0,2,0]},
+ 'maj7':{n:'מז׳ור 7',iv:[0,4,7,11],f:'1 3 5 7',g:2,d:'רך, חלומי ו"ג׳אזי". מחליף מז׳ור רגיל כשרוצים צבע עדין.',E:[0,-1,1,1,0,-1],A:[-1,0,2,1,2,0]},
+ 'm7':{n:'מינור 7',iv:[0,3,7,10],f:'1 b3 5 b7',g:2,d:'מינור רך ופחות עצוב. נפוץ מאוד בפופ ובסול.',E:[0,2,0,0,0,0],A:[-1,0,2,0,1,0]},
+ '6':{n:'שישית',iv:[0,4,7,9],f:'1 3 5 6',g:2,d:'מז׳ור מתוק בסגנון "רטרו". נפוץ בשירים ישנים ובג׳אז.',E:[0,2,2,1,2,0],A:[-1,0,2,2,2,2]},
+ 'm6':{n:'מינור 6',iv:[0,3,7,9],f:'1 b3 5 6',g:2,d:'מינור מסתורי, עם צליל קצת "מזרח אירופי".',E:[0,2,2,0,2,0],A:[-1,0,2,2,1,2]},
+ 'add9':{n:'add9',iv:[0,4,7,14],f:'1 3 5 9',g:2,d:'מז׳ור עם צליל נוסף שנותן ברק ופתיחות. נפוץ מאוד בגיטרה אקוסטית.',E:[0,2,2,1,0,2],A:[-1,0,2,4,2,0]},
+ '9':{n:'תשיעית',iv:[0,4,7,10,14],f:'1 3 5 b7 9',g:2,d:'אקורד 7 עשיר יותר. נפוץ בפאנק, בסול ובבלוז.',E:[0,2,0,1,0,2],A:[-1,0,2,4,2,3]},
+ 'sus2':{n:'sus2',iv:[0,2,7],f:'1 2 5',g:3,d:'פתוח ו"מרחף", לא שמח ולא עצוב, כי במקום הטרצה מנגנים את צליל 2.',E:[0,2,4,4,0,0],A:[-1,0,2,2,0,0]},
+ 'sus4':{n:'sus4',iv:[0,5,7],f:'1 4 5',g:3,d:'מתוח, ו"מחכה" להיפתר. בדרך כלל עוברים אחריו לאקורד הרגיל, למשל Dsus4 ואחריו D.',E:[0,2,2,2,0,0],A:[-1,0,2,2,3,0]},
+ '7sus4':{n:'7sus4',iv:[0,5,7,10],f:'1 4 5 b7',g:3,d:'שילוב של sus4 עם שביעית: פתוח ומתוח באותו זמן.',E:[0,2,0,2,0,0],A:[-1,0,2,0,3,0]},
+ '5':{n:'פאוור קורד (5)',iv:[0,7],f:'1 5',g:4,d:'רק שני צלילים, בלי מז׳ור ומינור. הבסיס של רוק ומטאל, במיוחד עם דיסטורשן.',E:[0,2,2,-1,-1,-1],A:[-1,0,2,2,-1,-1]},
+ 'dim':{n:'מוקטן (dim)',iv:[0,3,6],f:'1 b3 b5',g:4,d:'מתוח מאוד ולא יציב. משמש כאקורד מעבר קצר.',E:[0,1,2,0,-1,-1],A:[-1,0,1,2,1,-1]},
+ 'dim7':{n:'מוקטן 7 (dim7)',iv:[0,3,6,9],f:'1 b3 b5 bb7',g:4,d:'דרמטי, צליל של "סרט אימה". משמש למעבר בין אקורדים.',E:[0,1,2,0,2,0],A:[-1,0,1,2,1,2]},
+ 'm7b5':{n:'חצי מוקטן (m7b5)',iv:[0,3,6,10],f:'1 b3 b5 b7',g:4,d:'מינור מתוח. נפוץ בג׳אז ובמהלכים בסולם מינור.',E:[0,1,0,0,-1,-1],A:[-1,0,1,0,1,-1]},
+ 'aug':{n:'מוגדל (aug)',iv:[0,4,8],f:'1 3 #5',g:4,d:'מסתורי וחלומי, כאילו הצליל "עולה". משמש למעבר.',E:[0,3,2,1,1,0],A:[-1,0,3,2,2,1]}};
+const CALIAS={'maj':'','M':'','min':'m','-':'m','M7':'maj7','Maj7':'maj7','ma7':'maj7','Δ':'maj7','min7':'m7','-7':'m7','°':'dim','o':'dim','°7':'dim7','o7':'dim7','ø':'m7b5','ø7':'m7b5','+':'aug','sus':'sus4','2':'sus2','add2':'add9','7sus':'7sus4','dom7':'7'};
+const ctype=t=>{t=(t||'').split('/')[0];return t in CLIB?t:(CALIAS[t]!==undefined?CALIAS[t]:null)};
+Object.assign(OPEN,{Csus2:[-1,3,0,0,1,3],Csus4:[-1,3,3,0,1,1],Gsus4:[3,3,0,0,1,3],G6:[3,2,0,0,0,0],D6:[-1,-1,0,2,0,2],Am6:[-1,0,2,2,1,2]});
+const EASY=new Set(['C','D','E','G','A','Am','Em','Dm','E7','A7','D7','G7','C7','B7','Am7','Em7','Dm7','Cmaj7','Fmaj7','Amaj7','Dmaj7','Gmaj7','Asus2','Asus4','Dsus2','Dsus4','Esus4','Cadd9']);
+function parseChord(n){const m=String(n).trim().match(/^([A-G])([#b]?)(.*)$/);if(!m)return null;const k=m[1]+m[2];let r=NN.indexOf(k);if(r<0)r=ALIAS[k];if(r===undefined||r<0)r=NN.indexOf(m[1]);return{root:r,type:m[3]}}
+const normName=n=>{const c=parseChord(n);return c?pcn(c.root)+c.type:n};
+const trans=(n,k)=>{const c=parseChord(n);return c?pcn(c.root+k)+c.type:n};
+function baseType(t){if(t in ESH)return t;if(/^m(?!aj)/.test(t))return t.includes('7')?'m7':'m';if(t.includes('maj7'))return 'maj7';if(t.includes('7'))return '7';return ''}
+function voicing(name){name=normName(name);if(OPEN[name])return OPEN[name].slice();const c=parseChord(name);if(!c)return null;const ct=ctype(c.type);const fe=(c.root-4+12)%12,fa=(c.root-9+12)%12;if(ct!==null){const L=CLIB[ct],uE=fe<=fa;return(uE?L.E:L.A).map(x=>x<0?-1:x+(uE?fe:fa))}const t=baseType(c.type);const useE=fe<=fa;const sh=(useE?ESH:ASH)[t],f=useE?fe:fa;return sh.map(x=>x<0?-1:x+f)}
+const chordMidis=n=>{const v=voicing(n);return v?v.map((f,i)=>f>=0?TUN[i]+f:null).filter(x=>x!==null):[]};
+function chordSVG(name,vv){const v=vv||voicing(name);if(!v)return '';const fr=v.filter(x=>x>0),mx=Math.max(0,...fr),mn=fr.length?Math.min(...fr):1,base=mx<=4?1:mn;const W=86,x0=14,y0=24,sx=11.6,sy=17;let s=`<svg viewBox="0 0 ${W} 104" class="cd"><text x="${W/2}" y="13" text-anchor="middle" class="cdn">${esc(name)}</text>`;for(let i=0;i<6;i++)s+=`<line x1="${x0+i*sx}" y1="${y0}" x2="${x0+i*sx}" y2="${y0+4*sy}"/>`;for(let j=0;j<=4;j++)s+=`<line x1="${x0}" y1="${y0+j*sy}" x2="${x0+5*sx}" y2="${y0+j*sy}"${j===0&&base===1?' style="stroke-width:3.5"':''}/>`;if(base>1)s+=`<text x="${x0+5*sx+4}" y="${y0+sy*.7}" class="cdf">${base}</text>`;{const bs=v.map((f,i)=>f===mn&&mn>0?i:-1).filter(i=>i>=0);if(bs.length>=2&&bs[bs.length-1]-bs[0]>=2&&v.slice(bs[0],bs[bs.length-1]+1).every(f=>f>=mn))s+=`<rect x="${x0+bs[0]*sx-5}" y="${y0+(mn-base+.5)*sy-5}" width="${(bs[bs.length-1]-bs[0])*sx+10}" height="10" rx="5" class="cdd"/>`}v.forEach((f,i)=>{const x=x0+i*sx;if(f<0)s+=`<text x="${x}" y="${y0-4}" text-anchor="middle" class="cdx">×</text>`;else if(f===0)s+=`<circle cx="${x}" cy="${y0-7}" r="3" class="cdo"/>`;else s+=`<circle cx="${x}" cy="${y0+(f-base+.5)*sy}" r="4.6" class="cdd"/>`});return s+'</svg>'}
+
+/* chord templates for recognition */
+const CHT=[];[['',[0,4,7],[1,.85,.8]],['m',[0,3,7],[1,.85,.8]],['7',[0,4,7,10],[1,.8,.75,.6]],['m7',[0,3,7,10],[1,.8,.75,.6]]].forEach(([t,iv,w])=>{for(let r=0;r<12;r++){const v=new Float32Array(12);iv.forEach((x,j)=>v[(r+x)%12]=w[j]);let m=0;for(const x of v)m+=x;m/=12;let n=0;for(let i=0;i<12;i++){v[i]-=m;n+=v[i]*v[i]}n=Math.sqrt(n);for(let i=0;i<12;i++)v[i]/=n;CHT.push({name:pcn(r)+t,root:r,type:t,v,iv,bias:t.length?.94:1})}});
+function chromaCorr(c,out){let m=0;for(let i=0;i<12;i++)m+=c[i];m/=12;const z=new Float32Array(12);let n=0;for(let i=0;i<12;i++){z[i]=c[i]-m;n+=z[i]*z[i]}n=Math.sqrt(n)||1;let best=-2,bi=0;for(let k=0;k<CHT.length;k++){let s=0;const v=CHT[k].v;for(let i=0;i<12;i++)s+=z[i]*v[i];s=s/n*CHT[k].bias;if(out)out[k]=s;if(s>best){best=s;bi=k}}return{i:bi,s:best}}
+const KMAJ=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],KMIN=[6.33,2.68,3.52,5.38,2.6,3.53,2.54,4.75,3.98,2.69,3.34,3.17];
+function corr(a,b){const n=a.length;let ma=0,mb=0;for(let i=0;i<n;i++){ma+=a[i];mb+=b[i]}ma/=n;mb/=n;let s=0,sa=0,sb=0;for(let i=0;i<n;i++){const x=a[i]-ma,y=b[i]-mb;s+=x*y;sa+=x*x;sb+=y*y}return s/(Math.sqrt(sa*sb)||1)}
+function keyOf(c){let best={s:-2,root:0,minor:false};for(let r=0;r<12;r++)for(const mi of[0,1]){const p=mi?KMIN:KMAJ;const rot=Array.from({length:12},(_,i)=>p[(i-r+12)%12]);const s=corr(c,rot);if(s>best.s)best={s,root:r,minor:!!mi}}return best}
+const keyName=k=>pcn(k.root)+(k.minor?' מינור':' מז׳ור');
+function makeChromaMap(sr,size){const B=size/2,map=new Int8Array(B).fill(-1),w=new Float32Array(B);for(let k=1;k<B;k++){const f=k*sr/size;if(f<65||f>2100)continue;const m=fm(f),r=Math.round(m);if(Math.abs(m-r)>.38)continue;map[k]=((r%12)+12)%12;w[k]=f<150?.6:f<1100?1:.6}return{map,w}}
+
+/* ===================== FRETBOARD ===================== */
+function fretSVG(notes,o={}){const F=o.frets||15,W=1000,H=196,x0=48,x1=W-12,y0=22,y1=168,fw=(x1-x0)/F,sy=(y1-y0)/5;const X=f=>f===0?x0-21:x0+(f-.5)*fw,Y=s=>y1-s*sy;let s=`<svg viewBox="0 0 ${W} ${H+10}" role="img" aria-label="צוואר הגיטרה"><defs><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4d2c1f"/><stop offset="1" stop-color="#2b1711"/></linearGradient></defs><rect x="${x0}" y="${y0-12}" width="${x1-x0}" height="${y1-y0+24}" rx="4" fill="url(#wd)"/>`;[3,5,7,9,15].forEach(f=>{if(f<=F)s+=`<circle cx="${x0+(f-.5)*fw}" cy="${(y0+y1)/2}" r="6" fill="#e8c88e" opacity=".3"/>`});if(F>=12)s+=`<circle cx="${x0+11.5*fw}" cy="${y0+sy*1.5}" r="6" fill="#e8c88e" opacity=".3"/><circle cx="${x0+11.5*fw}" cy="${y1-sy*1.5}" r="6" fill="#e8c88e" opacity=".3"/>`;for(let f=0;f<=F;f++)s+=`<line x1="${x0+f*fw}" y1="${y0-12}" x2="${x0+f*fw}" y2="${y1+12}" stroke="${f?'#a88f70':'#efe2c8'}" stroke-width="${f?2:6}"/>`;for(let i=0;i<6;i++)s+=`<line x1="${x0-34}" y1="${Y(i)}" x2="${x1}" y2="${Y(i)}" stroke="#dcc9a6" stroke-width="${(2.7-i*.36).toFixed(2)}"/><text x="${x0-42}" y="${Y(i)+4}" class="fbs">${SN[i]}</text>`;for(let f=1;f<=F;f++)s+=`<text x="${x0+(f-.5)*fw}" y="${H+6}" class="fbn">${f}</text>`;if(o.click)for(let i=0;i<6;i++)for(let f=0;f<=F;f++)s+=`<rect class="hit" data-s="${i}" data-f="${f}" x="${f?x0+(f-1)*fw:x0-36}" y="${Y(i)-sy/2}" width="${f?fw:36}" height="${sy}"/>`;notes.forEach(n=>{s+=`<g class="nt ${n.c||''}"${n.id?` data-n="${n.id}"`:''}><circle cx="${X(n.f)}" cy="${Y(n.s)}" r="13"/><text x="${X(n.f)}" y="${Y(n.s)+4.3}">${esc(n.l??'')}</text></g>`});return s+'</svg>'}
+function bindFret(el,fn){el.addEventListener('click',e=>{const r=e.target.closest('.hit');if(r)fn(+r.dataset.s,+r.dataset.f)})}
+function positions(m,maxF=15){const out=[];for(let s=0;s<6;s++){const f=m-TUN[s];if(f>=0&&f<=maxF)out.push({s,f})}return out}
+
+/* ===================== PITCH + MIC ===================== */
+function yin(x,sr){const n=x.length;let rms=0;for(let i=0;i<n;i++)rms+=x[i]*x[i];rms=Math.sqrt(rms/n);if(rms<.006)return{f:0,c:0,rms};const W=n>>1,tmax=Math.min(W-2,Math.floor(sr/65)),tmin=Math.floor(sr/1500);const d=new Float32Array(tmax+2);for(let t=1;t<=tmax+1;t++){let s=0;for(let i=0;i<W;i++){const v=x[i]-x[i+t];s+=v*v}d[t]=s}let run=0,T=-1;const cm=new Float32Array(tmax+2);cm[0]=1;for(let t=1;t<=tmax+1;t++){run+=d[t];cm[t]=d[t]*t/(run||1)}for(let t=tmin;t<=tmax;t++){if(cm[t]<.15){while(t+1<=tmax&&cm[t+1]<cm[t])t++;T=t;break}}if(T<0){let mi=1e9;for(let t=tmin;t<=tmax;t++)if(cm[t]<mi){mi=cm[t];T=t}if(mi>.35)return{f:0,c:0,rms}}const a=cm[T-1],b=cm[T],c=cm[T+1],den=a-2*b+c,sh=den?(a-c)/(2*den):0;return{f:sr/(T+sh),c:1-b,rms}}
+const Mic={on:false,onset:new Set(),
+ async start(){ac();if(this.on)return true;if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('הדפדפן לא מאפשר מיקרופון. פתח את האתר ב-Chrome דרך כתובת https');return false}
+  try{this.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){toast('אין גישה למיקרופון. אשר גישה בסמל המנעול שליד הכתובת');return false}
+  const src=AC.createMediaStreamSource(this.stream);this.an=AC.createAnalyser();this.an.fftSize=2048;this.buf=new Float32Array(2048);src.connect(this.an);
+  const hp=AC.createBiquadFilter();hp.type='highpass';hp.frequency.value=450;src.connect(hp);const sp=AC.createScriptProcessor(512,1,1),z=AC.createGain();z.gain.value=0;hp.connect(sp);sp.connect(z);z.connect(AC.destination);
+  let env=0,floor=.002,last=-1;const sr=AC.sampleRate;
+  sp.onaudioprocess=e=>{const x=e.inputBuffer.getChannelData(0);let r=0;for(let i=0;i<x.length;i++)r+=x[i]*x[i];r=Math.sqrt(r/x.length);const t=e.playbackTime-2*x.length/sr;if(r>Math.max(.005,floor*4)&&r>env*1.8&&t-last>.07){last=t;this.onset.forEach(f=>f(t))}env=env*.75+r*.25;floor=r<floor?floor*.9+r*.1:floor*.998+r*.002};
+  this.sp=sp;this.on=true;$$('.micbtn').forEach(b=>{b.classList.add('on');b.textContent='מיקרופון פעיל'});return true},
+ pitch(){this.an.getFloatTimeDomainData(this.buf);return yin(this.buf,AC.sampleRate)}};
+$$('.micbtn').forEach(b=>b.addEventListener('click',()=>Mic.start()));
+function makeSeg(onNote){let cand=null,cnt=0,lastReg=null,fresh=false;Mic.onset.add(()=>fresh=true);return{feed(p){if(p.f&&p.c>.82){const m=Math.round(fm(p.f));if(m===cand)cnt++;else{cand=m;cnt=1}if(cnt===3&&(m!==lastReg||fresh)){lastReg=m;fresh=false;onNote(m,p)}}else{cand=null;cnt=0;if(p.rms<.012)lastReg=null}},reset(){lastReg=null;cand=null;cnt=0;fresh=false}}}
+
+/* ===================== NAV ===================== */
+let VIEW='today',EAR='echo';
+function show(v){if(!$('#v-'+v))v='today';VIEW=v;$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));if(location.hash!=='#'+v){try{history.replaceState(null,'','#'+v)}catch(e){location.hash=v}}if(v==='today')renderToday();if(v==='song')requestAnimationFrame(drawWave);if(v==='scales')scaleRender();if(v==='book')bkRenderList();if(v==='chords')clRender();if(v==='strum')stPreview();if(v!=='strum'&&ST.on)stStop();window.scrollTo(0,0)}
+$$('#nav button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.v)));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+function earTab(s){EAR=s;$$('#earTabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('.ear').forEach(x=>x.hidden=x.dataset.s!==s)}
+$$('#earTabs .btn').forEach(b=>b.addEventListener('click',()=>earTab(b.dataset.s)));
+
+/* ===================== TODAY + TIMER ===================== */
+const todayKey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+let LOG=store.get('log',{});
+const dayRec=(k=todayKey())=>LOG[k]||(LOG[k]={sec:0,done:[],note:''});
+const ROUTINE=[
+ {id:'warm',t:'חימום: סולם פנטטוני',d:'עולה ויורד בתיבה אחת עם המטרונום',min:3,v:'scales'},
+ {id:'strum',t:'פריטה במפרט',d:'תבנית אחת לפי שלבי הלימוד 1 עד 5, עם בדיקה במיקרופון',min:8,v:'strum',s:'play'},
+ {id:'chg',t:'החלפות אקורדים בדקה',d:'זוג אחד או שניים. לחץ "בחר לי זוג חלש"',min:3,v:'strum',s:'chg'},
+ {id:'arp',t:'ארפג׳יו באצבעות',d:'תבנית אחת על 4 אקורדים, עם בדיקת קצב',min:5,v:'arp'},
+ {id:'deg',t:'דרגות בסולם',d:'שמיעה פונקציונלית, כ-20 שאלות',min:5,v:'ear',s:'deg'},
+ {id:'echo',t:'משחק הד',d:'שומעים משפט קצר ומנגנים אותו בחזרה',min:4,v:'ear',s:'echo'},
+ {id:'song',t:'שיר לפי שמיעה',d:'קטע אחד במצב ניחוש, עם לולאה ושאלה-תשובה',min:10,v:'song'}];
+function renderToday(){const r=dayRec();$('#tdDate').textContent=new Date().toLocaleDateString('he-IL',{weekday:'long',day:'numeric',month:'long'});$('#tdMin').textContent=Math.floor(r.sec/60);let st=0;const d=new Date();if(!((LOG[todayKey(d)]||{}).sec>=300))d.setDate(d.getDate()-1);while((LOG[todayKey(d)]||{}).sec>=300){st++;d.setDate(d.getDate()-1)}$('#tdStreak').textContent=st;$('#tdTotal').textContent=(Object.values(LOG).reduce((a,x)=>a+(x.sec||0),0)/3600).toFixed(1);
+ const days=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push([x,(LOG[todayKey(x)]||{}).sec||0])}const mx=Math.max(1800,...days.map(x=>x[1]));$('#tdDays').innerHTML=days.map(([x,s])=>`<div class="day${s?'':' z'}" title="${Math.round(s/60)} דק׳"><i style="height:${Math.max(3,s/mx*100)}%"></i><span>${x.toLocaleDateString('he-IL',{weekday:'narrow'})}</span></div>`).join('');
+ $('#tdList').innerHTML=ROUTINE.map(x=>`<div class="rt${r.done.includes(x.id)?' done':''}" data-id="${x.id}"><button class="ck" aria-label="סמן כבוצע">✓</button><div><b>${x.t}</b><span class="d">${x.d}</span></div><span class="mins">${x.min} דק׳</span><button class="btn go">התחל</button></div>`).join('');$('#tdNote').value=r.note||''}
+$('#tdList').addEventListener('click',e=>{const row=e.target.closest('.rt');if(!row)return;const it=ROUTINE.find(x=>x.id===row.dataset.id),r=dayRec();if(e.target.closest('.ck')){r.done=r.done.includes(it.id)?r.done.filter(x=>x!==it.id):[...r.done,it.id];store.set('log',LOG);renderToday()}else if(e.target.closest('.go')){Timer.start(it.min*60,it.t,it.id);show(it.v);if(it.s)(it.v==='strum'?stTab:earTab)(it.s)}});
+$('#tdNote').addEventListener('input',e=>{dayRec().note=e.target.value;store.set('log',LOG)});
+const Timer={left:0,id:null,rid:null,start(sec,label,rid){this.stop(true);this.left=sec;this.rid=rid;$('#tLabel').textContent=label;$('#tbox').classList.add('on');this.tick();this.id=setInterval(()=>this.tick(),1000)},
+ tick(){$('#tTime').textContent=fmt(this.left);const r=dayRec();r.sec+=1;if(r.sec%10===0)store.set('log',LOG);if(this.left--<=0){ac();const t=AC.currentTime;[76,79,84].forEach((m,i)=>playNote(m,t+i*.18,.5));if(this.rid&&!r.done.includes(this.rid))r.done.push(this.rid);store.set('log',LOG);toast('הזמן לשלב הזה הסתיים. אפשר להמשיך או לעבור לשלב הבא');this.stop()}},
+ stop(silent){clearInterval(this.id);this.id=null;$('#tbox').classList.remove('on');store.set('log',LOG);if(VIEW==='today'&&!silent)renderToday()}};
+$('#tStop').addEventListener('click',()=>Timer.stop());
+
+/* ===================== SONG ===================== */
+const Song={mode:'yt',player:null,ready:false,vid:null,au:null,file:null,chords:[],A:null,B:null,loop:false,capo:0,rate:1,mono:null,monoSr:22050,keyA:null,bpm:null,cap:null,title:'',
+ time(){return this.mode==='yt'?(this.ready&&this.player.getCurrentTime?this.player.getCurrentTime():0):(this.au?this.au.currentTime*this.tf:0)},
+ dur(){return this.mode==='yt'?(this.ready&&this.player.getDuration?this.player.getDuration():0):(this.au&&isFinite(this.au.duration)?this.au.duration*this.tf:0)},
+ playing(){return this.mode==='yt'?(this.ready&&this.player.getPlayerState&&this.player.getPlayerState()===1):(this.au&&!this.au.paused)},
+ seek(t){t=Math.max(0,t);if(this.mode==='yt'){if(this.ready)this.player.seekTo(t,true)}else if(this.au)this.au.currentTime=t/this.tf},
+ toggle(){ac();this.crUntil=0;if(this.mode==='yt'){if(!this.ready)return toast('טען קודם סרטון');this.playing()?this.player.pauseVideo():this.player.playVideo()}else if(this.au&&this.au.src){this.au.paused?this.au.play():this.au.pause()}else toast('טען קודם קובץ')},
+ setRate(r){this.rate=r;if(this.mode==='yt'){if(this.ready)this.player.setPlaybackRate(r)}else if(this.au)this.au.playbackRate=r/this.tf;renderSpeeds()},
+ sid(){return this.mode==='yt'?(this.vid?'yt_'+this.vid:null):(this.file?'f_'+this.file.name+'_'+this.file.size:null)},
+ save(){const k=this.sid();if(k)store.set(k,{secs:this.secs,chords:this.chords,A:this.A,B:this.B,capo:this.capo,keyA:this.keyA,bpm:this.bpm})},
+ restore(){const k=this.sid(),d=k?store.get(k,null):null;this.chords=d&&d.chords||[];this.A=d?d.A:null;this.B=d?d.B:null;this.capo=d&&d.capo||0;this.keyA=d?d.keyA:null;this.bpm=d?d.bpm:null;$('#capoSel').value=this.capo;Live.keyAcc.fill(0);this.secs=d&&d.secs||[];renderSecs();renderChords();renderAB()}};
+function setMode(m){Song.mode=m;$('#mYt').classList.toggle('on',m==='yt');$('#mFile').classList.toggle('on',m==='file');$('#srcYt').hidden=m!=='yt';$('#srcFile').hidden=m!=='file';$('#capBox').hidden=m!=='yt';$('#fileLiveNote').hidden=m!=='file';if(m==='yt'&&Song.au)Song.au.pause();if(m==='file'&&Song.ready)Song.player.pauseVideo();Song.restore();drawWave()}
+$('#mYt').onclick=()=>setMode('yt');$('#mFile').onclick=()=>setMode('file');
+
+/* --- YouTube --- */
+let ytP=null;
+function loadYT(){if(ytP)return ytP;ytP=new Promise((res,rej)=>{window.onYouTubeIframeAPIReady=()=>res();const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{ytP=null;rej()};document.head.appendChild(s)});return ytP}
+function ytId(u){u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|[?&]v=|shorts\/|embed\/|live\/)([\w-]{11})/);if(m)return m[1];return /^[\w-]{11}$/.test(u)?u:null}
+async function ytLoad(){const id=ytId($('#ytUrl').value);if(!id)return toast('הקישור לא נראה כמו קישור יוטיוב');if(location.protocol==='file:')toast('שים לב: נגן יוטיוב עובד רק כשהאתר פתוח מכתובת אינטרנט (למשל GitHub Pages) ולא מקובץ במחשב');try{await loadYT()}catch(e){return toast('לא הצלחתי לטעון את נגן יוטיוב. בדוק חיבור לאינטרנט')}
+ setMode('yt');Song.vid=id;$('#ytHint').hidden=true;
+ if(Song.player&&Song.ready){Song.player.loadVideoById(id);Song.restore()}else{Song.player=new YT.Player('ytBox',{videoId:id,playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onReady:()=>{Song.ready=true;Song.player.setPlaybackRate(Song.rate);Song.restore()},onError:e=>toast('יוטיוב החזיר שגיאה '+e.data+([101,150,153].includes(e.data)?' – הסרטון חסום להטמעה, או שהאתר פתוח מקובץ מקומי. נסה גרסה אחרת של השיר (Audio / Lyrics)':''))}})}
+ const list=store.get('recent',[]).filter(x=>x!==id);list.unshift(id);store.set('recent',list.slice(0,20))}
+$('#ytGo').onclick=ytLoad;$('#ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter')ytLoad()});
+
+/* --- Live analysis (tab capture + file element) --- */
+const Live={an:null,data:null,cm:null,ema:new Float32Array(12),keyAcc:new Float32Array(12),src:null,cand:-1,cnt:0,last:null,cur:null,timer:null,log:false,
+ attach(src,log){ac();if(!this.an){this.an=AC.createAnalyser();this.an.fftSize=8192;this.an.smoothingTimeConstant=0;this.data=new Float32Array(4096);this.cm=makeChromaMap(AC.sampleRate,8192)}if(this.src&&this.src!==src){try{this.src.disconnect(this.an)}catch(e){}}src.connect(this.an);this.src=src;this.log=log;if(!this.timer)this.timer=setInterval(()=>this.step(),100)},
+ step(){if(!this.src)return;const d=this.data,{map,w}=this.cm;this.an.getFloatFrequencyData(d);let mx=-200,pk=0;const c=new Float32Array(12);for(let k=1;k<d.length;k++){const v=d[k];if(v>mx&&k*AC.sampleRate/8192>140&&k*AC.sampleRate/8192<1200){mx=v;pk=k}if(map[k]>=0)c[map[k]]+=w[k]*Math.pow(10,v/20)}
+  const bars=$$('#chroma div');if(mx<-72){bars.forEach(b=>b.style.height='2%');return}
+  let cm=0;for(let i=0;i<12;i++){c[i]=Math.sqrt(c[i]);cm=Math.max(cm,c[i])}for(let i=0;i<12;i++){this.ema[i]=this.ema[i]*.55+c[i]/(cm||1)*.45}
+  bars.forEach((b,i)=>b.style.height=Math.max(2,this.ema[i]*100)+'%');
+  const playing=Song.playing();if(playing)for(let i=0;i<12;i++)this.keyAcc[i]+=this.ema[i];
+  const r=chromaCorr(this.ema);if(r.s>.5){if(r.i===this.cand)this.cnt++;else{this.cand=r.i;this.cnt=1}if(this.cnt>=3)this.cur=CHT[r.i].name}
+  if(Song.mode==='yt'&&this.cur){$('#lvNow').textContent=disp(this.cur)}
+  if(pk)$('#lvNote').textContent='צליל בולט: '+nName(Math.round(fm(pk*AC.sampleRate/8192)))+' (משוער)';
+  if(this.log&&playing&&this.cnt===4&&this.cur!==this.last){this.last=this.cur;addChord(Math.max(0,Song.time()-.35),this.cur,'a')}}};
+$('#chroma').innerHTML=NN.map(()=>'<div></div>').join('');$('#chromaL').innerHTML=NN.map(n=>`<span>${n}</span>`).join('');
+async function startCapture(){ac();if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia)return toast('הדפדפן לא תומך בשיתוף כרטיסייה. השתמש ב-Chrome או Edge במחשב');if(!Song.ready)return toast('טען קודם סרטון');
+ if(Song.cap){stopCapture();return}
+ let st;try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,suppressLocalAudioPlayback:false},preferCurrentTab:true,selfBrowserSurface:'include',systemAudio:'include'})}catch(e){return toast('השיתוף בוטל')}
+ const at=st.getAudioTracks();if(!at.length){st.getTracks().forEach(t=>t.stop());return toast('לא שותף אודיו. נסה שוב וסמן "שתף גם את האודיו של הכרטיסייה"')}
+ st.getVideoTracks().forEach(t=>t.stop());Song.cap=st;at[0].onended=stopCapture;const src=AC.createMediaStreamSource(new MediaStream(at));Live.last=null;Live.attach(src,true);$('#capBtn').textContent='עצור פענוח חי';$('#capBtn').classList.remove('pri');toast('הפענוח החי פעיל. נגן את השיר והאקורדים יירשמו לציר')}
+function stopCapture(){if(Song.cap){Song.cap.getTracks().forEach(t=>t.stop());Song.cap=null}Live.log=false;$('#capBtn').textContent='פענוח חי מיוטיוב';$('#capBtn').classList.add('pri')}
+$('#capBtn').onclick=startCapture;
+
+/* --- File --- */
+async function loadFile(file){if(!file)return;ac();setMode('file');Song.file=file;Song.title=file.name;$('#fileName').textContent=file.name;
+ if(!Song.au){Song.au=new Audio();Song.au.preservesPitch=true;Song.au.mozPreservesPitch=true;Song.au.webkitPreservesPitch=true;Song.auSrc=AC.createMediaElementSource(Song.au);Song.auSrc.connect(master)}
+ Song.semi=0;Song.tf=1;$('#semiSel').value=0;Song.origUrl=URL.createObjectURL(file);Song.au.src=Song.origUrl;Song.au.defaultPlaybackRate=Song.rate;Song.au.playbackRate=Song.rate;Live.attach(Song.auSrc,false);setFilter($('#fltSel').value);Song.restore();
+ const pr=$('#anProg');pr.style.display='block';pr.firstElementChild.style.width='2%';
+ let buf;try{buf=await AC.decodeAudioData(await file.arrayBuffer());Song.buf=buf}catch(e){pr.style.display='none';return toast('לא הצלחתי לקרוא את הקובץ. נסה MP3 או WAV')}
+ const res=await analyze(buf,p=>pr.firstElementChild.style.width=Math.round(p*100)+'%');pr.style.display='none';
+ Song.chords=Song.chords.filter(c=>c.s==='m');res.segs.forEach(s=>{if(!Song.chords.some(c=>Math.abs(c.t-s.t0)<.6))Song.chords.push({t:+s.t0.toFixed(2),n:s.name,s:'a'})});Song.chords.sort((a,b)=>a.t-b.t);Song.keyA=res.key;Song.bpm=res.bpm;Song.save();renderChords();drawWave();toast('הניתוח הושלם: '+res.segs.length+' החלפות אקורד, '+keyName(res.key))}
+$('#fileIn').addEventListener('change',e=>loadFile(e.target.files[0]));
+const dz=$('#drop');['dragenter','dragover'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a),h=len>>1;for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let k=0;k<h;k++){const p=i+k,q=p+h,tr=re[q]*cr-im[q]*ci,ti=re[q]*ci+im[q]*cr;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const nc=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=nc}}}}
+async function analyze(ab,onP){const sr=22050,len=Math.ceil(ab.duration*sr);const oc=new OfflineAudioContext(1,len,sr);const s=oc.createBufferSource();s.buffer=ab;s.connect(oc.destination);s.start();const x=(await oc.startRendering()).getChannelData(0);Song.mono=x;
+ const N=4096,H=2048,nF=Math.max(1,Math.floor((x.length-N)/H)+1),hop=H/sr,{map,w}=makeChromaMap(sr,N);const win=new Float32Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/(N-1));
+ const re=new Float64Array(N),im=new Float64Array(N),CH=new Float32Array(nF*12),EN=new Float32Array(nF);
+ for(let f=0;f<nF;f++){const o=f*H;let e=0;for(let i=0;i<N;i++){const v=x[o+i]||0;re[i]=v*win[i];im[i]=0;e+=v*v}EN[f]=Math.sqrt(e/N);fft(re,im);for(let k=1;k<N/2;k++){const p=map[k];if(p>=0)CH[f*12+p]+=w[k]*Math.hypot(re[k],im[k])}for(let i=0;i<12;i++)CH[f*12+i]=Math.sqrt(CH[f*12+i]);if(f%60===0){onP(.05+.8*f/nF);await new Promise(r=>setTimeout(r,0))}}
+ const SM=new Float32Array(nF*12);for(let f=0;f<nF;f++)for(let i=0;i<12;i++){let s=0,c=0;for(let d=-3;d<=3;d++){const g=f+d;if(g>=0&&g<nF){s+=CH[g*12+i];c++}}SM[f*12+i]=s/c}
+ const enS=[...EN].sort((a,b)=>a-b),thr=enS[Math.floor(nF*.5)]*.12;const S=CHT.length,NS=S+1,P=1.1;let dp=new Float32Array(NS),nd=new Float32Array(NS);const ptr=new Uint8Array(nF*NS),em=new Float32Array(S),tot=new Float32Array(12);
+ for(let f=0;f<nF;f++){const c=SM.subarray(f*12,f*12+12);const silent=EN[f]<thr;if(!silent){chromaCorr(c,em);for(let i=0;i<12;i++)tot[i]+=c[i]}let bp=-1e9,bi=0;for(let s=0;s<NS;s++)if(dp[s]>bp){bp=dp[s];bi=s}let top=-1e9;for(let s=0;s<NS;s++){const e=s===S?(silent?1:.3):(silent?-.5:em[s]);const st=dp[s],sw=bp-P;if(st>=sw){nd[s]=st+e;ptr[f*NS+s]=s}else{nd[s]=sw+e;ptr[f*NS+s]=bi}if(nd[s]>top)top=nd[s]}for(let s=0;s<NS;s++)nd[s]-=top;[dp,nd]=[nd,dp]}
+ let cs=0;for(let k=1;k<NS;k++)if(dp[k]>dp[cs])cs=k;const path=new Uint8Array(nF);for(let f=nF-1;f>=0;f--){path[f]=cs;cs=ptr[f*NS+cs]}
+ let segs=[];for(let f=0;f<nF;f++){const st=path[f];if(segs.length&&segs[segs.length-1].st===st)segs[segs.length-1].t1=(f+1)*hop;else segs.push({st,t0:f*hop,t1:(f+1)*hop})}
+ const out=[];segs.forEach(g=>{if(g.t1-g.t0<.35&&out.length){out[out.length-1].t1=g.t1;return}if(out.length&&out[out.length-1].st===g.st)out[out.length-1].t1=g.t1;else out.push(g)});
+ const segsN=out.filter(g=>g.st<S).map(g=>({t0:g.t0,t1:g.t1,name:CHT[g.st].name}));
+ const cc=new Float32Array(12);segsN.forEach(g=>{const c=CHT.find(t=>t.name===g.name);c.iv.forEach((iv,j)=>cc[(c.root+iv)%12]+=(g.t1-g.t0)*(j?1:1.4))});const nt=v=>{const m=Math.max(...v)||1;return v.map(x=>x/m)};const kc=nt(tot).map((v,i)=>v+nt(cc)[i]);
+ onP(.95);const bpm=tempo(x,sr);return{segs:segsN,key:keyOf(kc),bpm}}
+function tempo(x,sr){const hop=256,n=Math.floor(x.length/hop),e=new Float32Array(n);let prev=0;for(let i=0;i<n;i++){let s=0;const o=i*hop;for(let j=1;j<hop;j++){const d=x[o+j]-x[o+j-1];s+=d*d}const l=Math.log(1e-7+s);e[i]=Math.max(0,l-prev);prev=l}let m=0;for(let i=0;i<n;i++)m+=e[i];m/=n||1;for(let i=0;i<n;i++)e[i]-=m;const fps=sr/hop,lim0=Math.min(n,Math.floor(fps*120));let best=-1e9,bb=0;for(let b=60;b<=180;b+=.5){const lag=fps*60/b,L=Math.floor(lag),fr=lag-L,lim=lim0-L-2;let s=0;for(let i=0;i<lim;i++)s+=e[i]*(e[i+L]*(1-fr)+e[i+L+1]*fr);s*=Math.exp(-.5*Math.pow(Math.log2(b/115)/.9,2));if(s>best){best=s;bb=b}}return Math.round(bb)}
+
+/* --- Chords timeline --- */
+const curSemi=()=>Song.mode==='file'?(Song.semi||0):0;const disp=n=>{const k=curSemi()-Song.capo;return k?trans(n,k):n};
+function addChord(t,n,src){n=normName(n);const ex=Song.chords.findIndex(c=>Math.abs(c.t-t)<.6);if(ex>=0){if(src==='m')Song.chords[ex]={t:+t.toFixed(2),n,s:'m'};else return}else Song.chords.push({t:+t.toFixed(2),n,s:src});Song.chords.sort((a,b)=>a.t-b.t);Song.save();renderChordsSoon()}
+let rcT=null;const renderChordsSoon=()=>{clearTimeout(rcT);rcT=setTimeout(renderChords,250)};
+function renderChords(){const el=$('#chips');if(!Song.chords.length){el.innerHTML='<span class="mute small" dir="rtl">עדיין אין אקורדים. טען שיר והפעל פענוח, או הוסף ידנית.</span>'}else el.innerHTML=Song.chords.map((c,i)=>`<span class="chip ${c.s==='m'?'man':'auto'}" data-i="${i}"><small>${fmt(c.t)}</small><b>${esc(disp(c.n))}</b><button class="x" aria-label="מחק" data-del="${i}">×</button></span>`).join('');curIdx=-2;renderSummary();drawWave()}
+$('#chips').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){Song.chords.splice(+d.dataset.del,1);Song.save();renderChords();return}const c=e.target.closest('.chip');if(c){Song.seek(Song.chords[+c.dataset.i].t-.2)}});
+$('#manAdd').onclick=()=>{const v=$('#manCh').value.trim();if(!parseChord(v))return toast('כתוב שם אקורד באנגלית, למשל Am או F#m');addChord(Song.time(),trans(v,Song.capo-curSemi()),'m');$('#manCh').value=''};
+$('#manCh').addEventListener('keydown',e=>{if(e.key==='Enter')$('#manAdd').click()});
+$('#copyCh').onclick=()=>{if(!Song.chords.length)return toast('אין אקורדים להעתקה');const k=Song.keyA?keyName(Song.keyA):'';copyText((Song.capo?'קאפו '+Song.capo+'\n':'')+(k?'סולם: '+k+'\n':'')+Song.chords.map(c=>fmt(c.t)+'  '+disp(c.n)).join('\n'))};
+$('#clrCh').onclick=()=>{Song.chords=Song.chords.filter(c=>c.s==='m');Live.keyAcc.fill(0);Song.save();renderChords()};
+$('#guessT').onchange=e=>$('#songPanel').parentElement.classList.toggle('guess',e.target.checked);
+$('#capoSel').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i}">${i?i:'ללא'}</option>`).join('');
+$('#capoSel').onchange=e=>{Song.capo=+e.target.value;Song.save();renderChords()};
+
+function songData(){const ch=Song.chords,D=Song.dur()||((ch.length?ch[ch.length-1].t:0)+4);const use={};ch.forEach((c,i)=>{const d=Math.min(16,((ch[i+1]?ch[i+1].t:D)-c.t));use[c.n]=(use[c.n]||0)+Math.max(0,d)});let key=Song.keyA;if(!key&&ch.length){const cc=new Float32Array(12);Object.entries(use).forEach(([n,d])=>{const c=parseChord(n);const t=CHT.find(x=>x.name===pcn(c.root)+baseType(c.type).replace('maj7',''))||CHT.find(x=>x.root===c.root);t.iv.forEach((iv,j)=>cc[(c.root+iv)%12]+=d*(j?1:1.4))});const m=Math.max(...cc)||1,mk=Math.max(...Live.keyAcc)||1;key=keyOf([...cc].map((v,i)=>v/m+Live.keyAcc[i]/mk*.6))}return{use,key}}
+function mainProg(){const seq=[];Song.chords.forEach(c=>{if(seq[seq.length-1]!==c.n)seq.push(c.n)});if(seq.length<2)return seq;const cnt={};let best=null,bc=0;for(const L of[4,3]){for(let i=0;i+L<=seq.length;i++){const g=seq.slice(i,i+L);if(new Set(g).size<2)continue;const k=g.join(' ');cnt[k]=(cnt[k]||0)+1;if(cnt[k]>bc){bc=cnt[k];best=g}}if(bc>=2)break}return best||seq.slice(0,4)}
+let sumT=null;function renderSummary(){clearTimeout(sumT);sumT=setTimeout(()=>{const {use,key:k0}=songData();const key=k0?{...k0,root:(k0.root+curSemi()+12)%12}:null;const tot=Object.values(use).reduce((a,b)=>a+b,0)||1;const top=Object.entries(use).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $('#smKey').textContent=key?keyName(key):'–';$('#smKey2').textContent=key?((key.minor?'מקביל מז׳ורי: '+pcn(key.root+3)+' מז׳ור':'מקביל מינורי: '+pcn(key.root+9)+' מינור')+(Song.bpm?' · כ-'+Song.bpm+' BPM':'')):(Song.bpm?Song.bpm+' BPM':'');
+ $('#smUse').innerHTML=top.map(([n,d])=>`<div class="ubar"><b>${esc(disp(n))}</b><i style="width:${Math.round(d/tot*100)}%"></i><span class="mute">${Math.round(d/tot*100)}%</span></div>`).join('');
+ const names=top.map(x=>x[0]);let bc=0,bs=1e9;for(let c=0;c<=7;c++){let s=0;top.forEach(([n,d])=>{if(!EASY.has(trans(n,curSemi()-c)))s+=d});s+=c*.07*tot;if(s<bs){bs=s;bc=c}}
+ $('#capoTip').innerHTML=names.length?(bc===Song.capo?'<span style="color:var(--ok)">זו הבחירה הנוחה ביותר</span>':`מומלץ: <a href="#" id="capoRec" style="color:var(--acc2)">קאפו ${bc||'ללא'}</a>`):'';const cr=$('#capoRec');if(cr)cr.onclick=e=>{e.preventDefault();$('#capoSel').value=bc;$('#capoSel').onchange({target:$('#capoSel')})};
+ $('#smDiag').innerHTML=names.map(n=>chordSVG(disp(n))).join('')||'<span class="mute small">–</span>';
+ const pg=mainProg();$('#smProg').textContent=pg.length?pg.map(disp).join(' · '):'–';
+ if(key){const iv=key.minor?SCALES['פנטטוני מינורי']:SCALES['פנטטוני מז׳ורי'],r=key.root;$('#smSolo').textContent=pcn(r)+(key.minor?' פנטטוני מינורי':' פנטטוני מז׳ורי')+(Song.capo?' · בשריגים אמיתיים (הקאפו לא משנה את מיקום הסולם)':'');const nts=[];for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const pc=(TUN[s]+f-r+120)%12;if(iv.includes(pc))nts.push({s,f,l:pcn(TUN[s]+f),c:pc===0?'root':''})}$('#smFb').innerHTML=fretSVG(nts)}else{$('#smFb').innerHTML='<p class="mute small">הסולם יוצג אחרי שיזוהו אקורדים.</p>';$('#smSolo').textContent=''}},200)}
+$('#toArp').onclick=()=>{const pg=mainProg();if(!pg.length)return toast('אין עדיין מהלך מזוהה');$('#arpProg').value=pg.map(disp).join(' ');show('arp')};
+$('#toScale').onclick=()=>{const {key:k0}=songData();const key=k0?{...k0,root:(k0.root+curSemi()+12)%12}:null;if(!key)return toast('אין עדיין סולם מזוהה');$('#scKey').value=key.root;$('#scType').value=key.minor?'פנטטוני מינורי':'פנטטוני מז׳ורי';show('scales')};
+
+/* --- Transport, A-B, waveform --- */
+const SPEEDS=[.5,.6,.7,.75,.8,.9,1];
+function renderSpeeds(){$('#speeds').innerHTML=SPEEDS.map(s=>`<button class="btn sm${Math.abs(s-Song.rate)<.001?' on':''}" data-r="${s}">${Math.round(s*100)}%</button>`).join('')}
+$('#speeds').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)Song.setRate(+b.dataset.r)});renderSpeeds();
+$('#tPlay').onclick=()=>Song.toggle();$('#tBack').onclick=()=>Song.seek(Song.time()-5);$('#tFwd').onclick=()=>Song.seek(Song.time()+5);
+function renderAB(){$('#abLbl').textContent=(Song.A!=null?'A '+fmt(Song.A):'')+(Song.B!=null?' · B '+fmt(Song.B):'');$('#loopBtn').classList.toggle('on',Song.loop);drawWave()}
+$('#setA').onclick=()=>{Song.A=Song.time();if(Song.B!=null&&Song.B<=Song.A)Song.B=null;Song.save();renderAB()};
+$('#setB').onclick=()=>{const t=Song.time();if(Song.A==null||t<=Song.A)return toast('סמן קודם A, ואחר כך B בנקודה מאוחרת יותר');Song.B=t;Song.loop=true;Song.save();renderAB()};
+$('#loopBtn').onclick=()=>{if(Song.A==null||Song.B==null)return toast('סמן A ו-B, או גרור על הציר');Song.loop=!Song.loop;renderAB()};
+$('#clrAB').onclick=()=>{Song.A=Song.B=null;Song.loop=false;Song.save();renderAB()};
+document.addEventListener('keydown',e=>{if(VIEW!=='song'||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key;if(k===' '){e.preventDefault();Song.toggle()}else if(k==='ArrowLeft')Song.seek(Song.time()-5);else if(k==='ArrowRight')Song.seek(Song.time()+5);else if(k==='[')$('#setA').click();else if(k===']')$('#setB').click();else if(k==='l'||k==='L'||k==='ך')$('#loopBtn').click()});
+const cv=$('#wave');let wavePeaks=null,peaksW=0;
+function drawWave(){const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const dpr=window.devicePixelRatio||1;if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);const D=Song.dur();const lane=30,wh=H-lane;
+ if(Song.mode==='file'&&Song.mono){if(peaksW!==W||!wavePeaks){const x=Song.mono,step=x.length/W;wavePeaks=new Float32Array(W);for(let i=0;i<W;i++){let m=0;const a=Math.floor(i*step),b=Math.floor((i+1)*step);for(let j=a;j<b;j+=4)m=Math.max(m,Math.abs(x[j]));wavePeaks[i]=m}peaksW=W}g.fillStyle='#6b4a3a';for(let i=0;i<W;i++){const h=wavePeaks[i]*wh*.92;g.fillRect(i,wh/2-h/2,1,h||1)}}
+ else{g.fillStyle='#6b4a3a';g.font='14px Heebo';g.textAlign='center';g.fillText(D?'ציר הזמן של השיר':'טען שיר כדי לראות את הציר',W/2,wh/2+5)}
+ if(!D)return;const X=t=>(t/D)*W;
+ if(Song.A!=null){const a=X(Song.A),b=Song.B!=null?X(Song.B):a+2;g.fillStyle=Song.loop?'rgba(255,179,71,.22)':'rgba(255,179,71,.12)';g.fillRect(a,0,b-a,H);g.fillStyle='#ffb347';g.fillRect(a-1,0,2,H);if(Song.B!=null)g.fillRect(b-1,0,2,H)}
+ const ch=Song.chords;g.font='600 12px Heebo';g.textAlign='center';ch.forEach((c,i)=>{const a=X(c.t),b=X(ch[i+1]?ch[i+1].t:D);g.fillStyle=i%2?'#3d2820':'#4b3128';g.fillRect(a,wh+3,b-a-1,lane-4);if(b-a>26&&!(document.querySelector('.guess')&&c.s==='a')){g.fillStyle='#f4e8d6';g.fillText(disp(c.n),(a+b)/2,wh+lane/2+5)}});
+ (Song.secs||[]).forEach(s=>{const x=X(s.t);g.fillStyle='#7cc4ff';g.fillRect(x,0,1.5,wh);g.font='600 11px Heebo';g.textAlign='left';g.fillText(s.n,x+3,12)});const p=X(Song.time());g.fillStyle='#ff6b3d';g.fillRect(p-1,0,2,H)}
+window.addEventListener('resize',()=>{peaksW=0;drawWave()});
+{let down=null;const wr=$('#waveWrap');const tAt=e=>{const r=wr.getBoundingClientRect(),D=Song.dur();return D?Math.max(0,Math.min(D,(e.clientX-r.left)/r.width*D)):0};wr.addEventListener('pointerdown',e=>{if(!Song.dur())return;down={x:e.clientX,t:tAt(e)};wr.setPointerCapture(e.pointerId)});wr.addEventListener('pointermove',e=>{if(!down)return;if(Math.abs(e.clientX-down.x)>6){const t=tAt(e);Song.A=Math.min(down.t,t);Song.B=Math.max(down.t,t);Song.loop=true;renderAB()}});wr.addEventListener('pointerup',e=>{if(!down)return;if(Math.abs(e.clientX-down.x)<=6)Song.seek(down.t);else{Song.save();Song.seek(Song.A)}down=null})}
+let curIdx=-2;
+function songTick(){if(VIEW==='song'){const t=Song.time(),D=Song.dur();$('#tTimeLbl').textContent=fmt(t)+' / '+fmt(D);$('#tPlay').textContent=Song.playing()?'❚❚':'▶';if(Song.crUntil){if(performance.now()>=Song.crUntil){Song.crUntil=0;$('#lpStat').textContent='הקשב…';Song.play()}}else if(Song.loop&&Song.A!=null&&Song.B!=null){if(t>=Song.B)loopEnd();else if(t<Song.A-.5&&Song.playing())Song.seek(Song.A)}
+  let i=-1;for(let k=0;k<Song.chords.length;k++){if(Song.chords[k].t<=t+.05)i=k;else break}if(i!==curIdx){curIdx=i;$$('#chips .chip').forEach((c,k)=>c.classList.toggle('cur',k===i));const cc=$('#chips .chip.cur');if(cc&&Song.playing())cc.scrollIntoView({block:'nearest',inline:'nearest'});if(Song.mode==='file'||!Song.cap){$('#lvNow').textContent=i>=0?disp(Song.chords[i].n):'–'}const nx=Song.chords[i+1];$('#lvNext').textContent=nx?'הבא: '+disp(nx.n)+' ב-'+fmt(nx.t):''}
+  drawWave()}requestAnimationFrame(songTick)}
+requestAnimationFrame(songTick);
+
+/* ===================== EAR: ECHO ===================== */
+$('#ecKey').innerHTML='<option value="-1">אקראית</option>'+keyOpts(9);$('#ecScale').innerHTML=['פנטטוני מינורי','פנטטוני מז׳ורי','מז׳ור','מינור טבעי','בלוז','דורי'].map(s=>`<option>${s}</option>`).join('');
+const Echo={tg:[],got:[],root:9,ignore:0,stats:store.get('echo',{r:0,p:0})};
+function ecScore(){$('#ecScore').textContent=Echo.stats.r?`מושלמים: ${Echo.stats.p} מתוך ${Echo.stats.r}`:''}ecScore();
+function ecNew(){let r=+$('#ecKey').value;if(r<0)r=Math.floor(Math.random()*12);Echo.root=r;const iv=SCALES[$('#ecScale').value],L=+$('#ecLen').value;const pool=[];for(let m=50;m<=76;m++)if(iv.includes((m-r+120)%12))pool.push(m);let idx;const tonics=pool.map((m,i)=>[m,i]).filter(([m])=>(m-r+120)%12===0);if($('#ecTon').checked){const t=tonics.find(([m])=>m>=55&&m<=66)||tonics[0];idx=t[1]}else idx=Math.floor(pool.length*.3+Math.random()*pool.length*.4);const tg=[pool[idx]];for(let i=1;i<L;i++){let st;do{st=rnd([-2,-1,-1,1,1,2,3,-3,1,-1])}while(idx+st<0||idx+st>=pool.length);idx+=st;tg.push(pool[idx])}Echo.tg=tg;Echo.got=[];Echo.shown=false;ecRender();ecPlay()}
+function ecPlay(){if(!Echo.tg.length)return ecNew();ac();let t=AC.currentTime+.08;if($('#ecCad').checked){const r=Echo.root,minor=$('#ecScale').value.includes('מינור')||$('#ecScale').value==='בלוז'||$('#ecScale').value==='דורי';strum([r+48,r+55,r+60,r+(minor?63:64),r+67].map(m=>m>69?m-12:m),t,.32);t+=1.2}const gap=+$('#ecGap').value;Echo.tg.forEach((m,i)=>playNote(m,t+i*gap,.55));Echo.ignore=t+Echo.tg.length*gap+.15;Echo.got=[];ecRender();$('#ecMsg').textContent=Mic.on?'מקשיב… נגן את המשפט אחרי שההשמעה נגמרת':'הפעל מיקרופון כדי לנגן בחזרה, או לחץ על הצוואר'}
+function ecReg(m){if(!Echo.tg.length||Echo.got.length>=Echo.tg.length)return;Echo.got.push(m);ecRender();if(Echo.got.length===Echo.tg.length){const ok=Echo.got.every((g,i)=>ecEq(g,Echo.tg[i]));Echo.stats.r++;if(ok)Echo.stats.p++;store.set('echo',Echo.stats);ecScore();$('#ecMsg').innerHTML=ok?'<b style="color:var(--ok)">מושלם!</b> לחץ "משפט חדש", או הארך את המשפט כשזה נהיה קל':'<b style="color:var(--bad)">כמעט.</b> הקשב שוב ונסה ("נסה שוב"), או לחץ "הצג תשובה"'}}
+const ecEq=(a,b)=>$('#ecMode').value==='ex'?a===b:((a-b)%12+12)%12===0;
+function ecRender(){$('#ecSlots').innerHTML=Echo.tg.map((m,i)=>{const g=Echo.got[i];return `<div class="slot ${g==null?(i===Echo.got.length?'cur':''):(ecEq(g,m)?'ok':'bad')}">${g!=null?pcn(g):(Echo.shown?'<span style="color:var(--mute)">'+pcn(m)+'</span>':'')}</div>`}).join('');
+ let nts=[];if(Echo.shown&&Echo.tg.length){const anchor=Math.max(0,Math.min(...Echo.tg.map(m=>Math.min(...positions(m,15).map(p=>p.f).filter(f=>f>=0))))-1);Echo.tg.forEach((m,i)=>{const ps=positions(m);const p=ps.reduce((a,b)=>Math.abs(b.f-anchor-2)<Math.abs(a.f-anchor-2)?b:a,ps[0]);if(p)nts.push({...p,l:i+1,c:(m-Echo.root+120)%12===0?'root':''})})}
+ Echo.got.forEach(m=>{if(Echo.shown)return;const ps=positions(m);if(ps.length){const p=ps.sort((a,b)=>Math.abs(a.f-5)-Math.abs(b.f-5))[0];nts.push({...p,l:pcn(m),c:'hl'})}});$('#ecFb').innerHTML=fretSVG(nts,{click:true})}
+bindFret($('#ecFb'),(s,f)=>{const m=TUN[s]+f;playNote(m);ecReg(m)});
+$('#ecNew').onclick=ecNew;$('#ecRep').onclick=ecPlay;$('#ecShow').onclick=()=>{Echo.shown=true;ecRender();const t=AC?AC.currentTime:0;ac()};$('#ecClr').onclick=()=>{Echo.got=[];Echo.shown=false;ecRender();$('#ecMsg').textContent='נגן שוב מההתחלה'};
+const ecSeg=makeSeg(m=>{if(AC.currentTime>Echo.ignore)ecReg(m)});
+ecRender();
+
+/* ===================== EAR: FINDER ===================== */
+const Fd={hist:[]};
+function fdRender(m){const nts=[];if(m!=null){for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const x=TUN[s]+f;if(x===m)nts.push({s,f,l:pcn(x),c:'now'});else if((x-m)%12===0)nts.push({s,f,l:pcn(x),c:'dim'})}}$('#fdFb').innerHTML=fretSVG(nts,{click:true})}
+bindFret($('#fdFb'),(s,f)=>{const m=TUN[s]+f;playNote(m);fdRender(m);$('#fdNote').textContent=nName(m)});
+const fdSeg=makeSeg(m=>{Fd.hist.push(m);if(Fd.hist.length>32)Fd.hist.shift();$('#fdHist').innerHTML=Fd.hist.map(x=>`<span class="pill">${nName(x)}</span>`).join('')});
+let fdLast=0;function fdFeed(p){if(p.f&&p.c>.85){const m=Math.round(fm(p.f)),cents=Math.round((fm(p.f)-m)*100);$('#fdNote').textContent=nName(m);$('#fdHz').textContent=p.f.toFixed(1)+' Hz · '+(cents>0?'+':'')+cents+' סנט';if(m!==fdLast){fdLast=m;fdRender(m)}}fdSeg.feed(p)}
+$('#fdClr').onclick=()=>{Fd.hist=[];$('#fdHist').innerHTML=''};$('#fdPlay').onclick=()=>{ac();const t=AC.currentTime+.05;Fd.hist.forEach((m,i)=>playNote(m,t+i*.38,.5))};$('#fdCopy').onclick=()=>copyText(Fd.hist.map(nName).join(' '));
+fdRender(null);
+
+/* ===================== EAR: QUIZZES ===================== */
+const IV=[['סקונדה קטנה',1],['סקונדה גדולה',2],['טרצה קטנה',3],['טרצה גדולה',4],['קוורטה',5],['טריטון',6],['קווינטה',7],['סקסטה קטנה',8],['סקסטה גדולה',9],['ספטימה קטנה',10],['ספטימה גדולה',11],['אוקטבה',12]];
+const CQ=[['מז׳ור',[0,4,7]],['מינור',[0,3,7]],['7 (דומיננט)',[0,4,7,10]],['maj7',[0,4,7,11]],['m7',[0,3,7,10]],['sus2',[0,2,7]],['sus4',[0,5,7]],['מוקטן (dim)',[0,3,6]],['מוגדל (aug)',[0,4,8]]];
+function mkQuiz(id,items,play){const Q={cur:null,ans:false,sc:store.get('q_'+id,{r:0,ok:0})};const score=()=>$('#'+id+'Score').textContent=Q.sc.r?`${Q.sc.ok}/${Q.sc.r} (${Math.round(Q.sc.ok/Q.sc.r*100)}%)`:'';
+ $('#'+id+'Ans').innerHTML=items.map((it,i)=>`<button class="btn" data-i="${i}">${it[0]}</button>`).join('');
+ const nw=()=>{Q.cur={i:Math.floor(Math.random()*items.length),r:0};Q.ans=false;$$('#'+id+'Ans .btn').forEach(b=>b.className='btn');$('#'+id+'Msg').textContent='';play(Q.cur,items[Q.cur.i])};
+ $('#'+id+'New').onclick=nw;$('#'+id+'Rep').onclick=()=>Q.cur?play(Q.cur,items[Q.cur.i]):nw();
+ $('#'+id+'Ans').addEventListener('click',e=>{const b=e.target.closest('.btn');if(!b||!Q.cur)return;const i=+b.dataset.i;if(Q.ans){play({...Q.cur,alt:i},items[i]);return}Q.ans=true;Q.sc.r++;const ok=i===Q.cur.i;if(ok)Q.sc.ok++;store.set('q_'+id,Q.sc);b.classList.add(ok?'ok':'bad');$$('#'+id+'Ans .btn')[Q.cur.i].classList.add('ok');$('#'+id+'Msg').textContent=(ok?'נכון! ':'התשובה: '+items[Q.cur.i][0]+'. ')+'אפשר ללחוץ על כל תשובה כדי לשמוע אותה ולהשוות. "שאלה חדשה" ממשיכה.';score()});score();return Q}
+mkQuiz('iv',IV,(q,it)=>{ac();if(q.r==null||!q.base)q.base=45+Math.floor(Math.random()*15);const md=$('#ivMode').value,t=AC.currentTime+.05,a=q.base,b=q.base+it[1];if(md==='h'){playNote(a,t,.5);playNote(b,t,.5)}else if(md==='up'){playNote(a,t,.55);playNote(b,t+.7,.55)}else{playNote(b,t,.55);playNote(a,t+.7,.55)}});
+let cqLast=null;const cqPlay=(q,it,arp)=>{ac();if(!q.base)q.base=43+Math.floor(Math.random()*12);cqLast=[q,it];const t=AC.currentTime+.05,ms=[q.base,...it[1].map(x=>q.base+12+x)];if(arp)ms.forEach((m,i)=>playNote(m,t+i*.28,.5));else strum(ms,t,.38)};
+mkQuiz('cq',CQ,(q,it)=>cqPlay(q,it,false));$('#cqArp').onclick=()=>{if(cqLast)cqPlay(cqLast[0],cqLast[1],true)};
+/* progressions */
+const DEGS=[['I',0,''],['ii',2,'m'],['iii',4,'m'],['IV',5,''],['V',7,''],['vi',9,'m']];
+const PG={cur:null,sc:store.get('q_pg',{r:0,ok:0})};
+function pgScore(){$('#pgScore').textContent=PG.sc.r?`${PG.sc.ok}/${PG.sc.r}`:''}pgScore();
+function pgNew(){const key=rnd([0,7,2,9,4,5]);const seq=[0];while(seq.length<4){const d=rnd([1,2,3,4,5,3,4,5]);if(d!==seq[seq.length-1])seq.push(d)}PG.cur={key,seq,pick:[null,null,null],done:false};$('#pgMsg').textContent='';$('#pgRows').innerHTML=[1,2,3].map(p=>`<div class="prow"><b>אקורד ${p+1}</b>${DEGS.map((d,i)=>`<button class="btn sm" data-p="${p}" data-i="${i}">${d[0]}</button>`).join('')}</div>`).join('');pgPlay()}
+const pgName=(k,i)=>pcn(k+DEGS[i][1])+DEGS[i][2];
+function pgPlay(){if(!PG.cur)return pgNew();ac();let t=AC.currentTime+.05;PG.cur.seq.forEach(i=>{const ms=chordMidis(pgName(PG.cur.key,i));strum(ms,t,.36);strum(ms.slice(-4),t+.55,.22,true);t+=1.15})}
+$('#pgRows').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||!PG.cur||PG.cur.done)return;const p=+b.dataset.p;PG.cur.pick[p]=+b.dataset.i;$$(`#pgRows [data-p="${p}"]`).forEach(x=>x.classList.toggle('on',x===b))});
+$('#pgChk').onclick=()=>{const c=PG.cur;if(!c)return;if(c.pick.includes(null))return toast('בחר דרגה לכל אחד משלושת האקורדים');c.done=true;let ok=true;[1,2,3].forEach((s,p)=>{const right=c.seq[s];if(c.pick[p]!==right)ok=false;$$(`#pgRows [data-p="${p}"]`).forEach(x=>{const i=+x.dataset.i;x.classList.remove('on');if(i===right)x.classList.add('on');if(i===c.pick[p]&&i!==right)x.style.background='var(--bad)'})});PG.sc.r++;if(ok)PG.sc.ok++;store.set('q_pg',PG.sc);pgScore();$('#pgMsg').innerHTML=(ok?'<b style="color:var(--ok)">נכון!</b> ':'<b style="color:var(--bad)">לא מדויק.</b> ')+'המהלך: '+c.seq.map(i=>DEGS[i][0]).join(' – ')+' &nbsp;=&nbsp; <span dir="ltr">'+c.seq.map(i=>pgName(c.key,i)).join(' ')+'</span>'};
+$('#pgNew').onclick=pgNew;$('#pgRep').onclick=pgPlay;
+
+/* ===================== ARPEGGIO ===================== */
+const PATTERNS=[
+ {id:'pima',n:'ארפג׳יו עולה-יורד (p-i-m-a-m-i)',sub:2,st:['B','G','Bs','e','Bs','G','Bs','G']},
+ {id:'travis',n:'טראוויס – בס מתחלף',sub:2,st:['B','Bs','A','G','B','Bs','A','G']},
+ {id:'travis2',n:'טראוויס עם צביטה',sub:2,st:['B+e','Bs','A','G','B','e','A','G']},
+ {id:'classic',n:'קלאסי p-a-m-i',sub:2,st:['B','e','Bs','G','A','e','Bs','G']},
+ {id:'pinch',n:'בס + צביטת אקורד',sub:2,st:['B','G+Bs+e','A','G+Bs+e','B','G+Bs+e','A','G+Bs+e']},
+ {id:'b16',n:'בלדה ב-16 (ארפג׳יו מהיר)',sub:4,st:['B','G','Bs','e','Bs','G','A','G','B','G','Bs','e','Bs','G','A','G']},
+ {id:'t128',n:'משולשים 12/8 (גלי)',sub:3,st:['B','G','Bs','e','Bs','G','A','G','Bs','e','Bs','G']},
+ {id:'folk16',n:'פולק סינקופה ב-16',sub:4,st:['B','','G','Bs','A','e','G','','B','Bs','G','e','A','G','Bs','']}];
+const PRESETS=['Am F C G','C G Am F','G Em C D','Em C G D','Am Dm E Am','C Am Dm G','D A Bm G','Am G F E','Dm7 G7 Cmaj7 Am7','A E F#m D'];
+$('#arpPat').innerHTML=PATTERNS.map(p=>`<option value="${p.id}">${p.n}</option>`).join('');$('#arpPre').innerHTML='<option value="">בחר…</option>'+PRESETS.map(p=>`<option>${p}</option>`).join('');
+$('#arpPre').onchange=e=>{if(e.target.value){$('#arpProg').value=e.target.value;if(Arp.on){arpStop();arpStart()}else arpPreview()}};
+const arpS=store.get('arp',{});if(arpS.prog)$('#arpProg').value=arpS.prog;if(arpS.pat)$('#arpPat').value=arpS.pat;if(arpS.bpm)$('#arpBpm').value=arpS.bpm;
+const bpmLbl=()=>$('#arpBpmV').textContent=$('#arpBpm').value+' BPM';bpmLbl();
+$('#arpBpm').oninput=()=>{bpmLbl();saveArp();if(Arp.on)Arp.newStep=60/+$('#arpBpm').value/Arp.cur.pat.sub};
+const saveArp=()=>store.set('arp',{prog:$('#arpProg').value,pat:$('#arpPat').value,bpm:+$('#arpBpm').value});
+['arpProg','arpPat','arpBars'].forEach(id=>$('#'+id).addEventListener('change',()=>{saveArp();if(Arp.on){arpStop();arpStart()}else arpPreview()}));
+function bassStr(v,name){const c=parseChord(name);for(let i=0;i<6;i++)if(v[i]>=0&&(TUN[i]+v[i])%12===c.root)return i;return v.findIndex(f=>f>=0)}
+function resolveTok(tok,v,name){if(!tok)return[];const b=bassStr(v,name);let a=b===0?2:b+1;if(v[a]<0)a=Math.min(5,a+1);const M={B:b,A:a,G:3,Bs:4,e:5};return[...new Set(tok.split('+').map(t=>M[t]))].filter(s=>s!==undefined&&v[s]>=0)}
+function arpBuild(){const names=$('#arpProg').value.trim().split(/[\s,|]+/).filter(Boolean);const pat=PATTERNS.find(p=>p.id===$('#arpPat').value)||PATTERNS[0],bars=+$('#arpBars').value,ev=[],blocks=[],bad=[];names.forEach(n=>{const v=voicing(n);if(!v||!parseChord(n)){bad.push(n);return}for(let b=0;b<bars;b++){const k0=ev.length;pat.st.forEach(tok=>{const ss=resolveTok(tok,v,n);ev.push({ss,fr:ss.map(s=>v[s]),ms:ss.map(s=>TUN[s]+v[s])})});blocks.push({n:normName(n),k0,len:pat.st.length})}});if(bad.length)toast('לא זיהיתי: '+bad.join(', '));return{ev,blocks,pat}}
+const Arp={on:false,cur:null,t0:0,n:0,step:.3,timer:null,exp:[],hist:[],loops:0,cleanLoop:true};
+function arpRender(b){let h='';b.blocks.forEach(bl=>{h+=`<div class="bar"><div class="barh">${chordSVG(bl.n)}</div><div class="tab" style="--n:${bl.len}">`;for(let s=5;s>=0;s--){h+=`<div class="sl">${SN[s]}</div>`;for(let j=0;j<bl.len;j++){const k=bl.k0+j,e=b.ev[k],ix=e.ss.indexOf(s);h+=`<div class="c k${k}${j%b.pat.sub===0?' beat':''}">${ix>=0?e.fr[ix]:''}</div>`}}h+='<div class="sl"></div>';for(let j=0;j<bl.len;j++){const k=bl.k0+j;h+=`<div class="c res r${k}"></div>`}h+='</div></div>'});$('#arpTab').innerHTML=h||'<p class="mute">הקלד אקורדים כדי לראות טאב</p>'}
+function arpPreview(){arpRender(arpBuild())}
+function arpStart(){ac();const b=arpBuild();if(!b.ev.length)return toast('הקלד אקורדים, למשל: Am F C G');Arp.cur=b;arpRender(b);Arp.cols=b.ev.map((_,k)=>$$('#arpTab .k'+k));Arp.res=b.ev.map((_,k)=>$('#arpTab .r'+k));const bpm=+$('#arpBpm').value,beat=60/bpm;Arp.step=beat/b.pat.sub;Arp.newStep=null;const t=AC.currentTime+.12;for(let i=0;i<4;i++)click(t+i*beat,i===0);Arp.t0=t+4*beat;Arp.base=0;Arp.n=0;Arp.exp=[];Arp.hist=[];Arp.loops=0;Arp.cleanLoop=true;Arp.on=true;Arp.timer=setInterval(arpSched,25);$('#arpGo').textContent='עצור';$('#msLoop').textContent='0';if($('#arpMic').checked)Mic.start();requestAnimationFrame(arpUI)}
+function arpStop(){Arp.on=false;clearInterval(Arp.timer);$('#arpGo').textContent='התחל';$$('#arpTab .now').forEach(c=>c.classList.remove('now'))}
+const tAt=n=>Arp.t0+(n-Arp.base)*Arp.step;
+function arpSched(){const ahead=AC.currentTime+.12,b=Arp.cur,tot=b.ev.length;while(tAt(Arp.n)<ahead){const k=Arp.n%tot,t=tAt(Arp.n);if(k===0&&Arp.n>0){Arp.loops++;$('#msLoop').textContent=Arp.loops;if($('#arpUp').checked&&$('#arpMic').checked&&Arp.cleanLoop){const v=Math.min(160,+$('#arpBpm').value+5);$('#arpBpm').value=v;bpmLbl();Arp.newStep=60/v/b.pat.sub;toast('סבב נקי! הטמפו עלה ל-'+v)}Arp.cleanLoop=true;if(Arp.newStep){Arp.t0=t;Arp.base=Arp.n;Arp.step=Arp.newStep;Arp.newStep=null}}const tt=tAt(Arp.n);if($('#arpMet').checked&&Arp.n%b.pat.sub===0)click(tt,(Arp.n%(b.pat.sub*4))===0);const e=b.ev[k];if($('#arpGtr').checked)e.ms.forEach(m=>playNote(m,tt,.42));if(e.ms.length)Arp.exp.push({t:tt,k});Arp.n++}}
+function arpMark(e){const c=Arp.res[e.k];if(!c)return;let cls='miss',txt='';if(e.d!=null){const ms=Math.round(e.d*1000);cls=Math.abs(ms)<=35?'ok':ms<0?'early':'late';txt=Math.abs(ms)<=35?'':(ms>0?'+':'')+ms}if(cls!=='ok')Arp.cleanLoop=false;c.className='c res r'+e.k+' '+cls;c.textContent=txt;Arp.hist.push(e);if(Arp.hist.length>64)Arp.hist.shift();arpStats()}
+function arpStats(){const h=Arp.hist;if(!h.length)return;const hit=h.filter(e=>e.d!=null),ok=hit.filter(e=>Math.abs(e.d)<=.035);$('#msHit').textContent=Math.round(ok.length/h.length*100)+'%';if(hit.length){const m=hit.reduce((a,e)=>a+e.d,0)/hit.length,sd=Math.sqrt(hit.reduce((a,e)=>a+(e.d-m)**2,0)/hit.length);$('#msAvg').textContent=(m>0?'+':'')+Math.round(m*1000)+'ms';$('#msStd').textContent='±'+Math.round(sd*1000)+'ms';let tip='';if(hit.length/h.length<.7)tip='הרבה צלילים לא נקלטו. קרב את הגיטרה למיקרופון, או הורד את הטמפו ב-10.';else if(sd>.045)tip='הקצב לא יציב. הורד את הטמפו ב-10 עד שהפיזור יהיה מתחת ל-30ms.';else if(m>.025)tip='אתה נוטה לאחר. הקשב לקליק והקדם מעט.';else if(m<-.025)tip='אתה נוטה למהר. תן לקליק להוביל.';else if(ok.length/h.length>.85)tip='מצוין! אפשר להעלות את הטמפו ב-5.';$('#msTip').textContent=tip}}
+Mic.onset.add(t=>{if(!Arp.on||!$('#arpMic').checked)return;const tt=t-store.get('lat',0)/1000;let best=null,bd=1e9;for(const e of Arp.exp){if(e.m||e.x)continue;const d=Math.abs(tt-e.t);if(d<bd){bd=d;best=e}}if(best&&bd<Math.min(.12,Arp.step*.5)){best.m=true;best.d=tt-best.t;arpMark(best)}});
+let arpLastK=-1;function arpUI(){if(!Arp.on)return;const now=AC.currentTime,tot=Arp.cur.ev.length,n=Math.floor((now-Arp.t0)/Arp.step)+Arp.base;if(now>=Arp.t0){const k=((n%tot)+tot)%tot;if(k!==arpLastK){if(arpLastK>=0&&Arp.cols[arpLastK])Arp.cols[arpLastK].forEach(c=>c.classList.remove('now'));Arp.cols[k].forEach(c=>c.classList.add('now'));arpLastK=k;if(k%Arp.cur.pat.st.length===0){const bar=Arp.cols[k][0]&&Arp.cols[k][0].closest('.bar');if(bar)bar.scrollIntoView({block:'nearest'})}}}
+ if($('#arpMic').checked&&Mic.on){Arp.exp.forEach(e=>{if(!e.m&&!e.x&&now-e.t>Math.min(.12,Arp.step*.5)+.03){e.x=true;arpMark(e)}});Arp.exp=Arp.exp.filter(e=>!(e.m||e.x)||now-e.t<1)}else Arp.exp=Arp.exp.filter(e=>now-e.t<1);requestAnimationFrame(arpUI)}
+$('#arpGo').onclick=()=>Arp.on?arpStop():arpStart();
+$('#arpMic').onchange=e=>{if(e.target.checked){Mic.start();if($('#arpGtr').checked)toast('טיפ: כבה "צליל גיטרה מנחה" או השתמש באוזניות, כדי שהבדיקה תמדוד רק אותך')}};
+const latLbl=()=>$('#latV').textContent='השהיה מכוילת: '+store.get('lat',0)+'ms';latLbl();
+$('#arpCal').onclick=async()=>{if(Arp.on)arpStop();if(!await Mic.start())return;toast('בשני הקליקים הראשונים רק הקשב. אחריהם נגן צליל קצר בדיוק על כל קליק (8 פעמים)');const beat=.6,t0=AC.currentTime+1,cl=[];for(let i=0;i<10;i++){click(t0+i*beat,i<2);cl.push(t0+i*beat)}const hits=[],h=t=>hits.push(t);Mic.onset.add(h);setTimeout(()=>{Mic.onset.delete(h);const ds=[];cl.slice(2).forEach(c=>{let b=null;hits.forEach(x=>{if(Math.abs(x-c)<.25&&(b===null||Math.abs(x-c)<Math.abs(b-c)))b=x});if(b!==null)ds.push(b-c)});if(ds.length<4)return toast('לא נקלטו מספיק צלילים. נסה שוב, קרוב יותר למיקרופון');ds.sort((a,b)=>a-b);store.set('lat',Math.round(ds[ds.length>>1]*1000));latLbl();toast('הכיול הושלם')},(1+10*beat+.6)*1000)};
+arpPreview();
+
+/* ===================== SCALES ===================== */
+$('#scKey').innerHTML=keyOpts(9);$('#scType').innerHTML=Object.keys(SCALES).map(s=>`<option>${s}</option>`).join('');$('#scFrom').innerHTML=Array.from({length:13},(_,i)=>`<option value="${i}"${i===5?' selected':''}>${i}</option>`).join('');
+const Sc={seq:[],timers:[],playing:false};
+function scaleRender(){const r=+$('#scKey').value,nm=$('#scType').value,iv=SCALES[nm],from=+$('#scFrom').value,w=+$('#scW').value,lab=$('#scLab').value,to=w?from+w:15,lo=w?from:0;const nts=[];Sc.seq=[];for(let s=0;s<6;s++)for(let f=0;f<=15;f++){const pc=(TUN[s]+f-r+120)%12;if(!iv.includes(pc))continue;const inW=f>=lo&&f<=to;nts.push({s,f,l:lab==='d'?DEG[pc]:pcn(TUN[s]+f),c:(pc===0?'root':'')+(inW?'':' dim'),id:s+'-'+f});if(inW)Sc.seq.push({s,f,m:TUN[s]+f})}
+ const seen=new Set();Sc.seq=Sc.seq.sort((a,b)=>a.m-b.m||a.s-b.s).filter(x=>!seen.has(x.m)&&seen.add(x.m));$('#scFb').innerHTML=fretSVG(nts,{click:true});$('#scInfo').textContent=pcn(r)+' '+nm+': '+iv.map(i=>pcn(r+i)).join(' – ')+' · דרגות: '+iv.map(i=>DEG[i]).join(' ')}
+['scKey','scType','scFrom','scW','scLab'].forEach(id=>$('#'+id).addEventListener('change',()=>{scStop();scaleRender()}));
+bindFret($('#scFb'),(s,f)=>playNote(TUN[s]+f));
+function scStop(){Sc.timers.forEach(clearTimeout);Sc.timers=[];Sc.playing=false;$('#scPlay').textContent='נגן עולה-יורד';$$('#scFb .now').forEach(g=>g.classList.remove('now'))}
+function scPlay(){if(Sc.playing)return scStop();ac();const q=[...Sc.seq,...Sc.seq.slice(0,-1).reverse()];if(!q.length)return;const gap=60/+$('#scBpm').value/2,t0=AC.currentTime+.1;Sc.playing=true;$('#scPlay').textContent='עצור';q.forEach((n,i)=>{playNote(n.m,t0+i*gap,.5);Sc.timers.push(setTimeout(()=>{$$('#scFb .now').forEach(g=>g.classList.remove('now'));const g=$(`#scFb [data-n="${n.s}-${n.f}"]`);if(g)g.classList.add('now')},(i*gap+.1)*1000))});Sc.timers.push(setTimeout(()=>{if($('#scLoop').checked){Sc.playing=false;scPlay()}else scStop()},(q.length*gap+.2)*1000))}
+$('#scPlay').onclick=scPlay;
+
+/* ===================== TUNER ===================== */
+$('#tnStr').innerHTML=TUN.map((m,i)=>`<span data-i="${i}">${SN[i]}</span>`).join('');
+const tnBuf=[];function tnFeed(p){if(!p.f||p.c<.85||p.f<60||p.f>1200)return;tnBuf.push(p.f);if(tnBuf.length>5)tnBuf.shift();const f=[...tnBuf].sort((a,b)=>a-b)[tnBuf.length>>1],m=fm(f),near=Math.round(m),c=Math.round((m-near)*100);$('#tnNote').textContent=nName(near);$('#tnInfo').textContent=f.toFixed(1)+' Hz · '+(c>0?'+':'')+c+' סנט'+(Math.abs(c)<=5?' · מכוון':c<0?' · נמוך, הדק':' · גבוה, שחרר');$('#needle').style.transform=`rotate(${Math.max(-50,Math.min(50,c))*1.6}deg)`;let si=0;TUN.forEach((t,i)=>{if(Math.abs(m-t)<Math.abs(m-TUN[si]))si=i});$$('#tnStr span').forEach((s,i)=>{s.classList.toggle('on',i===si&&Math.abs(c)>5);s.classList.toggle('ok',i===si&&Math.abs(c)<=5&&near===TUN[si])})}
+$$('#tnStr span').forEach(s=>s.addEventListener('click',()=>playNote(TUN[+s.dataset.i])));
+
+
+/* ===================== SONG EXTRAS ===================== */
+Song.semi=0;Song.tf=1;Song.secs=[];Song.crUntil=0;Song.lastLoop=0;
+Song.play=function(){ac();if(this.mode==='yt'){if(this.ready)this.player.playVideo()}else if(this.au&&this.au.src)this.au.play()};
+Song.pause=function(){if(this.mode==='yt'){if(this.ready)this.player.pauseVideo()}else if(this.au)this.au.pause()};
+function loopEnd(){if(performance.now()-Song.lastLoop<600)return;Song.lastLoop=performance.now();Song.seek(Song.A);
+ if($('#ramp').checked&&Song.rate<1){const r=Math.min(1,Math.round((Song.rate+.05)*100)/100);Song.setRate(r);$('#lpStat').textContent='המהירות עלתה ל-'+Math.round(r*100)+'%'}
+ if($('#callResp').checked){const len=(Song.B-Song.A)/Song.rate*(+$('#crMul').value);Song.pause();Song.crUntil=performance.now()+len*1000;$('#lpStat').textContent='תורך! נגן את הקטע ('+Math.round(len)+' שניות)';if($('#recLoop').checked)recStart(len)}}
+$('#ramp').onchange=e=>{if(e.target.checked){Song.setRate(+$('#rampStart').value);$('#lpStat').textContent='מתחיל ב-'+Math.round(Song.rate*100)+'%';if(Song.A==null||Song.B==null)toast('סמן קטע (A ו-B) או גרור על הציר, והפעל לולאה')}};
+$('#callResp').onchange=e=>{if(e.target.checked&&(Song.A==null||Song.B==null))toast('סמן קודם קטע (A ו-B) או גרור על הציר')};
+/* sections */
+const SEC_NAMES=['פתיח','בית','פזמון','גשר','סולו','סיום'];
+$('#secBtns').innerHTML=SEC_NAMES.map(n=>`<button class="btn sm" data-n="${n}">${n}</button>`).join('');
+function addSec(n){if(!Song.dur())return toast('טען קודם שיר');Song.secs.push({t:+Song.time().toFixed(2),n});Song.secs.sort((a,b)=>a.t-b.t);Song.save();renderSecs();drawWave()}
+$('#secBtns').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)addSec(b.dataset.n)});
+$('#secAdd').onclick=()=>{const v=$('#secName').value.trim();if(v){addSec(v);$('#secName').value=''}};
+function renderSecs(){const el=$('#secs');if(!el)return;el.innerHTML=Song.secs.length?Song.secs.map((s,i)=>`<span class="chip man" data-si="${i}"><small>${fmt(s.t)}</small><b>${esc(s.n)}</b><button class="x" data-sl="${i}" title="לולאה על החלק">⟲</button><button class="x" data-sd="${i}" aria-label="מחק">×</button></span>`).join(''):'<span class="mute small" dir="rtl">עוד לא סומנו חלקים</span>'}
+$('#secs').addEventListener('click',e=>{const d=e.target.closest('[data-sd]');if(d){Song.secs.splice(+d.dataset.sd,1);Song.save();renderSecs();drawWave();return}const l=e.target.closest('[data-sl]');if(l){const i=+l.dataset.sl,s=Song.secs[i];Song.A=s.t;Song.B=Song.secs[i+1]?Song.secs[i+1].t:Song.dur();Song.loop=true;Song.save();renderAB();Song.seek(s.t);Song.play();return}const c=e.target.closest('[data-si]');if(c)Song.seek(Song.secs[+c.dataset.si].t)});
+/* pitch shift (file) */
+$('#semiSel').innerHTML=Array.from({length:13},(_,i)=>i-6).map(n=>`<option value="${n}"${n===0?' selected':''}>${n>0?'+'+n:n}</option>`).join('');
+function wavBlob(b){const ch=b.numberOfChannels,len=b.length,sr=b.sampleRate,bytes=44+len*ch*2,buf=new ArrayBuffer(bytes),v=new DataView(buf);const ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};ws(0,'RIFF');v.setUint32(4,bytes-8,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,sr,true);v.setUint32(28,sr*ch*2,true);v.setUint16(32,ch*2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,len*ch*2,true);const d=[];for(let c=0;c<ch;c++)d.push(b.getChannelData(c));let o=44;for(let i=0;i<len;i++)for(let c=0;c<ch;c++){const s=Math.max(-1,Math.min(1,d[c][i]));v.setInt16(o,s<0?s*32768:s*32767,true);o+=2}return new Blob([buf],{type:'audio/wav'})}
+async function applySemi(n){if(Song.mode!=='file'||!Song.buf){$('#semiSel').value=0;return toast('שינוי טון זמין רק לקובץ שמע שהועלה')}n=Math.max(-6,Math.min(6,n));$('#semiSel').value=n;if(n===Song.semi)return;const t=Song.time(),was=Song.playing();Song.au.pause();let url,tf=1;
+ if(n===0)url=Song.origUrl;else{toast('מכין את הטון החדש…');tf=Math.pow(2,n/12);const b=Song.buf,len=Math.ceil(b.length/tf),oc=new OfflineAudioContext(Math.min(2,b.numberOfChannels),len,b.sampleRate),s=oc.createBufferSource();s.buffer=b;s.playbackRate.value=tf;s.connect(oc.destination);s.start();const r=await oc.startRendering();if(Song.shUrl)URL.revokeObjectURL(Song.shUrl);url=Song.shUrl=URL.createObjectURL(wavBlob(r))}
+ Song.semi=n;Song.tf=tf;Song.au.src=url;await new Promise(r=>Song.au.addEventListener('loadedmetadata',r,{once:true}));Song.au.preservesPitch=true;Song.au.defaultPlaybackRate=Song.rate/tf;Song.au.playbackRate=Song.rate/tf;Song.seek(t);if(was)Song.au.play();renderChords();toast(n?'הטון שונה ב-'+(n>0?'+':'')+n+' חצאי טונים':'חזרה לטון המקורי')}
+$('#semiSel').onchange=e=>applySemi(+e.target.value);$('#semiUp').onclick=()=>applySemi(Song.semi+1);$('#semiDn').onclick=()=>applySemi(Song.semi-1);
+/* listening filters (file) */
+let fNodes=[];
+function setFilter(m){if(!Song.auSrc)return;const s=Song.auSrc;try{s.disconnect()}catch(e){}fNodes.forEach(n=>{try{n.disconnect()}catch(e){}});fNodes=[];if(Live.an&&Live.src===s)s.connect(Live.an);
+ const bq=(type,f)=>{const n=AC.createBiquadFilter();n.type=type;n.frequency.value=f;fNodes.push(n);return n};const chain=arr=>{let p=s;arr.forEach(n=>{p.connect(n);p=n});p.connect(master)};
+ if(m==='bass'){const g=AC.createGain();g.gain.value=1.8;fNodes.push(g);chain([bq('lowpass',230),bq('lowpass',230),g])}
+ else if(m==='mid')chain([bq('highpass',200),bq('lowpass',3200)]);
+ else if(m==='nobass')chain([bq('highpass',260),bq('highpass',260)]);
+ else if(m==='side'){const sp=AC.createChannelSplitter(2),gl=AC.createGain(),gr=AC.createGain(),sum=AC.createGain();gr.gain.value=-1;sum.gain.value=1.2;fNodes.push(sp,gl,gr,sum);s.connect(sp);sp.connect(gl,0);sp.connect(gr,1);gl.connect(sum);gr.connect(sum);sum.connect(master)}
+ else s.connect(master)}
+$('#fltSel').onchange=e=>{if(Song.mode!=='file'||!Song.auSrc){toast('מסננים זמינים רק לקובץ שמע');e.target.value='n';return}setFilter(e.target.value);if(e.target.value==='side'&&Song.buf&&Song.buf.numberOfChannels<2)toast('הקובץ מונו, ולכן מסנן השירה לא יעבוד עליו')};
+/* freeze: what notes sound here */
+let frzNotes=[];
+function freezeNow(){let mag,hz;const sh=curSemi();
+ if(Song.mode==='file'&&Song.mono){Song.pause();const x=Song.mono,N=8192,c=Math.floor(Song.time()*22050);const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=(x[c-N/2+i]||0)*(.5-.5*Math.cos(2*Math.PI*i/(N-1)));fft(re,im);mag=new Float32Array(N/2);for(let k=0;k<N/2;k++)mag[k]=Math.hypot(re[k],im[k]);hz=22050/N}
+ else if(Live.src&&Live.an&&Song.cap){Live.an.getFloatFrequencyData(Live.data);mag=Live.data.map(v=>Math.pow(10,v/20));hz=AC.sampleRate/8192;Song.pause()}
+ else return toast('ביוטיוב צריך קודם להפעיל "פענוח חי". בקובץ שמע זה עובד תמיד');
+ const E=new Float32Array(110);for(let m=36;m<=100;m++){const f=mf(m),a=Math.floor(f*Math.pow(2,-.3/12)/hz),b=Math.ceil(f*Math.pow(2,.3/12)/hz);let v=0;for(let k=a;k<=b&&k<mag.length;k++)v=Math.max(v,mag[k]);E[m]=v}
+ const S=new Float32Array(110);for(let m=40;m<=88;m++)S[m]=E[m]+.5*E[m+12]+.33*(E[m+19]||0);
+ const pk=[];for(let m=41;m<=87;m++)if(S[m]>=S[m-1]&&S[m]>=S[m+1])pk.push(m);pk.sort((a,b)=>S[b]-S[a]);const mx=S[pk[0]]||1,acc=[];
+ pk.forEach(m=>{if(acc.length>=6||S[m]<.28*mx)return;if(acc.some(a=>(m-a===12||m-a===19||m-a===24)&&S[a]>S[m]*1.3))return;acc.push(m)});
+ if(!acc.length)return toast('לא נמצאו צלילים ברורים בנקודה הזו');
+ frzNotes=acc.map(m=>m+sh);const pcs=new Float32Array(12);acc.forEach(m=>pcs[(m+sh)%12]+=S[m]/mx);const g=chromaCorr(pcs);const guess=g.s>.55?CHT[g.i].name:null;
+ $('#frzCard').hidden=false;$('#frzTitle').textContent='צלילים ב-'+fmt(Song.time())+(guess?' · נשמע כמו '+disp(trans(guess,-curSemi())):'');
+ $('#frzNotes').innerHTML=acc.map((m,i)=>`<span class="pill" style="opacity:${(.45+.55*S[m]/mx).toFixed(2)}">${nName(m+sh)}</span>`).join('');
+ const nts=[];frzNotes.forEach((m,i)=>positions(m).forEach(p=>nts.push({...p,l:pcn(m),c:i===0?'now':'hl'})));$('#frzFb').innerHTML=fretSVG(nts,{click:true});$('#frzCard').scrollIntoView({block:'nearest',behavior:'smooth'})}
+$('#frzBtn').onclick=freezeNow;$('#frzClose').onclick=()=>$('#frzCard').hidden=true;
+$('#frzPlay').onclick=()=>{ac();const t=AC.currentTime+.05;const s=[...frzNotes].sort((a,b)=>a-b);s.forEach((m,i)=>playNote(m,t+i*.3,.5));s.forEach(m=>playNote(m,t+s.length*.3+.2,.35))};
+bindFret($('#frzFb'),(s,f)=>playNote(TUN[s]+f));
+/* recording */
+const Rec={list:[],mr:null};
+async function recStart(len){if(Rec.mr)return;if(!await Mic.start())return;if(!window.MediaRecorder)return toast('הדפדפן לא תומך בהקלטה');const ch=[],mr=new MediaRecorder(Mic.stream);mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+ mr.onstop=()=>{const type=mr.mimeType||'audio/webm',b=new Blob(ch,{type});Rec.list.unshift({url:URL.createObjectURL(b),t0:Rec.t0,at:new Date().toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'}),dur:(performance.now()-Rec.st)/1000,ext:type.includes('ogg')?'ogg':type.includes('mp4')?'m4a':'webm'});if(Rec.list.length>12)Rec.list.pop();Rec.mr=null;renderRec()};
+ Rec.t0=Song.time();Rec.st=performance.now();mr.start();Rec.mr=mr;clearTimeout(Rec.tm);if(len)Rec.tm=setTimeout(recStop,len*1000+150);renderRec()}
+function recStop(){clearTimeout(Rec.tm);if(Rec.mr&&Rec.mr.state!=='inactive')Rec.mr.stop()}
+function renderRec(){$('#recBtn').textContent=Rec.mr?'■ עצור הקלטה':'● הקלט';$('#recList').innerHTML=Rec.list.length?Rec.list.map((r,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><b>הקלטה ${Rec.list.length-i}</b><span class="small mute">${r.at} · ${Math.round(r.dur)} שנ׳ · מנקודה ${fmt(r.t0)}</span><button class="btn sm" data-rp="${i}">השמע</button><button class="btn sm" data-rw="${i}">השמע יחד עם השיר</button><a class="btn sm" href="${r.url}" download="recording-${Rec.list.length-i}.${r.ext}">הורד</a></div>`).join(''):'<p class="small mute" style="margin:0">הקלט את עצמך מנגן מעל השיר ושמע מיד איך זה נשמע. ההקלטות נשמרות עד שסוגרים את הדף, ואפשר להוריד אותן.</p>'}
+$('#recBtn').onclick=()=>Rec.mr?recStop():recStart(0);
+let recAudio=null;
+$('#recList').addEventListener('click',e=>{const p=e.target.closest('[data-rp]'),w=e.target.closest('[data-rw]');if(!p&&!w)return;const r=Rec.list[+(p?p.dataset.rp:w.dataset.rw)];if(recAudio)recAudio.pause();recAudio=new Audio(r.url);if(w){Song.seek(r.t0);Song.play()}recAudio.play()});
+renderRec();renderSecs();
+
+/* ===================== EAR: SCALE DEGREES ===================== */
+const DGN=['1 · דו','b2 · רה♭','2 · רה','b3 · מי♭','3 · מי','4 · פה','#4 · פה♯','5 · סול','b6 · לה♭','6 · לה','b7 · סי♭','7 · סי'];
+$('#dgKey').innerHTML='<option value="-1">אקראית בכל שאלה</option>'+keyOpts(0);
+const DG={cur:null,st:store.get('deg',{}),ignore:0,timer:null};
+const dgScale=()=>$('#dgMode').value==='min'?[0,2,3,5,7,8,10]:[0,2,4,5,7,9,11];
+function dgSet(){const sc=dgScale(),l=$('#dgLvl').value;if(l==='135')return[sc[0],sc[2],sc[4]];if(l==='15')return sc.slice(0,5);if(l==='all')return sc;return[...Array(12).keys()]}
+function dgRenderAns(){$('#dgAns').innerHTML=dgSet().map(i=>`<button class="btn" data-i="${i}">${DGN[i]}</button>`).join('');dgStats()}
+function dgStats(){const s=dgSet().map(i=>{const x=DG.st[i];return x&&x.r?`${DGN[i].split(' ')[0]}: ${Math.round(x.ok/x.r*100)}%`:null}).filter(Boolean);$('#dgStat').textContent=s.length?'דיוק לפי דרגה: '+s.join(' · '):'';const tot=Object.values(DG.st).reduce((a,x)=>[a[0]+x.ok,a[1]+x.r],[0,0]);$('#dgScore').textContent=tot[1]?`${tot[0]}/${tot[1]}`:''}
+function dgCadence(key,t){const mi=$('#dgMode').value==='min';const ch=mi?[pcn(key)+'m',pcn(key+5)+'m',pcn(key+7),pcn(key)+'m']:[pcn(key),pcn(key+5),pcn(key+7),pcn(key)];ch.forEach((n,i)=>strum(chordMidis(n),t+i*.65,.3));return t+4*.65+.25}
+function dgNew(){clearTimeout(DG.timer);ac();let key=+$('#dgKey').value;if(key<0)key=Math.floor(Math.random()*12);const iv=rnd(dgSet());const c=[];for(let m=50;m<=74;m++)if(((m-key)%12+12)%12===iv)c.push(m);const m=rnd(c);DG.cur={key,iv,m,ans:false};$$('#dgAns .btn').forEach(b=>b.className='btn');$('#dgMsg').textContent=$('#dgGtr').checked?'הקשב ואז נגן את הצליל על הגיטרה (כל אוקטבה)':'הקשב ובחר את הדרגה';const t=dgCadence(key,AC.currentTime+.05);playNote(m,t,.6);DG.ignore=t+.4}
+function dgRep(){if(!DG.cur)return dgNew();ac();playNote(DG.cur.m,AC.currentTime+.05,.6)}
+function dgResolve(t){const {m,iv}=DG.cur,sc=[...dgScale(),12],base=m-iv,path=[iv];let c=iv;if(iv<=5){while(c>0){c=Math.max(0,...sc.filter(x=>x<c));path.push(c)}}else{while(c<12){c=Math.min(...sc.filter(x=>x>c));path.push(c)}}path.forEach((p,i)=>playNote(base+p,t+i*.34,.5));return t+path.length*.34}
+function dgAnswer(i){const c=DG.cur;if(!c||c.ans)return;c.ans=true;const ok=i===c.iv;const s=DG.st[c.iv]=DG.st[c.iv]||{r:0,ok:0};s.r++;if(ok)s.ok++;store.set('deg',DG.st);const b=$(`#dgAns [data-i="${i}"]`),r=$(`#dgAns [data-i="${c.iv}"]`);if(b)b.classList.add(ok?'ok':'bad');if(r)r.classList.add('ok');
+ $('#dgMsg').innerHTML=(ok?'<b style="color:var(--ok)">נכון!</b> ':'<b style="color:var(--bad)">לא.</b> זה היה '+DGN[c.iv]+'. ')+'הקשב איך הצליל נפתר לטוניקה ('+pcn(c.key)+'). אפשר ללחוץ על כל דרגה כדי לשמוע אותה ולהשוות.';ac();const end=dgResolve(AC.currentTime+.3);dgStats();if(ok&&$('#dgAuto').checked)DG.timer=setTimeout(dgNew,(end-AC.currentTime+.6)*1000)}
+$('#dgAns').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;if(DG.cur&&DG.cur.ans){ac();playNote(DG.cur.m-DG.cur.iv+(+b.dataset.i),AC.currentTime+.02,.55);return}if(!DG.cur)return dgNew();dgAnswer(+b.dataset.i)});
+['dgMode','dgLvl'].forEach(id=>$('#'+id).addEventListener('change',dgRenderAns));
+$('#dgNew').onclick=dgNew;$('#dgRep').onclick=dgRep;$('#dgCad').onclick=()=>{ac();const k=DG.cur?DG.cur.key:Math.max(0,+$('#dgKey').value);dgCadence(k,AC.currentTime+.05)};
+$('#dgGtr').onchange=e=>{if(e.target.checked)Mic.start()};
+const dgSeg=makeSeg(m=>{if(!$('#dgGtr').checked||!DG.cur||DG.cur.ans||AC.currentTime<DG.ignore)return;dgAnswer(((m-DG.cur.key)%12+12)%12)});
+dgRenderAns();
+
+/* ===================== STRUM ===================== */
+const STP=[
+ {id:'q',n:'רבעים: רק למטה',lv:1,b:4,s:2,st:'D . D . D . D .',tip:'הבסיס לכל השאר. יד ימין יורדת על כל פעמה, ועולה באוויר בלי לגעת במיתרים.'},
+ {id:'e',n:'שמיניות: למטה-למעלה',lv:1,b:4,s:2,st:'D U D U D U D U',tip:'תנועה רציפה כמו מטוטלת. למטה על המספרים, למעלה על ה"ו". זה המנוע של כל התבניות.'},
+ {id:'acc',n:'שמיניות עם הדגשה על 2 ו-4',lv:1,b:4,s:2,st:'D U A U D U A U',tip:'אותה תנועה, אבל חזק יותר על 2 ועל 4. ההדגשה הזו נותנת לפריטה "גרוב".'},
+ {id:'uni',n:'התבנית האוניברסלית (D DU UDU)',lv:2,b:4,s:2,st:'D . D U . U D U',tip:'התבנית הנפוצה ביותר בפופ ובשירים ישראליים. היד לא עוצרת לרגע: בפעמה 3 היא יורדת באוויר בלי לגעת.'},
+ {id:'pop2',n:'פופ: D D DU DU',lv:2,b:4,s:2,st:'D . D . D U D U',tip:'שתי פריטות ארוכות, ואז החצי השני של התיבה מתעורר.'},
+ {id:'bal',n:'בלדה: D UU DU',lv:2,b:4,s:2,st:'D . . U . U D U',tip:'הפעמה הראשונה נשארת לצלצל. מתאימה לשירים רגועים.'},
+ {id:'chuck',n:'פופ-רוק עם צ׳אק על 2 ו-4',lv:2,b:4,s:2,st:'D U X U D U X U',tip:'בצ׳אק מניחים את כף היד על המיתרים ברגע הפגיעה, וזה נשמע כמו תוף סנר.'},
+ {id:'pm',n:'פאלם-מיוט בשמיניות (רוק)',lv:2,b:4,s:2,st:'P P P P P P P P',tip:'מניחים את צד כף היד על המיתרים ליד הגשר, ופורטים רק למטה.'},
+ {id:'boom',n:'בום-צ׳יק (בס ואז פריטה)',lv:2,b:4,s:2,st:'B . D U C . D U',tip:'פורטים קודם את צליל הבס של האקורד (ב) ואז את המיתרים הגבוהים. ב2 הוא בס מתחלף.'},
+ {id:'waltz',n:'ואלס 3/4',lv:2,b:3,s:2,st:'D . D U D U',tip:'סופרים 1-2-3, עם הדגשה קלה על 1.'},
+ {id:'six8',n:'6/8: בלדה מתגלגלת',lv:2,b:2,s:3,st:'D . D U D U',tip:'שתי פעמות ארוכות, וכל אחת מתחלקת לשלושה. מרגיש כמו נדנדה.'},
+ {id:'isl',n:'סינקופה אנרגטית (לפזמונים)',lv:3,b:4,s:2,st:'A . D U . U A U',tip:'הדגשה על 1 ועל 4, עם דחיפה קדימה. אחרי האוניברסלית זה הצעד הבא.'},
+ {id:'reg',n:'רגאיי: צ׳ופ על 2 ו-4',lv:3,b:4,s:2,st:'. . X . . . X .',tip:'פורטים רק בפעמות 2 ו-4, קצר וחנוק. היד ממשיכה לזוז באוויר כל הזמן.'},
+ {id:'swing',n:'שאפל / סווינג',lv:3,b:4,s:3,st:'D . U D . U D . U D . U',tip:'ה"למעלה" מגיע מאוחר ומרגיש קופצני. כל פעמה מחולקת לשלושה.'},
+ {id:'f16',n:'פולק ב-16 (מהיר)',lv:3,b:4,s:4,st:'D . D U . U D U D . D U . U D U',tip:'כמו האוניברסלית, אבל פעמיים בכל תיבה. מתחילים ב-60 ומעלים בהדרגה.'},
+ {id:'funk',n:'פאנק ב-16 עם צ׳אק',lv:3,b:4,s:4,st:'A . . U X . D U . U D . X U D U',tip:'יד ימין זזה כל הזמן בשש-עשריות, עם הרבה פריטות באוויר. זה הסוד של הפאנק.'}];
+const STAGES=['רבעים','תנועה רציפה','התבנית לאט (70%)','התבנית בטמפו','עם החלפות אקורדים'];
+let STSUB='play';
+const stPatterns=()=>[...STP,...store.get('stCustom',[])];
+function stCurPat(){return stPatterns().find(p=>p.id===$('#stPat').value)||STP[3]}
+function stTab(s){STSUB=s;$$('#stTabs .btn').forEach(b=>b.classList.toggle('on',b.dataset.s===s));$$('.sts').forEach(x=>x.hidden=x.dataset.s!==s);if(s==='chg')cgDiag();if(s==='edit'&&!ED.cells.length)edInit();if(s!=='play'&&ST.on)stStop()}
+$$('#stTabs .btn').forEach(b=>b.addEventListener('click',()=>stTab(b.dataset.s)));
+function stRenderSel(){const S=store.get('st',{}),cur=$('#stPat').value||S.pat||'uni',L={1:'מתחילים',2:'בינוני',3:'מתקדם',4:'התבניות שלי'},all=stPatterns();$('#stPat').innerHTML=[1,2,3,4].map(l=>{const ps=all.filter(p=>p.lv===l);return ps.length?`<optgroup label="${L[l]}">${ps.map(p=>`<option value="${p.id}">${esc(p.n)}</option>`).join('')}</optgroup>`:''}).join('');$('#stPat').value=all.some(p=>p.id===cur)?cur:'uni'}
+function stCnt(p,i){const r=i%p.s;if(r===0)return String(Math.floor(i/p.s)+1);return p.s===2?'ו':p.s===3?(r===1?'ו':'ה'):(r===2?'ו':'·')}
+function stDir(p,i,tok){if(tok==='U')return'u';if(tok!=='.')return'd';return p.s===3?(i%3===0?'d':'u'):(i%2?'u':'d')}
+function arrowSVG(tok,dir){if(tok==='B'||tok==='C')return `<svg viewBox="0 0 40 54"><circle cx="20" cy="27" r="13" fill="#6fd59a"/><text x="20" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1c1210" font-family="Heebo">${tok==='B'?'ב':'ב2'}</text></svg>`;
+ const up=dir==='u',col=tok==='X'?'#c9b29b':tok==='P'?'#7cc4ff':'#ff6b3d',p=up?'M20 3 L35 22 H25.5 V51 H14.5 V22 H5 Z':'M20 51 L35 32 H25.5 V3 H14.5 V32 H5 Z';
+ let s=`<svg viewBox="0 0 40 54"><path d="${p}" fill="${tok==='.'?'#c3a990':col}"${tok==='.'?' opacity=".2"':''}${tok==='A'?' stroke="#fff" stroke-width="2.5"':''}/>`;
+ if(tok==='X')s+='<path d="M9 16 L31 40 M31 16 L9 40" stroke="#1c1210" stroke-width="4.5"/>';if(tok==='P')s+='<text x="20" y="'+(up?36:28)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#1c1210" font-family="Heebo">PM</text>';return s+'</svg>'}
+const LGD=[['D','למטה'],['U','למעלה'],['A','למטה חזק'],['X','צ׳אק (חנוק)'],['P','פאלם-מיוט'],['B','צליל בס'],['.','באוויר, בלי לגעת']];
+const lgdHTML=()=>LGD.map(([t,l])=>`<span>${arrowSVG(t,t==='U'?'u':'d')}${l}</span>`).join('');
+$('#stLgd').innerHTML=lgdHTML();$('#edLgd').innerHTML=lgdHTML()+'<span>(ב2 = בס מתחלף)</span>';
+let noiseBuf=null;
+function chuck(t,vol=1){ac();if(!noiseBuf){noiseBuf=AC.createBuffer(1,Math.floor(AC.sampleRate*.08),AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}const s=AC.createBufferSource();s.buffer=noiseBuf;const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;f.Q.value=.8;const g=AC.createGain();g.gain.value=.9*vol;s.connect(f);f.connect(g);g.connect(master);s.start(t)}
+function stSound(tok,name,t,vol=1){const v=voicing(name);if(!v)return;const ms=chordMidis(name);
+ if(tok==='D'||tok==='A')strum(ms,t,(tok==='A'?.44:.3)*vol);else if(tok==='U')strum(ms.slice(-4),t,.22*vol,true);
+ else if(tok==='P')ms.slice(0,4).forEach((m,i)=>playNote(m,t+i*.008,.34*vol,.09));else if(tok==='X')chuck(t,vol);
+ else if(tok==='B'||tok==='C'){const b=bassStr(v,name);let s=b;if(tok==='C'){s=b===0?2:b+1;if(v[s]<0)s=b}playNote(TUN[s]+v[s],t,.5*vol)}}
+function stageSteps(p,stg){const n=p.b*p.s;if(stg===1)return Array.from({length:n},(_,i)=>i%p.s===0?'D':'.');if(stg===2)return Array.from({length:n},(_,i)=>p.s===3?(i%3===0?'D':i%3===2?'U':'.'):(i%2?'U':'D'));return p.st.split(/\s+/)}
+const ST={on:false,stage:store.get('stStage',4),cfg:null,steps:[],grid:[],hist:[],extra:0,bad:new Set(),evalBar:0,cleanRun:0};
+$('#stStages').innerHTML=STAGES.map((s,i)=>`<button class="btn sm" data-g="${i+1}">${i+1} · ${s}</button>`).join('');
+function stStageUI(){$$('#stStages .btn').forEach(b=>b.classList.toggle('on',+b.dataset.g===ST.stage))}
+$('#stStages').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;ST.stage=+b.dataset.g;store.set('stStage',ST.stage);stStageUI();if(ST.on){stStop();stStart()}else stPreview()});
+function stBuild(){const p=stCurPat(),steps=stageSteps(p,ST.stage);let names=$('#stProg').value.trim().split(/[\s,|]+/).filter(n=>parseChord(n)&&voicing(n)).map(normName);if(!names.length)names=['G'];if(ST.stage<5)names=[names[0]];return{p,steps,names,bars:+$('#stBars').value}}
+function stRenderGrid(steps,p){$('#stGrid').style.setProperty('--n',steps.length);$('#stGrid').innerHTML=steps.map((tok,i)=>`<div class="scell${i%p.s===0?' beat':''}" data-k="${i}">${arrowSVG(tok,stDir(p,i,tok))}<span class="cnt">${stCnt(p,i)}</span><i class="rs" id="rs${i}"></i></div>`).join('');ST.cells=$$('#stGrid .scell')}
+function stChordUI(cur,next){$('#stCur').innerHTML=chordSVG(cur);$('#stNext').innerHTML=next&&next!==cur?chordSVG(next):'<span class="mute small">–</span>'}
+function stStrip(ci){const C=ST.cfg;$('#stStrip').innerHTML=C.names.length>1?C.names.map((n,i)=>`<span class="pill${i===ci?' on':''}">${esc(n)}</span>`).join(''):''}
+function stPreview(){const B=stBuild();ST.cfg=B;ST.steps=B.steps;stRenderGrid(B.steps,B.p);stStrip(0);stChordUI(B.names[0],B.names[1]);$('#stTip').innerHTML=`<b>${esc(B.p.n)}:</b> ${esc(B.p.tip||'')}`+(ST.stage<5?` <span class="mute small">בשלב ${ST.stage} מתרגלים על אקורד אחד. שלב 5 מוסיף את ההחלפות.</span>`:'');$('#stTurn').textContent='';stStageUI()}
+const stBpmLbl=()=>$('#stBpmV').textContent=$('#stBpm').value+' BPM';
+const stSave=()=>store.set('st',{pat:$('#stPat').value,prog:$('#stProg').value,bpm:+$('#stBpm').value});
+const stT=n=>ST.t0+(n-ST.base)*ST.step;
+function stStart(){ac();const B=stBuild();ST.cfg=B;ST.steps=B.steps;stRenderGrid(B.steps,B.p);stStrip(0);stChordUI(B.names[0],B.names[1]);const bpm=+$('#stBpm').value*(ST.stage===3?.7:1);ST.beat=60/bpm;ST.step=ST.beat/B.p.s;ST.barLen=B.steps.length;ST.newStep=null;
+ const t=AC.currentTime+.12;for(let i=0;i<B.p.b;i++)click(t+i*ST.beat,i===0);ST.t0=t+B.p.b*ST.beat;ST.base=0;ST.n=0;ST.grid=[];ST.hist=[];ST.extra=0;ST.bad=new Set();ST.evalBar=0;ST.cleanRun=0;ST.lastK=-1;ST.curG=null;
+ ['ssHit','ssAvg','ssStd'].forEach(id=>$('#'+id).textContent='–');$('#ssEx').textContent='0';$('#ssBars').textContent='0';
+ ST.on=true;ST.timer=setInterval(stSched,25);$('#stGo').textContent='עצור';$('#stTurn').textContent='ספירה…';if($('#stMic').checked)Mic.start();requestAnimationFrame(stUI)}
+function stStop(){ST.on=false;clearInterval(ST.timer);$('#stGo').textContent='התחל';$$('#stGrid .now').forEach(c=>c.classList.remove('now'));$('#stTurn').textContent=''}
+function stSched(){const ahead=AC.currentTime+.12,C=ST.cfg,L=ST.barLen,mode=$('#stMode').value;while(stT(ST.n)<ahead){const n=ST.n,k=n%L,bar=Math.floor(n/L);if(k===0&&ST.newStep){ST.t0=stT(n);ST.base=n;ST.step=ST.newStep;ST.newStep=null}const t=stT(n);
+ const eb=mode==='call'?Math.floor(bar/2):bar,ci=Math.floor(eb/C.bars)%C.names.length,name=C.names[ci],next=C.names[(ci+1)%C.names.length],user=mode==='call'?bar%2===1:true,demo=mode==='together'||(mode==='call'&&!user);
+ if($('#stMet').checked&&k%C.p.s===0)click(t,k===0);const tok=ST.steps[k];if(demo&&tok!=='.')stSound(tok,name,t);ST.grid.push({t,k,bar,hit:tok!=='.',user,name,next,ci});ST.n++}}
+function stMark(g){const c=$('#rs'+g.k);let cls='miss';if(g.d!=null){const ms=Math.round(g.d*1000);cls=Math.abs(ms)<=35?'ok':ms<0?'early':'late'}if(cls!=='ok')ST.bad.add(g.bar);if(c)c.className='rs '+cls;ST.hist.push(g);if(ST.hist.length>96)ST.hist.shift();stStats()}
+function stMarkExtra(g){const c=$('#rs'+g.k);if(c)c.className='rs extra';ST.extra++;ST.bad.add(g.bar);stStats()}
+function stStats(){const h=ST.hist.slice(-64);$('#ssEx').textContent=ST.extra;if(!h.length)return;const hit=h.filter(e=>e.d!=null),ok=hit.filter(e=>Math.abs(e.d)<=.035);$('#ssHit').textContent=Math.round(ok.length/h.length*100)+'%';if(!hit.length)return;const m=hit.reduce((a,e)=>a+e.d,0)/hit.length,sd=Math.sqrt(hit.reduce((a,e)=>a+(e.d-m)**2,0)/hit.length);$('#ssAvg').textContent=(m>0?'+':'')+Math.round(m*1000)+'ms';$('#ssStd').textContent='±'+Math.round(sd*1000)+'ms';
+ let tip='';const exR=ST.extra/Math.max(1,h.length);if(hit.length/h.length<.7)tip='הרבה פריטות לא נקלטו. קרב את הגיטרה למיקרופון, או הורד את הטמפו ב-10.';else if(exR>.15)tip='יש פריטות במקומות שבהם היד צריכה לעבור באוויר (מסומנות בסגול). המשך להזיז את היד, אבל בלי לגעת במיתרים.';else if(sd>.045)tip='הקצב לא יציב. חזור לכמה דקות לשלב 2 (תנועה רציפה), ואחר כך לתבנית.';else if(m>.025)tip='אתה נוטה לאחר. התחל את התנועה מוקדם יותר.';else if(m<-.025)tip='אתה נוטה למהר. תן לקליק להוביל.';else if(ok.length/h.length>.85)tip='מצוין! סמן "‎+5 BPM" או עבור לשלב הבא.';$('#ssTip').textContent=tip}
+Mic.onset.add(t=>{if(!ST.on||!$('#stMic').checked)return;const tt=t-store.get('lat',0)/1000;let best=null,bd=1e9;for(const g of ST.grid){if(!g.user)continue;const d=Math.abs(tt-g.t);if(d<bd){bd=d;best=g}}if(!best||bd>ST.step*.5)return;if(best.hit&&!best.m&&!best.x){best.m=true;best.d=tt-best.t;stMark(best)}else if(!best.ex){best.ex=true;stMarkExtra(best)}});
+function stUI(){if(!ST.on)return;const now=AC.currentTime;let cur=null;for(let i=ST.grid.length-1;i>=0;i--){if(ST.grid[i].t<=now){cur=ST.grid[i];break}}
+ if(cur&&cur!==ST.curG){ST.curG=cur;if(ST.lastK>=0&&ST.cells[ST.lastK])ST.cells[ST.lastK].classList.remove('now');if(ST.cells[cur.k])ST.cells[cur.k].classList.add('now');ST.lastK=cur.k;
+  if(cur.k===0){if(cur.user&&$('#stMic').checked)$$('#stGrid .rs').forEach(r=>r.className='rs');stChordUI(cur.name,cur.next);stStrip(cur.ci)}
+  const mode=$('#stMode').value;$('#stTurn').textContent=mode==='call'?(cur.user?'תורך!':'הקשב…'):''}
+ if($('#stMic').checked&&Mic.on){const lim=Math.min(.12,ST.step*.5)+.03;ST.grid.forEach(g=>{if(g.hit&&g.user&&!g.m&&!g.x&&now-g.t>lim){g.x=true;stMark(g)}})}
+ const ent=ST.grid.filter(g=>g.bar===ST.evalBar);if(ent.length===ST.barLen&&now>ent[ent.length-1].t+.3){if(ent[0].user&&$('#stMic').checked&&Mic.on){const ok=!ST.bad.has(ST.evalBar)&&ent.some(g=>g.m);ST.cleanRun=ok?ST.cleanRun+1:0;if($('#stUp').checked&&ST.cleanRun>=2){ST.cleanRun=0;const v=Math.min(180,+$('#stBpm').value+5);$('#stBpm').value=v;stBpmLbl();stSave();ST.newStep=60/(v*(ST.stage===3?.7:1))/ST.cfg.p.s;toast('2 תיבות נקיות! הטמפו עלה ל-'+v)}}ST.evalBar++;$('#ssBars').textContent=ST.evalBar;ST.grid=ST.grid.filter(g=>g.bar>=ST.evalBar-1)}
+ requestAnimationFrame(stUI)}
+$('#stGo').onclick=()=>ST.on?stStop():stStart();
+$('#stHear').onclick=()=>{ac();const B=stBuild(),beat=60/(+$('#stBpm').value*(ST.stage===3?.7:1)),step=beat/B.p.s,t=AC.currentTime+.1;B.steps.forEach((tok,i)=>{if(i%B.p.s===0)click(t+i*step,i===0);if(tok!=='.')stSound(tok,B.names[0],t+i*step)})};
+$('#stPre').innerHTML='<option value="">בחר…</option>'+PRESETS.map(p=>`<option>${p}</option>`).join('');
+$('#stPre').onchange=e=>{if(e.target.value){$('#stProg').value=e.target.value;stSave();if(ST.on){stStop();stStart()}else stPreview()}};
+['stPat','stProg','stBars'].forEach(id=>$('#'+id).addEventListener('change',()=>{stSave();if(ST.on){stStop();stStart()}else stPreview()}));
+$('#stMode').onchange=()=>{if(ST.on){stStop();stStart()}};
+$('#stBpm').oninput=()=>{stBpmLbl();stSave();if(ST.on)ST.newStep=60/(+$('#stBpm').value*(ST.stage===3?.7:1))/ST.cfg.p.s};
+$('#stMic').onchange=e=>{if(e.target.checked){Mic.start();if($('#stMode').value==='together')toast('טיפ: במצב "יחד עם ההדגמה" המיקרופון שומע גם את המחשב. עבור ל"הדגמה ואז אתה", או השתמש באוזניות')}};
+{const S=store.get('st',{});if(S.prog)$('#stProg').value=S.prog;if(S.bpm)$('#stBpm').value=S.bpm;stRenderSel();stBpmLbl()}
+
+/* --- strum ear game --- */
+const SE={cur:null,opts:[],ans:false,sc:store.get('q_se',{r:0,ok:0})};
+const seScore=()=>$('#seScore').textContent=SE.sc.r?`${SE.sc.ok}/${SE.sc.r} (${Math.round(SE.sc.ok/SE.sc.r*100)}%)`:'';
+function miniPat(p){const st=p.st.split(/\s+/);return `<div class="mini" style="--n:${st.length}">${st.map((t,i)=>`<span>${arrowSVG(t,stDir(p,i,t))}</span>`).join('')}</div>`}
+function seNew(){const pool=STP.filter(p=>p.b===4&&p.id!=='q'&&($('#seAdv').checked||p.s===2));const opts=[];while(opts.length<4&&opts.length<pool.length){const p=rnd(pool);if(!opts.includes(p))opts.push(p)}SE.opts=opts;SE.cur=rnd(opts);SE.ans=false;$('#seOpts').className='';$('#seOpts').innerHTML=opts.map((p,i)=>`<button class="btn seo" data-i="${i}">${miniPat(p)}<span class="nm small">${esc(p.n)}</span></button>`).join('');$('#seMsg').textContent='';sePlay(1)}
+function sePlay(f){if(!SE.cur)return seNew();ac();const p=SE.cur,st=p.st.split(/\s+/),beat=60/(88*f),step=beat/p.s;let t=AC.currentTime+.1;for(let r=0;r<2;r++){st.forEach((tok,i)=>{if(i%p.s===0)click(t+i*step,i===0);if(tok!=='.')stSound(tok,'G',t+i*step)});t+=st.length*step}}
+$('#seOpts').addEventListener('click',e=>{const b=e.target.closest('.seo');if(!b||!SE.cur)return;const p=SE.opts[+b.dataset.i];if(SE.ans){SE.cur=p;sePlay(1);return}SE.ans=true;const ok=p===SE.cur;SE.sc.r++;if(ok)SE.sc.ok++;store.set('q_se',SE.sc);seScore();b.classList.add(ok?'ok':'bad');$$('#seOpts .seo')[SE.opts.indexOf(SE.cur)].classList.add('ok');$('#seOpts').className='rev';$('#seMsg').textContent=(ok?'נכון! ':'לא מדויק. ')+'לחיצה על כל אפשרות משמיעה אותה, כדי להשוות.'});
+$('#seNew').onclick=seNew;$('#seRep').onclick=()=>sePlay(1);$('#seSlow').onclick=()=>sePlay(.65);seScore();
+
+/* --- pattern editor --- */
+const ED={cells:[]};const CYC=['.','D','U','A','X','P','B','C'];
+const edPat=()=>({b:+$('#edBeats').value,s:+$('#edSub').value,st:ED.cells.join(' ')});
+function edInit(){const b=+$('#edBeats').value,s=+$('#edSub').value;ED.cells=Array.from({length:b*s},(_,i)=>i%s===0?'D':'.');edRender()}
+function edRender(){const p=edPat();$('#edGrid').style.setProperty('--n',ED.cells.length);$('#edGrid').innerHTML=ED.cells.map((t,i)=>`<button class="scell${i%p.s===0?' beat':''}" data-k="${i}" aria-label="משבצת ${i+1}">${arrowSVG(t,stDir(p,i,t))}<span class="cnt">${stCnt(p,i)}</span></button>`).join('');const cu=store.get('stCustom',[]);$('#edList').innerHTML=cu.length?cu.map(c=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><b style="flex:1">${esc(c.n)}</b><div style="flex:2;min-width:200px">${miniPat(c)}</div><button class="btn sm" data-use="${c.id}">תרגל</button><button class="btn sm" data-del="${c.id}">מחק</button></div>`).join(''):'<p class="small mute">עוד לא שמרת תבניות</p>'}
+$('#edGrid').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=+b.dataset.k;ED.cells[k]=CYC[(CYC.indexOf(ED.cells[k])+1)%CYC.length];const p=edPat();if(ED.cells[k]!=='.')stSound(ED.cells[k],'G');edRender()});
+$('#edBeats').onchange=edInit;$('#edSub').onchange=edInit;$('#edClr').onclick=edInit;
+$('#edPlay').onclick=()=>{ac();const p=edPat(),beat=60/+$('#stBpm').value,step=beat/p.s;let t=AC.currentTime+.1;for(let r=0;r<2;r++){ED.cells.forEach((tok,i)=>{if(i%p.s===0)click(t+i*step,i===0);if(tok!=='.')stSound(tok,'G',t+i*step)});t+=ED.cells.length*step}};
+$('#edSave').onclick=()=>{const n=$('#edName').value.trim();if(!n)return toast('תן שם לתבנית');if(!ED.cells.some(c=>c!=='.'))return toast('התבנית ריקה');const p=edPat(),c={id:'c'+Date.now(),n:'★ '+n,lv:4,b:p.b,s:p.s,st:p.st,tip:'תבנית שבנית בעצמך'};const cu=store.get('stCustom',[]);cu.push(c);store.set('stCustom',cu);$('#edName').value='';stRenderSel();$('#stPat').value=c.id;stSave();edRender();stTab('play');stPreview();toast('התבנית נשמרה')};
+$('#edList').addEventListener('click',e=>{const u=e.target.closest('[data-use]'),d=e.target.closest('[data-del]');if(u){stRenderSel();$('#stPat').value=u.dataset.use;stSave();stTab('play');stPreview()}if(d){store.set('stCustom',store.get('stCustom',[]).filter(c=>c.id!==d.dataset.del));stRenderSel();edRender()}});
+
+/* --- one-minute chord changes --- */
+const CHG={on:false,n:0,end:0,last:0,hist:store.get('chg',{})};
+const CHG_CH=['A','Am','A7','B7','Bm','C','Cadd9','C7','D','Dm','D7','E','Em','E7','F','Fmaj7','F#m','G','G7'];
+$('#cgA').innerHTML=CHG_CH.map(c=>`<option>${c}</option>`).join('');$('#cgB').innerHTML=$('#cgA').innerHTML;$('#cgA').value='C';$('#cgB').value='G';
+function setSel(sel,v){if(![...sel.options].some(o=>o.value===v))sel.insertAdjacentHTML('beforeend',`<option>${esc(v)}</option>`);sel.value=v}
+const pk=()=>$('#cgA').value+' ↔ '+$('#cgB').value;
+function cgDiag(){$('#cgDiag').innerHTML=chordSVG($('#cgA').value)+chordSVG($('#cgB').value);cgHist()}
+['cgA','cgB'].forEach(id=>$('#'+id).addEventListener('change',cgDiag));
+function cgWeak(){const COM=[['G','C'],['C','D'],['G','D'],['Am','F'],['C','F'],['Em','C'],['D','A'],['E','Am'],['G','Em'],['F','G'],['Am','Dm'],['D','Bm']];const un=COM.find(([a,b])=>!CHG.hist[a+' ↔ '+b]&&!CHG.hist[b+' ↔ '+a]);let pair=un;if(!pair){let mn=1e9;Object.entries(CHG.hist).forEach(([k,v])=>{const best=Math.max(...v.map(x=>x.c));if(best<mn){mn=best;pair=k.split(' ↔ ')}})}if(pair){setSel($('#cgA'),pair[0]);setSel($('#cgB'),pair[1]);cgDiag();toast(un?'זוג שעוד לא תרגלת':'הזוג עם התוצאה הנמוכה ביותר שלך')}}
+$('#cgWeak').onclick=cgWeak;
+async function cgStart(){if(CHG.on){cgEnd(true);return}ac();if($('#cgMic').checked&&!await Mic.start())return;CHG.n=0;$('#cgN').textContent='0';const t=AC.currentTime+.1;for(let i=0;i<3;i++)click(t+i*.8,false);CHG.on='count';$('#cgGo').textContent='עצור';let c=3;$('#cgT').textContent='מוכן… 3';clearInterval(CHG.cd);CHG.cd=setInterval(()=>{c--;if(c>0){$('#cgT').textContent='מוכן… '+c;return}clearInterval(CHG.cd);if(CHG.on!=='count')return;click(AC.currentTime,true);CHG.on=true;CHG.end=performance.now()+60000;CHG.tick=setInterval(cgTick,100)},800)}
+function cgTick(){const l=Math.max(0,CHG.end-performance.now());$('#cgT').textContent=Math.ceil(l/1000)+' שניות';if(l<=0)cgEnd()}
+function cgEnd(cancel){clearInterval(CHG.tick);clearInterval(CHG.cd);const was=CHG.on===true;CHG.on=false;$('#cgGo').textContent='התחל דקה';if(cancel||!was){$('#cgT').textContent='בוטל';return}ac();const t=AC.currentTime;[72,76,79].forEach((m,i)=>playNote(m,t+i*.15,.5));const k=pk();(CHG.hist[k]=CHG.hist[k]||[]).push({d:todayKey(),c:CHG.n});store.set('chg',CHG.hist);const best=Math.max(...CHG.hist[k].map(x=>x.c));$('#cgT').textContent=CHG.hist[k].length>1&&CHG.n>=best?'שיא חדש! '+CHG.n+' החלפות':'סיום: '+CHG.n+' החלפות';cgHist()}
+function cgAdd(){if(CHG.on!==true)return;CHG.n++;$('#cgN').textContent=CHG.n}
+$('#cgGo').onclick=cgStart;$('#cgTap').onclick=cgAdd;
+Mic.onset.add(t=>{if(CHG.on===true&&$('#cgMic').checked&&t-CHG.last>.3){CHG.last=t;cgAdd()}});
+function cgHist(){const k=pk(),h=CHG.hist[k]||[],mx=Math.max(60,...h.map(y=>y.c));$('#cgSpark').innerHTML=h.length?h.slice(-14).map(x=>`<div class="day"><i style="height:${Math.max(4,x.c/mx*100)}%"></i><span>${x.c}</span></div>`).join(''):'<span class="small mute">עוד אין תוצאות לזוג הזה</span>';const rows=Object.entries(CHG.hist).map(([k,v])=>({k,last:v[v.length-1].c,best:Math.max(...v.map(x=>x.c)),n:v.length})).sort((a,b)=>a.best-b.best);$('#cgTbl').innerHTML=rows.length?`<table style="width:100%;border-collapse:collapse"><thead><tr><th>זוג</th><th>אחרון</th><th>שיא</th><th>ניסיונות</th></tr></thead><tbody>${rows.map(r=>`<tr><td dir="ltr" style="text-align:right">${esc(r.k)}</td><td>${r.last}</td><td>${r.best}</td><td>${r.n}</td></tr>`).join('')}</tbody></table>`:'<p class="small mute">אחרי הדקה הראשונה תופיע כאן טבלה</p>'}
+document.addEventListener('keydown',e=>{if(VIEW==='strum'&&STSUB==='chg'&&e.key===' '&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();cgAdd()}});
+
+/* ===================== SONGBOOK ===================== */
+let BOOK=store.get('book',[]);const BK={cur:null,size:store.get('bkSize',16),scroll:false,sp:20,acc:0,seq:[],prog:[],pair:null};
+const isHeb=s=>/[֐-׿]/.test(s);
+const CHRE=/^[A-G](?:#|b)?(?:maj|min|m|M|dim|aug|sus|add|\+|°|ø)?\d*(?:(?:sus|add|maj|b|#|\+|-)\d+)*(?:\/[A-G](?:#|b)?)?$/;
+const isChordTok=t=>CHRE.test(t);
+const IGN=/^(\|+|:?\|\|?:?|x\d+|\(x\d+\)|-+|\/+|N\.?C\.?|%|\*+)$/i;
+const SECRE=/^\[?\s*(פזמון|בית|גשר|סולו|פתיח|סיום|מעבר|קודה|פרה-פזמון|intro|verse|chorus|bridge|solo|outro|pre-?chorus|interlude|instrumental)\s*\d*\s*\]?\s*:?\s*$/i;
+function bkParse(text){const out=[];let title='';String(text).replace(/\r/g,'').split('\n').forEach(raw=>{const l=raw.replace(/\t/g,'    ').replace(/ /g,' ');const tr=l.trim();
+ const meta=tr.match(/^\{\s*([a-z_]+)\s*:?\s*(.*?)\s*\}$/i);if(meta){const k=meta[1].toLowerCase();if(k==='t'||k==='title')title=meta[2];else if(['c','comment','ci','cb'].includes(k))out.push({k:'sec',t:meta[2]});else if(k==='soc'||k==='start_of_chorus')out.push({k:'sec',t:'פזמון'});return}
+ if(/\[[A-G][^\]]{0,9}\]/.test(l)&&!/^\s*\[[^\]]*\]\s*$/.test(l)){let ly='';const chs=[];l.split(/(\[[^\]]+\])/).forEach(part=>{const m=part.match(/^\[([^\]]+)\]$/);if(m&&isChordTok(m[1].trim()))chs.push({c:ly.length,n:m[1].trim()});else ly+=part});out.push({k:'ch',toks:chs});if(ly.trim())out.push({k:'ly',t:ly});return}
+ if(!tr){out.push({k:'blank'});return}
+ if(SECRE.test(tr)){out.push({k:'sec',t:tr.replace(/[\[\]:]/g,'').trim()});return}
+ const toks=[];let m,tot=0,ch=0;const re=/\S+/g;while((m=re.exec(l))){const w=m[0];if(IGN.test(w)){toks.push({c:m.index,n:w,ig:1});continue}tot++;const nm=w.replace(/^\(|\)$/g,'');if(isChordTok(nm)){ch++;toks.push({c:m.index,n:nm})}else toks.push({c:m.index,n:w,ig:1})}
+ if(tot&&ch/tot>=.7)out.push({k:'ch',toks});else out.push({k:'ly',t:l})});return{lines:out,title}}
+function trChord(n,k){if(!k)return n;const f=r=>{const c=parseChord(r);return c?pcn(c.root+k):r};return n.replace(/^([A-G][#b]?)/,m=>f(m)).replace(/\/([A-G][#b]?)$/,(m,b)=>'/'+f(b))}
+function simp(n){const c=parseChord(n);if(!c)return n;const t=c.type.split('/')[0];return pcn(c.root)+(/^m(?!aj)/.test(t)||t.startsWith('min')?'m':'')}
+function bkOut(n){const s=BK.cur.simp?simp(n):n;return trChord(s,(BK.cur.semi||0)-(BK.cur.capo||0))}
+function topProg(seq0){const seq=[];seq0.forEach(n=>{if(seq[seq.length-1]!==n)seq.push(n)});if(seq.length<2)return seq;const cnt={};let best=null,bc=0;for(const L of[4,3]){for(let i=0;i+L<=seq.length;i++){const g=seq.slice(i,i+L);if(new Set(g).size<2)continue;const k=g.join(' ');cnt[k]=(cnt[k]||0)+1;if(cnt[k]>bc){bc=cnt[k];best=g}}if(bc>=2)break}return best||seq.slice(0,4)}
+function bkRender(){const s=BK.cur;if(!s)return;bpStop();const {lines}=bkParse(s.text),heb=isHeb(s.text),dm=s.dir||'auto',chDir=dm==='auto'?(heb?'rtl':'ltr'):dm,lyDir=heb?'rtl':'ltr';let gi=0,html='';const seq=[];
+ lines.forEach(L=>{if(L.k==='blank'){html+='<div class="ln"> </div>';return}if(L.k==='sec'){html+=`<div class="ln sec" dir="${lyDir}">${esc(L.t)}</div>`;return}if(L.k==='ly'){html+=`<div class="ln" dir="${lyDir}">${esc(L.t)}</div>`;return}
+  const toks=[...L.toks].sort((a,b)=>a.c-b.c);let pos=0,h='';const ord=[];toks.forEach(t=>{const name=t.ig?t.n:bkOut(t.n);const col=pos&&t.c<=pos?pos+1:t.c;if(col>pos)h+=' '.repeat(col-pos);if(t.ig)h+=esc(name);else{h+=`<b class="ch" dir="ltr" data-n="${esc(name)}" data-q="§">${esc(name)}</b>`;ord.push(name)}pos=col+name.length});
+  const rev=heb&&chDir==='ltr';let j=0;h=h.replace(/data-q="§"/g,()=>{const idx=rev?gi+ord.length-1-j:gi+j;j++;return `data-i="${idx}"`});seq.push(...(rev?ord.slice().reverse():ord));gi+=ord.length;
+  html+=`<div class="ln cl" dir="${chDir}"${rev?' style="text-align:right"':''}>${h}</div>`});
+ $('#bkSheet').innerHTML=html||'<p class="mute">השיר ריק</p>';$('#bkSheet').style.fontSize=BK.size+'px';BK.seq=seq;bkSide(seq)}
+function bkSide(seq){const uniq=[...new Set(seq)];$('#bkChords').innerHTML=uniq.map(n=>`<span class="bkd" data-n="${esc(n)}">${chordSVG(n)}</span>`).join('')||'<span class="small mute">לא זוהו אקורדים. בדוק בעריכה שכל שורת אקורדים נמצאת בשורה נפרדת.</span>';
+ const cap=BK.cur.capo||0,snd=seq.map(n=>trChord(n,cap));let bc=0,bs=1e9;for(let c=0;c<=7;c++){let s=0;snd.forEach(n=>{const sh=trChord(n,-c);if(!EASY.has(normName(sh))&&!EASY.has(simp(sh)))s++});s+=c*.05*snd.length;if(s<bs){bs=s;bc=c}}
+ $('#bkCapoTip').innerHTML=snd.length?(bc===cap?'<span style="color:var(--ok)">נוח</span>':`מומלץ: <a href="#" id="bkCapoRec" style="color:var(--acc2)">קאפו ${bc||'ללא'}</a>`):'';const r=$('#bkCapoRec');if(r)r.onclick=e=>{e.preventDefault();BK.cur.capo=bc;bkSave();bkSync();bkRender()};
+ BK.prog=topProg(seq);$('#bkProg').textContent=BK.prog.length?BK.prog.join(' · '):'–';
+ const cnt={};for(let i=1;i<seq.length;i++){if(seq[i]===seq[i-1])continue;const a=seq[i-1],b=seq[i],k=[a,b].sort().join('|');cnt[k]=(cnt[k]||0)+((EASY.has(normName(a))&&EASY.has(normName(b)))?1:3)}const hp=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];BK.pair=hp?hp[0].split('|'):null;$('#bkPair').textContent=BK.pair?BK.pair.join(' ↔ '):'–'}
+function bkSave(){store.set('book',BOOK)}
+function bkSync(){const s=BK.cur;$('#bkSemiL').textContent=(s.semi>0?'+':'')+(s.semi||0);$('#bkCapo').value=s.capo||0;$('#bkSimp').checked=!!s.simp;$('#bkDir').value=s.dir||'auto'}
+function bkRenderList(){const q=($('#bkSearch').value||'').trim();const l=BOOK.filter(s=>!q||(s.title+' '+(s.artist||'')).includes(q));$('#bkList').innerHTML=l.length?l.map(s=>`<button class="bkli${BK.cur&&BK.cur.id===s.id?' on':''}" data-id="${s.id}"><b>${esc(s.title)}</b><span>${esc(s.artist||'')}</span></button>`).join(''):'<p class="small mute">עוד אין שירים</p>';if(!BK.cur&&!BK.tried){BK.tried=1;const last=store.get('bkLast',null);if(last&&BOOK.some(s=>s.id===last))bkOpen(last)}}
+function bkOpen(id){bpStop();BK.cur=BOOK.find(s=>s.id===id)||null;$('#bkEmpty').hidden=!!BK.cur;$('#bkView').hidden=!BK.cur;$('#bkEdit').hidden=true;if(!BK.cur){bkRenderList();return}$('#bkT').textContent=BK.cur.title||'ללא שם';$('#bkA').textContent=BK.cur.artist||'';$('#bkYt').hidden=!BK.cur.yt;bkSync();bkRender();bkRenderList();store.set('bkLast',id)}
+function bkEditOpen(s){bpStop();BK.editing=s?s.id:null;$('#bkEdit').hidden=false;$('#bkView').hidden=true;$('#bkEmpty').hidden=true;$('#beT').value=s?s.title:'';$('#beA').value=s&&s.artist||'';$('#beY').value=s&&s.yt||'';$('#beX').value=s?s.text:'';$('#beDel').hidden=!s;$('#beX').focus()}
+$('#bkNew').onclick=()=>bkEditOpen(null);$('#bkEditB').onclick=()=>bkEditOpen(BK.cur);
+$('#beSave').onclick=()=>{const text=$('#beX').value;if(!text.trim())return toast('הדבק או כתוב את השיר');let s=BK.editing&&BOOK.find(x=>x.id===BK.editing);if(!s){s={id:'s'+Date.now(),semi:0,capo:0,simp:false,dir:'auto'};BOOK.unshift(s)}s.title=$('#beT').value.trim()||bkParse(text).title||'שיר ללא שם';s.artist=$('#beA').value.trim();s.yt=$('#beY').value.trim();s.text=text;bkSave();bkOpen(s.id);toast('נשמר')};
+$('#beCancel').onclick=()=>{if(BK.cur)bkOpen(BK.cur.id);else{$('#bkEdit').hidden=true;$('#bkEmpty').hidden=false}};
+$('#beDel').onclick=()=>{if(!BK.editing||!window.confirm('למחוק את השיר?'))return;BOOK=BOOK.filter(s=>s.id!==BK.editing);bkSave();BK.cur=null;$('#bkEdit').hidden=true;$('#bkEmpty').hidden=false;bkRenderList()};
+$('#bkList').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)bkOpen(b.dataset.id)});$('#bkSearch').oninput=bkRenderList;
+$('#bkCapo').innerHTML=Array.from({length:10},(_,i)=>`<option value="${i}">${i?i:'ללא'}</option>`).join('');
+const bkSet=(k,v)=>{if(!BK.cur)return;BK.cur[k]=v;bkSave();bkSync();bkRender()};
+$('#bkUp').onclick=()=>{let v=(BK.cur.semi||0)+1;if(v>6)v-=12;bkSet('semi',v)};$('#bkDn').onclick=()=>{let v=(BK.cur.semi||0)-1;if(v<-6)v+=12;bkSet('semi',v)};
+$('#bkCapo').onchange=e=>bkSet('capo',+e.target.value);$('#bkSimp').onchange=e=>bkSet('simp',e.target.checked);$('#bkDir').onchange=e=>bkSet('dir',e.target.value);
+$('#bkFp').onclick=()=>{BK.size=Math.min(30,BK.size+1);store.set('bkSize',BK.size);$('#bkSheet').style.fontSize=BK.size+'px'};$('#bkFm').onclick=()=>{BK.size=Math.max(11,BK.size-1);store.set('bkSize',BK.size);$('#bkSheet').style.fontSize=BK.size+'px'};
+$('#bkScroll').onclick=()=>{BK.scroll=!BK.scroll;$('#bkScroll').classList.toggle('on',BK.scroll)};$('#bkSp').oninput=e=>BK.sp=+e.target.value;
+{let lt=0;const loop=ts=>{if(BK.scroll&&VIEW==='book'){const dt=lt?(ts-lt)/1000:0;BK.acc+=BK.sp*dt;if(BK.acc>=1){const w=Math.floor(BK.acc);$('#bkSheet').scrollTop+=w;BK.acc-=w}}lt=ts;requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+let popT=null;function bkPop(el,n){const p=$('#bkPop'),r=el.getBoundingClientRect();p.innerHTML=chordSVG(n);p.style.display='block';p.style.top=Math.min(window.innerHeight-130,r.bottom+6)+'px';p.style.left=Math.max(6,Math.min(window.innerWidth-110,r.left))+'px';clearTimeout(popT);popT=setTimeout(()=>p.style.display='none',2500)}
+$('#bkSheet').addEventListener('click',e=>{const el=e.target.closest('.ch');if(!el)return;if(BP.on){const i=+el.dataset.i;if(BP.last>=0&&BP.els[BP.last])BP.els[BP.last].classList.remove('now');BP.last=-1;BP.n=i*BP.beats;BP.t0=AC.currentTime+.1-BP.n*BP.beat;return}ac();strum(chordMidis(el.dataset.n),AC.currentTime+.02,.35);bkPop(el,el.dataset.n)});
+$('#bkChords').addEventListener('click',e=>{const d=e.target.closest('.bkd');if(d){ac();strum(chordMidis(d.dataset.n),AC.currentTime+.02,.35)}});
+$('#bkToSt').onclick=()=>{if(!BK.prog.length)return toast('לא זוהה מהלך');$('#stProg').value=BK.prog.join(' ');stSave();ST.stage=5;store.set('stStage',5);show('strum');stTab('play');stPreview()};
+$('#bkToArp').onclick=()=>{if(!BK.prog.length)return toast('לא זוהה מהלך');$('#arpProg').value=BK.prog.map(simp).join(' ');saveArp();show('arp');arpPreview()};
+$('#bkToChg').onclick=()=>{if(!BK.pair)return toast('לא נמצאו מעברים');setSel($('#cgA'),BK.pair[0]);setSel($('#cgB'),BK.pair[1]);show('strum');stTab('chg')};
+$('#bkYt').onclick=()=>{if(!BK.cur||!BK.cur.yt)return;$('#ytUrl').value=BK.cur.yt;show('song');ytLoad()};
+/* files */
+function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s)})}
+async function fileToText(f){const n=f.name.toLowerCase();
+ if(n.endsWith('.docx')){if(!window.JSZip)await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');const z=await JSZip.loadAsync(await f.arrayBuffer());const xml=await z.file('word/document.xml').async('string');const doc=new DOMParser().parseFromString(xml,'application/xml');const W='http://schemas.openxmlformats.org/wordprocessingml/2006/main',out=[];for(const p of doc.getElementsByTagNameNS(W,'p')){let line='';const walk=el=>{for(const c of el.childNodes){if(c.nodeType!==1)continue;const ln=c.localName;if(ln==='t')line+=c.textContent;else if(ln==='tab')line+='    ';else if(ln==='br'||ln==='cr'){out.push(line);line=''}else if(ln!=='pPr'&&ln!=='rPr')walk(c)}};walk(p);out.push(line)}return out.join('\n')}
+ if(n.endsWith('.pdf')){if(!window.pdfjsLib){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'}const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,lines=[];
+  for(let pi=1;pi<=pdf.numPages;pi++){const pg=await pdf.getPage(pi),tc=await pg.getTextContent(),items=tc.items.filter(i=>i.str&&i.str.trim());if(!items.length)continue;const ws=items.map(i=>i.width/Math.max(1,i.str.length)).sort((a,b)=>a-b),cw=ws[ws.length>>1]||5,heb=items.some(i=>isHeb(i.str)),minX=Math.min(...items.map(i=>i.transform[4])),maxX=Math.max(...items.map(i=>i.transform[4]+i.width)),rows={};
+   items.forEach(i=>{const y=Math.round(i.transform[5]/3)*3;(rows[y]=rows[y]||[]).push(i)});
+   Object.keys(rows).map(Number).sort((a,b)=>b-a).forEach(y=>{const its=rows[y];its.sort((a,b)=>heb?(b.transform[4]+b.width)-(a.transform[4]+a.width):a.transform[4]-b.transform[4]);let s='';its.forEach(i=>{const col=heb?Math.round((maxX-(i.transform[4]+i.width))/cw):Math.round((i.transform[4]-minX)/cw);if(col>s.length)s+=' '.repeat(col-s.length);else if(s.length)s+=' ';s+=i.str});lines.push(s)});lines.push('')}return lines.join('\n')}
+ const buf=await f.arrayBuffer();let t=new TextDecoder('utf-8').decode(buf);if(t.includes('�'))t=new TextDecoder('windows-1255').decode(buf);return t}
+$('#bkFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';try{toast('קורא את הקובץ…');const text=await fileToText(f);if(!text.trim())return toast('לא נמצא טקסט בקובץ. אם זה PDF סרוק (תמונה), העתק את הטקסט ידנית');const p=bkParse(text),chl=p.lines.filter(l=>l.k==='ch').length;const s={id:'s'+Date.now(),title:p.title||f.name.replace(/\.[^.]+$/,''),artist:'',yt:'',text,semi:0,capo:0,simp:false,dir:'auto'};BOOK.unshift(s);bkSave();bkOpen(s.id);toast(chl?`השיר נוסף. זוהו ${chl} שורות אקורדים`:'השיר נוסף, אבל לא זוהו אקורדים. בדוק את הפורמט בעריכה')}catch(err){toast('לא הצלחתי לקרוא את הקובץ. נסה להעתיק את הטקסט ולהדביק ב"שיר חדש"')}};
+/* practice chord-by-chord */
+const BP={on:false,els:[],last:-1};
+function bpStart(){if(BP.on)return bpStop();const els=$$('#bkSheet .ch');if(!els.length)return toast('אין אקורדים בשיר');ac();BP.els=[];els.forEach(e=>BP.els[+e.dataset.i]=e);BP.beats=+$('#bpBeats').value;BP.beat=60/Math.max(30,+$('#bpBpm').value||80);BP.n=0;const t=AC.currentTime+.12;for(let i=0;i<4;i++)click(t+i*BP.beat,i===0);BP.t0=t+4*BP.beat;BP.on=true;BP.last=-1;BP.timer=setInterval(bpSched,25);$('#bpGo').textContent='עצור תרגול';requestAnimationFrame(bpUI)}
+function bpStop(){if(!BP.on)return;BP.on=false;clearInterval(BP.timer);$('#bpGo').textContent='התחל תרגול';$$('#bkSheet .ch.now').forEach(e=>e.classList.remove('now'));$('#bpNow').innerHTML=''}
+function bpSched(){const ahead=AC.currentTime+.12,snd=$('#bpSnd').value;while(BP.on&&BP.t0+BP.n*BP.beat<ahead){const n=BP.n,t=BP.t0+n*BP.beat,ci=Math.floor(n/BP.beats);if(ci>=BP.els.length){if($('#bpLoop').checked){BP.t0=t;BP.n=0;continue}setTimeout(bpStop,Math.max(0,(t-AC.currentTime)*1000));BP.n=1e9;return}const el=BP.els[ci];if(!el){BP.n++;continue}const name=el.dataset.n,bi=n%BP.beats;click(t,bi===0);
+ if(snd==='chord'&&bi===0)strum(chordMidis(name),t,.34);else if(snd==='pat'){const p=stCurPat(),st=p.st.split(/\s+/),pb=n%p.b;for(let r=0;r<p.s;r++){const tok=st[pb*p.s+r];if(tok&&tok!=='.')stSound(tok,name,t+r*BP.beat/p.s,.9)}}BP.n++}}
+function bpUI(){if(!BP.on)return;const now=AC.currentTime;if(now>=BP.t0){const ci=Math.floor((now-BP.t0)/BP.beat/BP.beats);if(ci!==BP.last&&ci<BP.els.length&&BP.els[ci]){if(BP.last>=0&&BP.els[BP.last])BP.els[BP.last].classList.remove('now');const el=BP.els[ci];el.classList.add('now');const sh=$('#bkSheet'),er=el.getBoundingClientRect(),sr=sh.getBoundingClientRect();sh.scrollTop+=er.top-sr.top-sh.clientHeight/2;BP.last=ci;const nx=BP.els[ci+1];$('#bpNow').innerHTML=`<div>${chordSVG(el.dataset.n)}</div><div class="mute small">הבא</div><div style="opacity:.6">${nx?chordSVG(nx.dataset.n):''}</div>`}}requestAnimationFrame(bpUI)}
+$('#bpGo').onclick=bpStart;
+
+
+/* ===================== CHORD LIBRARY ===================== */
+const SOLF=['דו','דו♯','רה','מי♭','מי','פה','פה♯','סול','סול♯','לה','סי♭','סי'];
+const CL={root:store.get('clRoot',0),t:store.get('clType',''),g:0};
+const CLG=[[0,'הכול'],[1,'בסיסיים'],[2,'צבע (7, 6, 9)'],[3,'פתוחים (sus)'],[4,'מיוחדים']];
+function clVoicings(r,t){const name=pcn(r)+t,L=CLIB[t],out=[];if(OPEN[name])out.push({v:OPEN[name],l:'פתוח (הכי קל)'});const fe=(r-4+12)%12,fa=(r-9+12)%12;const add=(sh,f,l)=>{const v=sh.map(x=>x<0?-1:x+f);if(!out.some(o=>o.v.join()===v.join()))out.push({v,l})};
+ add(L.E,fe,fe?`שורש על מיתר 6, ברה בשריג ${fe}`:'פתוח (צורת E)');add(L.A,fa,fa?`שורש על מיתר 5, ברה בשריג ${fa}`:'פתוח (צורת A)');if(fe+12<=14&&fe<3)add(L.E,fe+12,`שורש על מיתר 6, שריג ${fe+12}`);if(fa+12<=14&&fa<3)add(L.A,fa+12,`שורש על מיתר 5, שריג ${fa+12}`);return out}
+const vMidis=v=>v.map((f,i)=>f>=0?TUN[i]+f:null).filter(x=>x!==null);
+$('#clRoots').innerHTML=NN.map((n,i)=>`<button class="btn sm clr" data-r="${i}" dir="ltr"><b>${n}</b> <span class="small">${SOLF[i]}</span></button>`).join('');
+$('#clGroups').innerHTML=CLG.map(([g,l])=>`<button class="btn sm" data-g="${g}">${l}</button>`).join('');
+function clRender(){const r=CL.root,t=CL.t,L=CLIB[t],name=pcn(r)+t,vs=clVoicings(r,t);$$('#clRoots .btn').forEach(b=>b.classList.toggle('on',+b.dataset.r===r));$$('#clGroups .btn').forEach(b=>b.classList.toggle('on',+b.dataset.g===CL.g));
+ const notes=L.iv.map(i=>pcn(r+i)),nts=[];for(let s=0;s<6;s++)for(let f=0;f<=12;f++){const iv=((TUN[s]+f-r)%12+12)%12;const k=L.iv.findIndex(x=>x%12===iv);if(k>=0)nts.push({s,f,l:pcn(TUN[s]+f),c:k===0?'root':''})}
+ $('#clDetail').innerHTML=`<div class="row" style="justify-content:space-between;align-items:flex-start"><div><div style="font:800 44px/1 Rubik;color:var(--gold)" dir="ltr">${esc(name)}</div><div style="font-size:18px;margin-top:6px"><b>${pcn(r)} ${L.n}</b> <span class="mute">(${SOLF[r]})</span></div></div><div class="row"><button class="btn pri" id="clStrum">▶ השמע פריטה</button><button class="btn" id="clArp">▶ צליל אחרי צליל</button></div></div>
+ <p style="margin:12px 0 6px">${L.d}</p>
+ <div class="row small"><span class="pill">צלילים: <b dir="ltr">${notes.join(' · ')}</b></span><span class="pill">נוסחה: <b dir="ltr">${L.f}</b><button type="button" class="tip" data-tip="formula" aria-label="הסבר">?</button></span></div>
+ <div class="sp"></div><h3>איך מנגנים <button type="button" class="tip" data-tip="diagram" aria-label="הסבר">?</button><button type="button" class="tip" data-tip="barre" aria-label="הסבר">?</button></h3>
+ <div class="clv">${vs.map((o,i)=>`<div data-v="${i}" title="לחץ להשמעה">${chordSVG(name,o.v)}<small>${o.l}</small></div>`).join('')}</div>
+ <p class="small mute" style="margin:8px 0 0">לחיצה על אצבוע משמיעה אותו. כשאפשר, מתחילים בצורה הפתוחה. לצורות הברה כדאי להגיע אחרי שהאקורדים הפתוחים יושבים טוב.</p>
+ <div class="sp"></div><h3>כל הצלילים של האקורד על הצוואר <span class="small mute">(השורש בכתום)</span></h3><div class="fb" id="clFb">${fretSVG(nts,{frets:12,click:true})}</div>`;
+ CL.vs=vs;CL.name=name;
+ const grid=Object.entries(CLIB).filter(([k,x])=>!CL.g||x.g===CL.g);$('#clGrid').innerHTML=grid.map(([k,x])=>{const n=pcn(r)+k,v=clVoicings(r,k)[0].v;return `<button class="clc${k===t?' on':''}" data-t="${esc(k)}">${chordSVG(n,v)}<span>${x.n}</span></button>`}).join('');
+ store.set('clRoot',r);store.set('clType',t)}
+$('#clRoots').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){CL.root=+b.dataset.r;clRender()}});
+$('#clGroups').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){CL.g=+b.dataset.g;clRender()}});
+$('#clGrid').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;CL.t=b.dataset.t;clRender();ac();strum(vMidis(CL.vs[0].v),AC.currentTime+.02,.35);$('#clDetail').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#clDetail').addEventListener('click',e=>{if(e.target.closest('.tip'))return;ac();const t=AC.currentTime+.02;if(e.target.closest('#clStrum'))strum(vMidis(CL.vs[0].v),t,.36);else if(e.target.closest('#clArp'))vMidis(CL.vs[0].v).forEach((m,i)=>playNote(m,t+i*.3,.5));else{const d=e.target.closest('[data-v]');if(d)strum(vMidis(CL.vs[+d.dataset.v].v),t,.36);const h=e.target.closest('#clFb .hit');if(h)playNote(TUN[+h.dataset.s]+(+h.dataset.f),t,.5)}});
+function clShow(n){const c=parseChord(String(n).trim());const t=c?ctype(c.type):null;if(!c||t===null){toast('לא מצאתי את האקורד הזה. נסה למשל: Am, F#m7, Bbmaj7, Dsus4');return false}CL.root=c.root;CL.t=t;CL.g=0;if(String(n).includes('/'))toast('האקורד '+n+': מנגנים '+pcn(c.root)+t+', ובבס (המיתר הנמוך) את הצליל שאחרי הלוכסן');show('chords');clRender();return true}
+$('#clGo').onclick=()=>clShow($('#clSearch').value);$('#clSearch').addEventListener('keydown',e=>{if(e.key==='Enter')clShow(e.target.value)});
+$('#bkChords').addEventListener('dblclick',e=>{const d=e.target.closest('.bkd');if(d)clShow(d.dataset.n)});
+$('#smDiag').addEventListener('dblclick',e=>{const t=e.target.closest('svg');if(t){const n=t.querySelector('.cdn');if(n)clShow(n.textContent)}});
+
+/* ===================== HELP TIPS ===================== */
+const TIP={
+ strum:['פריטה במפרט','מנגנים על כל המיתרים יחד, ביד ימין שזזה למטה ולמעלה, עם מפרט (פיק) או עם האצבעות. זו הדרך ה"רגילה" לנגן אקורדים בשירים.'],
+ arp:['ארפג׳יו (פריטה באצבעות)','במקום לפרוט את כל המיתרים יחד, מנגנים את הצלילים של האקורד אחד אחרי השני. זה נשמע רך ו"מתגלגל". באנגלית קוראים לזה Fingerpicking.'],
+ pima:['p-i-m-a','השמות של אצבעות יד ימין בפריטה: p היא האגודל (על מיתרי הבס), i האצבע המורה, m האמה ו-a הקמיצה.'],
+ tab:['טאב (טבלטורה)','דרך פשוטה לכתוב גיטרה. 6 הקווים הם 6 המיתרים: e הדק למעלה ו-E העבה למטה. המספר על הקו אומר על איזה שריג ללחוץ, ו-0 הוא מיתר פתוח. הצבעים בשורה התחתונה מראים אם פרטת בזמן.'],
+ pattern:['תבנית פריטה','רצף קבוע של פריטות למטה ולמעלה שחוזר בכל תיבה. רוב השירים בנויים על תבנית אחת או שתיים.'],
+ bpm:['BPM / טמפו','מהירות השיר: כמה פעמות יש בדקה. ב-60 יש פעמה אחת בכל שנייה. מתחילים לאט ומעלים בהדרגה.'],
+ metro:['מטרונום','קליק קצוב שמסמן כל פעמה, והקליק הגבוה מסמן את תחילת התיבה. הוא עוזר לשמור על קצב יציב.'],
+ bar:['תיבה ופעמה','פעמה היא "דפיקה" אחת של הקצב, מה שסופרים 1, 2, 3, 4. תיבה היא קבוצה של פעמות, וברוב השירים יש בה 4. "2 תיבות לאקורד" פירושו שכל אקורד מתנגן 8 פעמות.'],
+ subdiv:['חלוקה: שמיניות, משולשים, שש-עשריות','כמה פריטות נכנסות בפעמה אחת. בשמיניות יש 2, וסופרים "1 ו 2 ו". במשולשים יש 3, והתחושה מתנדנדת. בשש-עשריות יש 4, מהיר וצפוף.'],
+ legend:['סימני הפריטה','חץ למטה: פריטה למטה. חץ למעלה: פריטה למעלה. חץ עם מסגרת לבנה: פריטה חזקה יותר (הדגשה). איקס: צ׳אק, כלומר כף היד חונקת את המיתרים ברגע הפגיעה. PM: פאלם-מיוט, כלומר צד כף היד מונח על המיתרים ליד הגשר. עיגול ירוק: צליל בס בודד. חץ שקוף: היד זזה באוויר בלי לגעת.'],
+ stages:['שלבי לימוד','כל תבנית חדשה מפורקת לשלבים: 1 רק למטה על כל פעמה. 2 תנועה רציפה למטה-למעלה. 3 התבנית לאט. 4 התבנית בטמפו המלא. 5 התבנית עם החלפות אקורדים. עוברים לשלב הבא רק כשהקודם יושב טוב.'],
+ callresp2:['מצבי נגינה','"יחד עם ההדגמה": המחשב מנגן ואתה מצטרף. "הדגמה ואז אתה": תיבה אחת המחשב מנגן ותיבה אחת אתה לבד, לסירוגין. "רק מטרונום": יש רק קליק, ואתה מנגן הכול.'],
+ onset:['בדיקה במיקרופון','המיקרופון מזהה את הרגע שבו פרטת ומשווה אותו לקליק. ירוק: בזמן. צהוב: מוקדם. כתום: מאוחר. אדום: פספוס. סגול: פריטה במקום שבו היד הייתה צריכה לעבור באוויר. המיקרופון לא יודע אם פרטת למטה או למעלה.'],
+ dev:['סטייה ממוצעת','בכמה אלפיות שנייה (ms) אתה מקדים או מאחר לקליק בממוצע. מינוס פירושו מוקדם ופלוס פירושו מאוחר. מתחת ל-20 זה טוב מאוד.'],
+ std:['יציבות (פיזור)','כמה התזמון שלך משתנה מפריטה לפריטה. ככל שהמספר קטן יותר, הקצב יציב יותר. מתחת ל-30ms זה מצוין.'],
+ extra:['פריטות מיותרות','פריטות שנקלטו ברגע שבו היד הייתה צריכה לעבור באוויר בלי לגעת. זו הטעות הנפוצה ביותר בתבניות פריטה.'],
+ latency:['השהיית מיקרופון וכיול','למחשב לוקח כמה אלפיות שנייה לקלוט צליל. הכיול מודד את העיכוב הזה פעם אחת, כדי שהבדיקה לא תחשוב בטעות שאתה מאחר.'],
+ strumear:['זיהוי תבנית בשמיעה','מאמן את האוזן לשמוע איך פורטים בשיר, כדי שתוכל לחקות פריטה משיר אמיתי בלי שמישהו יראה לך.'],
+ builder:['בונה תבניות','כאן בונים תבנית משלך. כל משבצת היא רגע בתיבה, ולחיצה עליה מחליפה את סוג הפריטה. שימושי כשמצאת בשיר פריטה שאין ברשימה.'],
+ oneminute:['החלפות אקורדים בדקה','תרגיל קלאסי למהירות ביד שמאל. מחליפים הלוך ושוב בין שני אקורדים, ופורטים פעם אחת על כל אחד. סופרים כמה החלפות נכנסו בדקה, ומשפרים מיום ליום.'],
+ capo:['קאפו','מהדק שמניחים על צוואר הגיטרה, והוא "מקצר" את המיתרים. כך מנגנים צורות אקורד קלות כמו G או C ומקבלים צליל גבוה יותר. "קאפו 2" פירושו שהמהדק על השריג השני.'],
+ transpose:['שינוי טון','מזיז את כל השיר גבוה יותר או נמוך יותר, בחצאי טונים. שימושי כשהשיר גבוה או נמוך מדי לשירה, או כדי להגיע לאקורדים נוחים. חצי טון אחד הוא שריג אחד.'],
+ simp:['פישוט אקורדים','מחליף אקורדים מורכבים כמו Am7, ‏Gsus4 או C/G בגרסה הבסיסית שלהם: Am, ‏G או C. התוצאה נשמעת קרוב מספיק, ומקלה מאוד בהתחלה.'],
+ chdir:['כיוון שורת האקורדים','בשירים בעברית כותבים את האקורדים מעל המילים מימין לשמאל. אם האקורדים לא נופלים על המילים הנכונות, נסה את הכיוון השני.'],
+ strumpat:['צליל התרגול','"קליק בלבד": רק מטרונום. "אקורד בפעמה 1": המחשב מנגן את האקורד פעם אחת, בתחילת התור שלו. "תבנית הפריטה": מתנגנת התבנית שבחרת בלשונית פריטה במפרט.'],
+ chordpro:['ChordPro','שיטת כתיבה שבה האקורד מופיע בסוגריים מרובעים בתוך המילים, למשל ‎[Am]‎שלום. האתר מבין גם את השיטה הזו וגם שורת אקורדים מעל המילים.'],
+ prog:['מהלך אקורדים','רצף האקורדים שחוזר בשיר, למשל Am F C G. רוב השירים בנויים על מהלך אחד או שניים שחוזרים שוב ושוב.'],
+ live:['פענוח חי','האתר "מקשיב" לסרטון בזמן שהוא מתנגן ומזהה את האקורדים. כדי שזה יעבוד, Chrome צריך לשתף עם האתר את הצליל של הכרטיסייה.'],
+ guess:['מצב ניחוש','מסתיר את האקורדים שהאתר זיהה, כדי שתנסה למצוא אותם לבד באוזן. אחר כך מבטלים את המצב ומשווים.'],
+ chroma:['פסי הצלילים','כל עמודה היא אחד מ-12 הצלילים, מ-C עד B. ככל שעמודה גבוהה יותר, הצליל שלה חזק יותר במוזיקה כרגע. שלוש העמודות הגבוהות הן בדרך כלל האקורד.'],
+ spectrum:['מה מתנגן כאן','עוצר את השיר, מנתח אילו צלילים נשמעים בדיוק בנקודה הזו ומראה איפה הם על הצוואר. עוזר למצוא צליל של מלודיה או של סולו.'],
+ ab:['לולאת A–B','מסמנים התחלה (A) וסוף (B) של קטע, והשיר חוזר עליו שוב ושוב. זו הדרך הכי טובה ללמוד קטע קשה.'],
+ chordline:['ציר האקורדים','רשימת האקורדים לפי הזמן בשיר. האקורד בכתום הוא זה שמתנגן עכשיו, ומסגרת זהב מסמנת אקורד שהוספת בעצמך.'],
+ keybpm:['סולם ו-BPM','הסולם הוא ה"בית" של השיר: קבוצת הצלילים שהשיר בנוי מהם, והצליל שהכול חוזר אליו. BPM הוא מהירות השיר. סולם "מקביל" הוא סולם מז׳ור ומינור שיש להם בדיוק אותם צלילים.'],
+ pent:['סולם פנטטוני','סולם של 5 צלילים. הוא הכי פופולרי לאלתור סולו, כי כמעט אי אפשר לטעות בו. הצלילים בכתום הם הטוניקה, צליל הבית.'],
+ sections:['חלקי השיר','בית: החלק שבו המילים משתנות. פזמון: החלק שחוזר. גשר: קטע שונה שמופיע בדרך כלל פעם אחת. סולו: קטע של כלי נגינה בלי שירה.'],
+ ramp:['האצה הדרגתית','הלולאה מתחילה לאט ומאיצה ב-5% בכל סבב, עד המהירות המקורית. כך האצבעות מתרגלות בלי שתצטרך לשנות את המהירות בעצמך.'],
+ callresp:['שאלה ותשובה','השיר מנגן את הקטע ונעצר לזמן באורך הקטע. בזמן הזה אתה מנגן את הקטע בחזרה. זה אימון מצוין לנגינה לפי שמיעה.'],
+ filter:['מסנן האזנה','מדגיש חלק מהצליל. "רק בס" עוזר לשמוע את התו הנמוך, שהוא בדרך כלל שורש האקורד. "בלי בס" מבליט את המלודיה ואת הסולו. "הנמכת שירה" מחליש את מה שבמרכז הסטריאו, ובדרך כלל זה הזמר.'],
+ degree:['דרגה בסולם','המקום של צליל בתוך הסולם. 1 הוא הטוניקה (הבית), 5 הוא צליל יציב וחזק, ו-7 "רוצה" לעלות ל-1. מי שמזהה דרגות יכול להוציא כל מנגינה לפי שמיעה. דו, רה, מי הם השמות של הדרגות.'],
+ chromatic:['צלילים כרומטיים','צלילים שלא שייכים לסולם, כמו b3 או ‎#4. ברמה הזו אפשר לשמוע כל אחד מ-12 הצלילים. מתאים אחרי ששולטים ב-7 הדרגות.'],
+ majmin:['מז׳ור ומינור','מז׳ור נשמע שמח ובהיר, ומינור נשמע עצוב או רציני. ההבדל ביניהם הוא צליל אחד: הטרצה, הדרגה השלישית.'],
+ cadence:['מהלך שקובע את הסולם','רצף קצר של אקורדים (I, ‏IV, ‏V, ‏I) שגורם לאוזן "להתמקם" בסולם, כדי שתשמע כל צליל ביחס לבית.'],
+ tonic:['טוניקה','הצליל או האקורד הראשי של השיר, ה"בית". מנגינות מסתיימות עליו בדרך כלל.'],
+ echo:['משחק הד','האתר מנגן משפט קצר ואתה מנגן אותו בחזרה. זה בדיוק מה שעושים כשמוציאים מנגינה של שיר לפי שמיעה.'],
+ scale:['סולם','קבוצה של צלילים שהולכים טוב ביחד. כל שיר בנוי על סולם אחד. סולם מז׳ור הוא דו-רה-מי-פה-סול-לה-סי.'],
+ octave:['שמות הצלילים ואוקטבה','C הוא דו, D רה, E מי, F פה, G סול, A לה ו-B סי. הסימן # מגביה את הצליל בחצי טון, והסימן b מנמיך אותו בחצי טון. המספר שליד השם, למשל A4, הוא הגובה: אותו צליל עם מספר גבוה יותר נשמע אוקטבה אחת גבוה יותר.'],
+ hzcents:['הרץ וסנט','הרץ (Hz) הוא מספר הרעידות בשנייה, כלומר גובה הצליל. סנט הוא מאית של חצי טון. 0 סנט פירושו שהצליל בדיוק במקום.'],
+ interval:['מרווח','המרחק בין שני צלילים, כשחצי טון הוא שריג אחד. סקונדה היא 1 או 2 שריגים, טרצה 3 או 4, קוורטה 5, טריטון 6, קווינטה 7, סקסטה 8 או 9, ספטימה 10 או 11, ואוקטבה 12, שזה אותו צליל גבוה יותר.'],
+ chordtypes:['סוגי אקורדים','מז׳ור נשמע שמח, ומינור (m) עצוב. אקורד 7 מתוח ו"רוצה" לעבור הלאה. maj7 חלומי ורך, ו-m7 הוא מינור רך. sus2 ו-sus4 נשמעים פתוחים, בלי מז׳ור או מינור. מוקטן (dim) מתוח מאוד, ומוגדל (aug) מסתורי.'],
+ roman:['מהלכים במספרים רומיים','במקום שמות האקורדים מסמנים את המקום שלהם בסולם. I הוא אקורד הבית, IV ו-V הם אקורדי מז׳ור חזקים, ו-ii, ‏iii ו-vi (באותיות קטנות) הם אקורדי מינור. מי שמזהה את המספרים מזהה מהלך בכל סולם.'],
+ scaletypes:['סוגי סולמות','פנטטוני: 5 צלילים, הכי קל לסולו. בלוז: פנטטוני עם צליל "כחול" נוסף. מז׳ור ומינור: 7 צלילים. דורי ומיקסולידי: גוונים של מינור ושל מז׳ור. ארפג׳יו: רק הצלילים של האקורד.'],
+ box:['תיבה בסולם','קטע של 4 או 5 שריגים שבו אפשר לנגן את כל הסולם בלי להזיז את היד. לומדים תיבה אחת, ואחר כך לומדים לעבור בין תיבות.'],
+ degrees:['דרגות על הצוואר','במקום שמות הצלילים מוצג התפקיד של כל צליל בסולם: 1 הוא הטוניקה, b3 הוא הטרצה הקטנה (המינורית) וכן הלאה. זה עוזר להבין למה צליל נשמע "נכון".'],
+ chordlib:['ספריית אקורדים','כאן רואים כל אקורד: איך מנגנים אותו, מאילו צלילים הוא בנוי ואיך הוא נשמע. בוחרים צליל בסיס (למשל A) ואז סוג אקורד (מינור, 7 וכן הלאה). אקורד מספר שירים אפשר לפתוח כאן בלחיצה כפולה עליו.'],
+ diagram:['איך קוראים אצבוע','6 הקווים העומדים הם המיתרים: משמאל E העבה ומימין e הדק. הקווים השוכבים הם השריגים, והקו העבה למעלה הוא ראש הצוואר. נקודה כתומה: ללחוץ שם. עיגול ריק למעלה: לנגן את המיתר פתוח. איקס: לא לנגן את המיתר. מספר בצד: מאיזה שריג האצבוע מתחיל.'],
+ barre:['ברה','פס כתום לרוחב האצבוע פירושו ברה: האצבע המורה שוכבת ולוחצת על כמה מיתרים יחד באותו שריג. זה קשה בהתחלה, ונהיה קל עם תרגול. בזכות הברה אפשר לנגן כל אקורד בכל מקום על הצוואר, בלי ללמוד צורה חדשה.'],
+ formula:['נוסחת האקורד','מאילו דרגות האקורד בנוי. 1 הוא השורש, 3 הטרצה (שמחה), b3 טרצה קטנה (עצובה), 5 הקווינטה ו-b7 השביעית. מי שמבין את הנוסחה יכול לבנות כל אקורד בעצמו.'],
+ tuning:['כוונון רגיל','המיתרים, מהעבה לדק: E ‏A ‏D ‏G ‏B ‏E (מי, לה, רה, סול, סי, מי). פורטים מיתר אחד ומסובבים את המפתח עד שהמחוג במרכז והעיגול נהיה ירוק.']
+};
+const tipBox=document.createElement('div');tipBox.id='tipBox';tipBox.setAttribute('role','tooltip');document.body.appendChild(tipBox);
+let tipOpen=null,tipAt=0;
+function mkTip(k){const b=document.createElement('button');b.type='button';b.className='tip';b.textContent='?';b.dataset.tip=k;b.setAttribute('aria-label','הסבר: '+TIP[k][0]);return b}
+function closeTip(){tipBox.style.display='none';if(tipOpen)tipOpen.classList.remove('on');tipOpen=null}
+function openTip(b){const [t,x]=TIP[b.dataset.tip];tipBox.innerHTML=`<b>${esc(t)}</b>${esc(x)}`;tipBox.style.display='block';if(tipOpen)tipOpen.classList.remove('on');tipOpen=b;tipAt=performance.now();b.classList.add('on');const r=b.getBoundingClientRect(),w=tipBox.offsetWidth,h=tipBox.offsetHeight;let left=r.right-w;left=Math.max(8,Math.min(window.innerWidth-w-8,left));let top=r.bottom+8;if(top+h>window.innerHeight-8)top=Math.max(8,r.top-h-8);tipBox.style.left=left+'px';tipBox.style.top=top+'px'}
+document.addEventListener('click',e=>{const b=e.target.closest('.tip');if(b){e.preventDefault();e.stopPropagation();if(tipOpen===b)closeTip();else openTip(b);return}if(tipOpen&&!e.target.closest('#tipBox'))closeTip()},true);
+window.addEventListener('scroll',()=>{if(tipOpen&&performance.now()-tipAt>600)closeTip()},true);window.addEventListener('resize',closeTip);
+{const at=(q,t)=>[...document.querySelectorAll(q)].find(e=>e.textContent.includes(t)),lab=id=>{const e=$('#'+id);if(!e)return null;return e.closest('label')||(e.closest('.fld')&&e.closest('.fld').querySelector('.lab'))},par=id=>{const e=$('#'+id);return e&&e.parentElement},nxt=id=>{const e=$('#'+id);return e&&e.nextElementSibling},id=i=>()=>$('#'+i);
+ const P=[
+  [id('capBtn'),'live','wrap'],[id('frzBtn'),'spectrum','wrap'],[()=>at('#v-song h3','מה מתנגן עכשיו'),'chroma'],[()=>lab('guessT'),'guess'],[id('loopBtn'),'ab','after'],[()=>at('#v-song h3','ציר האקורדים'),'chordline'],[()=>at('#v-song h3','סולם ומקצב'),'keybpm'],[()=>at('#v-song h3','קאפו וצורות'),'capo'],[()=>at('#v-song h3','המהלך העיקרי'),'prog'],[()=>at('#v-song h3','איפה לאלתר'),'pent'],[()=>at('#v-song h3','חלקי השיר'),'sections'],[()=>lab('ramp'),'ramp'],[()=>lab('callResp'),'callresp'],[()=>at('#v-song h3','טון ומסננים'),'transpose'],[()=>lab('fltSel'),'filter'],
+  [()=>par('bkSemiL'),'transpose'],[()=>par('bkCapo'),'capo'],[()=>lab('bkSimp'),'simp'],[()=>par('bkDir'),'chdir'],[()=>par('bpBeats'),'bar'],[id('bpSnd'),'strumpat','after'],[()=>at('#v-book h3','המהלך העיקרי'),'prog'],[()=>at('#bkEdit .lab','ChordPro'),'chordpro'],
+  [()=>at('#v-strum h1','פריטה במפרט'),'strum'],[()=>lab('stPat'),'pattern'],[id('stBpmV'),'bpm','after'],[id('stMode'),'callresp2','after'],[()=>lab('stMet'),'metro'],[()=>lab('stMic'),'onset'],[()=>at('#v-strum .lab','שלב לימוד'),'stages'],[()=>lab('stBars'),'bar'],[id('stLgd'),'legend','prepend'],[()=>nxt('ssAvg'),'dev'],[()=>nxt('ssStd'),'std'],[()=>nxt('ssEx'),'extra'],[()=>at('#v-strum h2','איזו תבנית'),'strumear'],[()=>at('#v-strum h2','בונה תבניות'),'builder'],[()=>lab('edSub'),'subdiv'],[()=>at('#v-strum h2','החלפות אקורדים'),'oneminute'],
+  [()=>at('#v-arp h1','ארפג׳יו'),'arp'],[()=>lab('arpPat'),'pima'],[id('arpBpmV'),'bpm','after'],[id('arpCal'),'latency','after'],[()=>nxt('msAvg'),'dev'],[()=>nxt('msStd'),'std'],[()=>$('#v-arp .legend'),'tab','prepend'],
+  [()=>at('#v-ear h2','דרגות בסולם'),'degree'],[()=>lab('dgLvl'),'chromatic'],[()=>lab('dgMode'),'majmin'],[id('dgCad'),'cadence','after'],[()=>at('#v-ear h2','משחק הד'),'echo'],[()=>lab('ecScale'),'scale'],[()=>lab('ecCad'),'tonic'],[()=>at('#v-ear h2','איפה הצליל'),'octave'],[id('fdHz'),'hzcents','after'],[()=>at('#v-ear h2','זיהוי מרווחים'),'interval'],[()=>at('#v-ear h2','סוג האקורד'),'chordtypes'],[()=>at('#v-ear h2','זיהוי מהלכים'),'roman'],
+  [()=>at('#v-chords h1','ספריית'),'chordlib'],[()=>lab('scType'),'scaletypes'],[()=>lab('scFrom'),'box'],[()=>lab('scLab'),'degrees'],[()=>at('#v-tune h1','כוונון'),'tuning'],[id('tnInfo'),'hzcents','after']];
+ P.forEach(([f,k,w])=>{let el;try{el=f()}catch(e){el=null}if(!el||!TIP[k])return;const b=mkTip(k);if(w==='after')el.insertAdjacentElement('afterend',b);else if(w==='prepend')el.prepend(b);else if(w==='wrap'){const r=document.createElement('div');r.className='row';r.style.flexWrap='nowrap';r.style.marginTop=el.style.marginTop||'';el.style.marginTop='0';el.insertAdjacentElement('beforebegin',r);el.style.flex='1';el.style.width='auto';r.appendChild(el);r.appendChild(b)}else el.appendChild(b)});
+ $('#glossList').innerHTML=Object.values(TIP).sort((a,b)=>a[0].localeCompare(b[0],'he')).map(([t,x])=>`<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(t)}</b><div class="small">${esc(x)}</div></div>`).join('')}
+
+/* ===================== MIC LOOP ===================== */
+function micLoop(){if(Mic.on&&(VIEW==='tune'||(VIEW==='ear'&&(EAR==='echo'||EAR==='find'||EAR==='deg')))){const p=Mic.pitch();if(VIEW==='tune')tnFeed(p);else if(EAR==='echo')ecSeg.feed(p);else if(EAR==='deg')dgSeg.feed(p);else fdFeed(p)}requestAnimationFrame(micLoop)}
+requestAnimationFrame(micLoop);
+
+/* ===================== START ===================== */
+renderChords();renderAB();scaleRender();setMode('yt');
+show(location.hash.slice(1)||'today');
+}
+</script>
+</body>
+</html>
