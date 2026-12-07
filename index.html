@@ -653,10 +653,24 @@ table th,table td{padding:6px 8px;border-bottom:1px solid var(--line);text-align
 textarea.mono{font-family:"Courier New",monospace;width:100%;white-space:pre;overflow:auto}
 </style>
 <section class="view" id="v-book">
- <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="margin:0">ספר שירים</h1><div class="row"><button class="btn pri" id="bkNew">שיר חדש</button><label class="btn" for="bkFile" style="display:inline-flex;align-items:center">העלה קובץ אקורדים</label><input type="file" id="bkFile" accept=".txt,.pro,.cho,.chopro,.crd,.docx,.pdf,text/plain,application/pdf" hidden></div></div>
+ <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1 style="margin:0">ספר שירים</h1><div class="row"><button class="btn" id="bkSrcBtn">מאגר שירים</button><button class="btn pri" id="bkNew">שיר חדש</button><label class="btn" for="bkFile" style="display:inline-flex;align-items:center">העלה קובץ אקורדים</label><input type="file" id="bkFile" accept=".txt,.pro,.cho,.chopro,.crd,.docx,.pdf,text/plain,application/pdf" hidden></div></div>
  <div class="bk">
   <div class="card"><input id="bkSearch" placeholder="חיפוש שיר" style="width:100%;margin-bottom:8px"><div id="bkList"></div></div>
   <div>
+   <div class="card" id="bkSrc" hidden style="margin-bottom:16px">
+     <div class="row" style="justify-content:space-between"><h2 style="margin:0">מאגר שירים</h2><button class="btn sm" id="bkSrcX">סגור</button></div>
+     <div class="sp"></div>
+     <div class="row"><input id="srcQ" placeholder="שם שיר או אמן" style="flex:1 1 220px"><a class="btn pri" id="srcUG" target="_blank" rel="noopener" href="https://www.ultimate-guitar.com/">חפש ב-Ultimate Guitar</a><a class="btn" id="srcT4U" target="_blank" rel="noopener" href="https://www.tab4u.com/">חפש ב-Tab4u</a></div>
+     <ol class="small" style="line-height:1.9;margin:10px 0">
+       <li>מחפשים את השיר באתר האקורדים, והוא נפתח בכרטיסייה חדשה.</li>
+       <li>בדף השיר מסמנים את כל האקורדים והמילים (מהשורה הראשונה עד האחרונה) ומעתיקים (Ctrl+C).</li>
+       <li>חוזרים לכאן ולוחצים <b>"הדבק שיר"</b>. האתר מזהה את האקורדים, ואפשר לשנות טון, לגלול ולתרגל.</li></ol>
+     <button class="btn pri" id="srcPaste">הדבק שיר</button>
+     <div class="sp"></div>
+     <h3>המקורות שלי</h3>
+     <div id="srcList"></div>
+     <div class="row" style="margin-top:8px"><input id="srcName" placeholder="שם, למשל: מרדכי בן דוד" style="flex:1 1 160px"><input id="srcUrl" placeholder="קישור לדף" dir="ltr" style="flex:2 1 220px"><button class="btn sm" id="srcAdd">הוסף מקור</button></div>
+   </div>
    <div class="card" id="bkEmpty"><h2>איך מוסיפים שיר</h2><ol style="line-height:1.9;margin:0">
      <li><b>מעלים קובץ:</b> טקסט (txt), Word ‏(docx), ‏PDF או ChordPro.</li>
      <li>או לוחצים <b>שיר חדש</b> ומדביקים אקורדים ומילים שהעתקת מאתר אקורדים.</li>
@@ -1296,8 +1310,8 @@ const isHeb=s=>/[֐-׿]/.test(s);
 const CHRE=/^[A-G](?:#|b)?(?:maj|min|m|M|dim|aug|sus|add|\+|°|ø)?\d*(?:(?:sus|add|maj|b|#|\+|-)\d+)*(?:\/[A-G](?:#|b)?)?$/;
 const isChordTok=t=>CHRE.test(t);
 const IGN=/^(\|+|:?\|\|?:?|x\d+|\(x\d+\)|-+|\/+|N\.?C\.?|%|\*+)$/i;
-const SECRE=/^\[?\s*(פזמון|בית|גשר|סולו|פתיח|סיום|מעבר|קודה|פרה-פזמון|intro|verse|chorus|bridge|solo|outro|pre-?chorus|interlude|instrumental)\s*\d*\s*\]?\s*:?\s*$/i;
-function bkParse(text){const out=[];let title='';String(text).replace(/\r/g,'').split('\n').forEach(raw=>{const l=raw.replace(/\t/g,'    ').replace(/ /g,' ');const tr=l.trim();
+const SECRE=/^\[?\s*(פזמון|בית|גשר|סולו|פתיח|סיום|מעבר|קודה|פרה-פזמון|intro|verse|chorus|bridge|solo|outro|pre-?chorus|interlude|instrumental|hook|refrain|coda|break)\s*\d*\s*\]?\s*:?\s*$/i;
+function bkParse(text){const out=[];let title='';String(text).replace(/\[\/?tab\]/gi,'').replace(/\[ch\]([^\[]*)\[\/ch\]/gi,'$1').replace(/\r/g,'').split('\n').forEach(raw=>{const l=raw.replace(/\t/g,'    ').replace(/ /g,' ');const tr=l.trim();
  const meta=tr.match(/^\{\s*([a-z_]+)\s*:?\s*(.*?)\s*\}$/i);if(meta){const k=meta[1].toLowerCase();if(k==='t'||k==='title')title=meta[2];else if(['c','comment','ci','cb'].includes(k))out.push({k:'sec',t:meta[2]});else if(k==='soc'||k==='start_of_chorus')out.push({k:'sec',t:'פזמון'});return}
  if(/\[[A-G][^\]]{0,9}\]/.test(l)&&!/^\s*\[[^\]]*\]\s*$/.test(l)){let ly='';const chs=[];l.split(/(\[[^\]]+\])/).forEach(part=>{const m=part.match(/^\[([^\]]+)\]$/);if(m&&isChordTok(m[1].trim()))chs.push({c:ly.length,n:m[1].trim()});else ly+=part});out.push({k:'ch',toks:chs});if(ly.trim())out.push({k:'ly',t:ly});return}
  if(!tr){out.push({k:'blank'});return}
@@ -1429,6 +1443,16 @@ const bkText=s=>s.text||(s.kind?bkGenText(s):'');
 $('#bkDelB').onclick=async()=>{const s=BK.cur;if(!s||!window.confirm('להסיר את "'+s.title+'" מהרשימה?'))return;BOOK=BOOK.filter(x=>x.id!==s.id);bkSave();if(s.kind==='file')IDB.del(s.id).catch(()=>{});BK.cur=null;bpStop();$('#bkView').hidden=true;$('#bkEmpty').hidden=false;bkRenderList();toast('הוסר מהרשימה')};
 async function bkOpenSource(s){if(s.kind==='file'){let r=null;try{r=await IDB.get(s.id)}catch(e){}if(!r)return toast('הקובץ לא נשמר בדפדפן. העלה אותו שוב בפענוח שיר');show('song');loadFile(new File([r.blob],r.name,{type:r.type}));return}if(s.yt){$('#ytUrl').value=s.yt;show('song');ytLoad()}}
 
+/* ===================== SONG SOURCES ===================== */
+let SRC=store.get('src',[{n:'מרדכי בן דוד – Ultimate Guitar',u:'https://www.ultimate-guitar.com/artist/mbd_501500'},{n:'Tab4u – אקורדים לשירים בעברית',u:'https://www.tab4u.com/'}]);
+function srcRender(){$('#srcList').innerHTML=SRC.map((x,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><a href="${esc(x.u)}" target="_blank" rel="noopener" style="color:var(--acc2);flex:1">${esc(x.n)}</a><button class="btn sm" data-sdel="${i}">הסר</button></div>`).join('')||'<p class="small mute">אין מקורות שמורים</p>'}
+function srcLinks(){const q=encodeURIComponent($('#srcQ').value.trim());$('#srcUG').href=q?'https://www.ultimate-guitar.com/search.php?search_type=title&value='+q:'https://www.ultimate-guitar.com/';$('#srcT4U').href=q?'https://www.tab4u.com/resultsSimple?tab=songs&q='+q:'https://www.tab4u.com/'}
+$('#srcQ').addEventListener('input',srcLinks);
+$('#bkSrcBtn').onclick=()=>{$('#bkSrc').hidden=!$('#bkSrc').hidden;srcRender();srcLinks();if(!$('#bkSrc').hidden)$('#srcQ').focus()};$('#bkSrcX').onclick=()=>$('#bkSrc').hidden=true;
+$('#srcAdd').onclick=()=>{const n=$('#srcName').value.trim(),u=$('#srcUrl').value.trim();if(!/^https?:\/\//.test(u))return toast('הדבק קישור שמתחיל ב-https://');SRC.push({n:n||u,u});store.set('src',SRC);$('#srcName').value=$('#srcUrl').value='';srcRender()};
+$('#srcList').addEventListener('click',e=>{const d=e.target.closest('[data-sdel]');if(d){SRC.splice(+d.dataset.sdel,1);store.set('src',SRC);srcRender()}});
+$('#srcPaste').onclick=async()=>{let t='';try{t=await navigator.clipboard.readText()}catch(e){}if(!t||!t.trim()){bkEditOpen(null);$('#bkSrc').hidden=true;toast('הדבק כאן את השיר (Ctrl+V), תן לו שם ולחץ שמור');return}const p=bkParse(t),ch=p.lines.filter(l=>l.k==='ch').length;if(!ch){bkEditOpen(null);$('#beX').value=t;toast('לא זוהו אקורדים בטקסט שהודבק. בדוק שהעתקת גם את שורות האקורדים');return}
+ const first=(t.split('\n').map(x=>x.trim()).find(x=>x&&!bkParse(x).lines.some(l=>l.k==='ch'||l.k==='sec'))||'').slice(0,60);const s={id:'s'+Date.now(),title:p.title||$('#srcQ').value.trim()||first||'שיר חדש',artist:'',yt:'',text:t,semi:0,capo:0,simp:false,dir:'auto'};BOOK.unshift(s);bkSave();$('#bkSrc').hidden=true;bkOpen(s.id);toast('השיר נוסף, וזוהו '+ch+' שורות אקורדים. אפשר לשנות את השם בכפתור ערוך')};
 /* ===================== HELP TIPS ===================== */
 const TIP={
  strum:['פריטה במפרט','מנגנים על כל המיתרים יחד, ביד ימין שזזה למטה ולמעלה, עם מפרט (פיק) או עם האצבעות. זו הדרך ה"רגילה" לנגן אקורדים בשירים.'],
